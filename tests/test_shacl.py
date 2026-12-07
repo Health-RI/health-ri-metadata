@@ -1,5 +1,11 @@
+from pathlib import Path
+
 import pytest
 from pyshacl import validate
+from rdflib import Graph
+from rdflib.namespace import DCAT, DCTERMS, PROV, RDF, SH
+
+CORE_SHAPES = Path("Formalisation(shacl)/Core")
 
 
 @pytest.mark.parametrize(
@@ -64,6 +70,71 @@ def test_core_shapes_good(shacl, example):
         meta_shacl=True,
     )
     assert not conform, result_text
+
+
+@pytest.fixture(
+    scope="module",
+    params=[
+        pytest.param(
+            sorted((CORE_SHAPES / "PiecesShape").glob("hrishapes-*.ttl")),
+            id="individual-shapes",
+        ),
+        pytest.param(
+            [CORE_SHAPES / "FairDataPointShape/Dataset.ttl"],
+            id="fdp-dataset-bundle",
+        ),
+        pytest.param(
+            [CORE_SHAPES / "ValidationShape/HRI-Datamodel-shapes.ttl"],
+            id="combined-validation",
+        ),
+    ],
+)
+def dataset_shapes(request):
+    shapes = Graph()
+    for path in request.param:
+        shapes.parse(path, format="turtle")
+    return shapes
+
+
+@pytest.mark.parametrize(
+    ("activity", "result_component"),
+    [
+        pytest.param("[ a prov:Activity ] .", None, id="inline-activity"),
+        pytest.param(
+            "<https://example.org/activity> . <https://example.org/activity> a prov:Activity .",
+            None,
+            id="named-activity",
+        ),
+        pytest.param("<https://example.org/activity> .", None, id="external-iri"),
+        pytest.param(
+            '"activity" .',
+            SH.NodeKindConstraintComponent,
+            id="literal-value",
+        ),
+        pytest.param(
+            '[ a prov:Activity ; dct:type "activity type" ] .',
+            SH.NodeConstraintComponent,
+            id="invalid-activity-type",
+        ),
+    ],
+)
+def test_dataset_was_generated_by(dataset_shapes, activity, result_component):
+    data = Graph().parse(get_example_path("example-dataset"), format="turtle")
+    dataset = next(data.subjects(RDF.type, DCAT.Dataset))
+    prefixes = f"@prefix prov: <{PROV}> .\n@prefix dct: <{DCTERMS}> .\n"
+    data.parse(
+        data=f"{prefixes}{dataset.n3()} prov:wasGeneratedBy {activity}",
+        format="turtle",
+    )
+
+    conforms, report, result_text = validate(data, shacl_graph=dataset_shapes)
+
+    assert conforms == (result_component is None), result_text
+    if result_component is not None:
+        assert any(
+            (result, SH.resultPath, PROV.wasGeneratedBy) in report
+            for result in report.subjects(SH.sourceConstraintComponent, result_component)
+        ), result_text
 
 
 def get_example_path(example):
