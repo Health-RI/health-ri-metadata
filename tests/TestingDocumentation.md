@@ -9,9 +9,8 @@ the shapes against test data of which we know the expected test result.
 
 ## Running the tests
 
-GitHub Actions runs the tests when a pull request changes `Formalisation(shacl)/**`, `tests/**`,
-`pyproject.toml` or `.github/workflows/ci.yml`. You can also run the tests locally. You will need to
-have [Hatch](https://hatch.pypa.io/latest/) installed on your computer. To install Hatch, follow
+GitHub Actions runs the tests when a pull request changes files that match the `pull_request.paths`
+patterns in the [SHACL workflow](../.github/workflows/ci.yml). To run the tests locally, install [Hatch](https://hatch.pypa.io/latest/) installed on your computer. To install Hatch, follow
 the instructions at this link for your operating system: <https://hatch.pypa.io/latest/install/>
 
 To run the tests locally, run `hatch run test` from the repository root. The CI workflow currently
