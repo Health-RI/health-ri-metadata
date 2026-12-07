@@ -10,8 +10,11 @@ the shapes against test data of which we know the expected test result.
 ## Running the tests
 
 GitHub Actions runs the tests when a pull request changes files that match the `pull_request.paths`
-patterns in the [SHACL workflow](../.github/workflows/ci.yml). To run the tests locally, install [Hatch](https://hatch.pypa.io/latest/) installed on your computer. To install Hatch, follow
-the instructions at this link for your operating system: <https://hatch.pypa.io/latest/install/>
+patterns in the [SHACL workflow](../.github/workflows/ci.yml). CI uses Python 3.12, which is also
+the minimum Python version for local testing.
+
+Install [Hatch](https://hatch.pypa.io/latest/) using the
+[installation instructions for your operating system](https://hatch.pypa.io/latest/install/).
 
 To run the tests locally, run `hatch run test` from the repository root. The CI workflow currently
 runs `hatch run pytest`; both commands run the pytest-based testing harness.
