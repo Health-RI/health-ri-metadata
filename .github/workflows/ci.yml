@@ -1,10 +1,11 @@
 name: Automated SHACL validation testing
 on:
-  # Only run the SHACL testing if SHACLs or testing has actually changed
   pull_request:
     paths:
       - 'Formalisation(shacl)/**'
       - 'tests/**'
+      - 'pyproject.toml'
+      - '.github/workflows/ci.yml'
 jobs:
   ci:
     runs-on: ubuntu-latest
@@ -16,6 +17,5 @@ jobs:
           cache: 'pip' # caching pip dependencies
       - name: Install Hatch
         run: pipx install hatch
-        
       - name: Run tests
         run: hatch run pytest
