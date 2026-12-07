@@ -18,6 +18,4 @@ jobs:
       - name: Install Hatch
         run: pipx install hatch
       - name: Run tests
-        run: |
-          hatch run python -c "from importlib.metadata import version; print('pySHACL', version('pyshacl'))"
-          hatch run pytest
+        run: hatch run pytest
