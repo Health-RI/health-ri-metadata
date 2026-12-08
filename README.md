@@ -15,7 +15,7 @@ This repository contains the **Health-RI Metadata Model** for the [National Heal
 ## Technical specifications
 See the [human-readable specification](https://health-ri.github.io/metadata-documentation/) for class and property definitions and the [reference workbook](Documents/Health-RI_v2.1.0.xlsx) for the full list of classes and properties.
 
-The [latest model release](https://github.com/Health-RI/health-ri-metadata/releases/latest) contains the published workbooks and SHACL shapes. See the [core SHACL overview for v2.1.0](https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation%28shacl%29/Core/README.md#which-shapes-should-i-use) to choose a layout for FAIR Data Point publication or RDF validation.
+The [latest model release](https://github.com/Health-RI/health-ri-metadata/releases/latest) contains the published workbooks and SHACL shapes. See [which SHACL shapes to use](https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation%28shacl%29/Core/README.md#which-shapes-should-i-use).
 
 ## Modelling rationale
 
