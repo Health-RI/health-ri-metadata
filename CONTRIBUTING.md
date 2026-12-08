@@ -7,6 +7,7 @@ Please note: this GitHub page is about the Health-RI metadata model. If you have
 - [I Have a Question](#i-have-a-question)
 - [I want to report a bug](#i-want-to-report-a-bug)
 - [I want to suggest enhancements](#i-want-to-suggest-enhancements)
+- [Validate commit messages locally](#validate-commit-messages-locally)
 - [I want to join the modeling team](#i-want-to-join-the-modeling-team)
 - [Attribution](#attribution)
 
@@ -57,6 +58,18 @@ Once it's filed:
 - This group decides what to do, when and if it is a model enhancement or new feature request,
 - The GitHub issue is labeled with ‘modeling’ or ‘enhancement’ or ‘wontfix’,
 - The decision is communicated with the person in question via GitHub issues.
+
+## Validate commit messages locally
+
+From the repository root, install pre-commit in your development environment and enable the local Git hook.
+
+```sh
+python -m pip install pre-commit
+pre-commit install
+```
+
+Git then checks your commit message when you run `git commit`. The hook uses the same [commitlint configuration](.commitlintrc.json) as CI. If a message is rejected, follow the error shown and retry the commit. An example of a valid message is `fix: correct dataset validation`.
+
 ## I want to join the modeling team
 If you would like to be a part of the Health-RI core modeling group, please contact onboarding@health-ri.nl. Please provide information on who you are, which node you are from and what experience you have with modeling and we will get back to you with more information.
 

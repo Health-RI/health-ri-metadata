@@ -1,0 +1,13 @@
+default_install_hook_types: [commit-msg]
+
+repos:
+  - repo: local
+    hooks:
+      - id: commitlint
+        name: Lint commit message
+        entry: commitlint --config .commitlintrc.json --edit
+        language: node
+        stages: [commit-msg]
+        additional_dependencies:
+          - '@commitlint/cli@19.2.1'
+          - '@commitlint/config-conventional@19.1.0'
