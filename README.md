@@ -10,13 +10,12 @@
 ![GitHub contributors](https://img.shields.io/github/contributors/Health-RI/health-ri-metadata)
 
 # Health-RI Metadata Model
-This repo holds the **Health-RI Metadata Model**, which is used in the [National Health Data Catalogue](https://catalogus.healthdata.nl/).
+This repository contains the **Health-RI Metadata Model** for the [National Health Data Catalogue](https://catalogus.healthdata.nl/). See the [catalogue release information](https://www.healthdata.nl/en/data-catalogue/release-information) for when schema versions are implemented in the catalogue.
 
 ## Technical specifications
-To view specifics of the metadata model per class and property, please visit the **[documentation page](https://health-ri.github.io/metadata-documentation/)**.
-<br>**SHACL shapes** corresponding to the latest version of the model can be found in the [Shapes](https://github.com/Health-RI/health-ri-metadata/tree/master/Formalisation(shacl)/Core) folder in this repository.
+See the [human-readable specification](https://health-ri.github.io/metadata-documentation/) for class and property definitions and the [reference workbook](Documents/Health-RI_v2.1.0.xlsx) for the full list of classes and properties.
 
-Looking for the **Excel file** with all classes and properties? This can be found [here](Documents/Health-RI_v2.1.0.xlsx).
+The [latest model release](https://github.com/Health-RI/health-ri-metadata/releases/latest) contains the published workbooks and SHACL shapes. See [which SHACL shapes to use](https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation%28shacl%29/Core/README.md#which-shapes-should-i-use).
 
 ## Modelling rationale
 
