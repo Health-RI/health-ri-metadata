@@ -26,6 +26,26 @@ from markdown_it import MarkdownIt
 
 ZIP_MIN_YEAR = 1980
 ZIP_MAX_YEAR = 2107
+# Git hooks and wrappers can export settings for the caller's repository.
+GIT_LOCAL_OVERRIDES = {
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    "GIT_COMMON_DIR",
+    "GIT_DIR",
+    "GIT_GLOB_PATHSPECS",
+    "GIT_GRAFT_FILE",
+    "GIT_ICASE_PATHSPECS",
+    "GIT_IMPLICIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_LITERAL_PATHSPECS",
+    "GIT_NAMESPACE",
+    "GIT_NOGLOB_PATHSPECS",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_PREFIX",
+    "GIT_QUARANTINE_PATH",
+    "GIT_REPLACE_REF_BASE",
+    "GIT_SHALLOW_FILE",
+    "GIT_WORK_TREE",
+}
 
 
 class ReleaseError(RuntimeError):
@@ -196,11 +216,17 @@ def validate_archive_layout(files: dict[str, File]) -> None:
 
 
 def git(repo: Path, *args: str) -> bytes:
+    env = {
+        key: value
+        for key, value in os.environ.items()
+        if key not in GIT_LOCAL_OVERRIDES
+    }
+    env["GIT_TERMINAL_PROMPT"] = "0"
     result = subprocess.run(  # noqa: S603
         ["git", "-C", str(repo), "--no-replace-objects", *args],  # noqa: S607
         capture_output=True,
         check=False,
-        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+        env=env,
     )
     if result.returncode:
         fail(
@@ -467,14 +493,16 @@ def build_zip(manifest_path: Path, output_dir: Path) -> tuple[Path, Path]:
             previous_report = Path(staging) / "previous-report"
             if report.exists():
                 shutil.copyfile(report, previous_report)
-            staged_report.replace(report)
             try:
+                staged_report.replace(report)
                 staged_zip.replace(archive)
-            except OSError:
-                if previous_report.exists():
-                    previous_report.replace(report)
-                else:
-                    report.unlink()
+            except (OSError, KeyboardInterrupt):
+                # An interrupt can arrive after either replacement has completed.
+                if not staged_report.exists() and staged_zip.exists():
+                    if previous_report.exists():
+                        previous_report.replace(report)
+                    else:
+                        report.unlink()
                 raise
         finally:
             lock.rmdir()
@@ -495,6 +523,9 @@ def main() -> int:
     args = parser.parse_args()
     try:
         archive, report = build_zip(args.manifest, args.output_dir)
+    except KeyboardInterrupt:
+        sys.stderr.write("Release ZIP build interrupted.\n")
+        return 130
     except (ReleaseError, OSError, ValueError, zipfile.BadZipFile) as exc:
         sys.stderr.write(f"Release ZIP build failed: {exc}\n")
         return 1

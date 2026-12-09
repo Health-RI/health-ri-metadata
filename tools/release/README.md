@@ -10,6 +10,8 @@ hatch run python tools/release/build_zip.py --manifest tools/release/manifests/v
 
 The output directory contains `health-ri-metadata-v2.1.0.zip` and `health-ri-metadata-v2.1.0-verification.txt`. The report records the resolved source commits, the mapping and SHA-256 for each member, the ZIP's SHA-256, and any missing internal targets. The builder reads Git blobs in temporary repositories and verifies each ZIP member against those blobs. A successful rerun replaces the generated files for that version in the chosen directory.
 
+Use the ZIP and report from a successful run. If the process is forcibly terminated during output replacement, rerun it in a fresh output directory to produce a verified pair.
+
 ## What the `revision` field means
 
 In each source section, `url` identifies the Git repository and `revision` pins the exact commit to package. Use the full lowercase 40-character commit SHA. When a branch moves forward, a rebuild still reads the files from the pinned commit. The schema and documentation sections each have their own `revision`.

@@ -1,6 +1,7 @@
 """Exercise the release ZIP CLI against local Git repositories."""
 
 import hashlib
+import runpy
 import subprocess
 import sys
 from pathlib import Path
@@ -78,7 +79,7 @@ def source(tmp_path):
     return snapshot
 
 
-def run_builder(tmp_path, sources, directory="generated"):
+def write_manifest(tmp_path, sources):
     path = tmp_path / "manifest.toml"
     manifest = ['version = "v3.0.0-test"\nzip_date = 2027-01-02\n']
     for name, (source, includes) in sources.items():
@@ -91,6 +92,11 @@ include = [
 ]
 """)
     path.write_text("\n".join(manifest), encoding="utf-8")
+    return path
+
+
+def run_builder(tmp_path, sources, directory="generated"):
+    path = write_manifest(tmp_path, sources)
     return subprocess.run(  # noqa: S603
         [
             sys.executable,
@@ -190,6 +196,81 @@ def test_two_sources_use_pinned_commits_after_branches_advance(tmp_path):
     assert later_schema not in report
     assert later_docs not in report
     assert "Missing internal Markdown link and HTML image targets (0)" in report
+
+
+def test_git_uses_temporary_repositories_with_inherited_git_variables(
+    tmp_path, source, monkeypatch
+):
+    caller = tmp_path / "caller"
+    create_source(caller, {"README.md": b"Caller repository\n"})
+    caller_git = caller / ".git"
+    config = (caller_git / "config").read_bytes()
+    monkeypatch.setenv("GIT_DIR", str(caller_git))
+    monkeypatch.setenv("GIT_LITERAL_PATHSPECS", "1")
+
+    result = run_builder(tmp_path, {"schema": (source, ('"text.md"',))})
+
+    assert (caller_git / "config").read_bytes() == config
+    assert not (caller_git / "FETCH_HEAD").exists()
+    assert result.returncode == 0, result.stderr
+    with ZipFile(
+        tmp_path / "generated" / "health-ri-metadata-v3.0.0-test.zip"
+    ) as archive:
+        assert archive.read("text.md") == MARKDOWN
+
+
+@pytest.mark.parametrize(
+    ("prior_build", "filename", "after_replace", "error", "expected_member"),
+    [
+        (True, "report", True, KeyboardInterrupt, "text.md"),
+        (True, "archive", False, PermissionError, "text.md"),
+        (True, "archive", True, KeyboardInterrupt, "snapshot.html"),
+        (False, "archive", False, KeyboardInterrupt, None),
+    ],
+)
+def test_failed_publish_preserves_a_matching_zip_and_report(
+    tmp_path,
+    source,
+    monkeypatch,
+    *,
+    prior_build,
+    filename,
+    after_replace,
+    error,
+    expected_member,
+):
+    output = tmp_path / "generated"
+    archive_path = output / "health-ri-metadata-v3.0.0-test.zip"
+    report_path = output / "health-ri-metadata-v3.0.0-test-verification.txt"
+    if prior_build:
+        initial = run_builder(tmp_path, {"schema": (source, ('"text.md"',))})
+        assert initial.returncode == 0, initial.stderr
+
+    manifest = write_manifest(tmp_path, {"schema": (source, ('"snapshot.html"',))})
+    build_zip = runpy.run_path(str(BUILDER))["build_zip"]
+    destination = report_path if filename == "report" else archive_path
+    original_replace = Path.replace
+
+    def fail_at_selected_replace(path, target):
+        if target != destination or path.name != destination.name:
+            return original_replace(path, target)
+        if after_replace:
+            original_replace(path, target)
+        raise error
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "replace", fail_at_selected_replace)
+        with pytest.raises(error):
+            build_zip(manifest, output)
+
+    if expected_member is None:
+        assert list(output.iterdir()) == []
+    else:
+        assert set(output.iterdir()) == {archive_path, report_path}
+        with ZipFile(archive_path) as archive:
+            assert archive.namelist() == [expected_member]
+        checksum = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+        assert f"ZIP SHA-256: {checksum}" in report_path.read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize(
