@@ -7,17 +7,21 @@ import os
 import posixpath
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
 import tomllib
 import zipfile
 from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date
 from html.parser import HTMLParser
 from mimetypes import guess_type
 from pathlib import Path, PurePosixPath
+from threading import current_thread, main_thread
+from types import FrameType
 from typing import Never
 from unicodedata import normalize
 from urllib.parse import unquote, urlsplit
@@ -26,10 +30,20 @@ from markdown_it import MarkdownIt
 
 ZIP_MIN_YEAR = 1980
 ZIP_MAX_YEAR = 2107
+GIT_TIMEOUT_SECONDS = 120
+LFS_POINTER_MAX_BYTES = 1024
+LFS_POINTER_HEADERS = {
+    b"version https://git-lfs.github.com/spec/v1",
+    b"version https://hawser.github.com/spec/v1",
+    b"version http://git-media.io/v/2",
+}
 # Git hooks and wrappers can export settings for the caller's repository.
 GIT_LOCAL_OVERRIDES = {
     "GIT_ALTERNATE_OBJECT_DIRECTORIES",
     "GIT_COMMON_DIR",
+    "GIT_CONFIG",
+    "GIT_CONFIG_COUNT",
+    "GIT_CONFIG_PARAMETERS",
     "GIT_DIR",
     "GIT_GLOB_PATHSPECS",
     "GIT_GRAFT_FILE",
@@ -220,19 +234,38 @@ def git(repo: Path, *args: str) -> bytes:
         key: value
         for key, value in os.environ.items()
         if key not in GIT_LOCAL_OVERRIDES
+        and not key.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_"))
     }
     env["GIT_TERMINAL_PROMPT"] = "0"
-    result = subprocess.run(  # noqa: S603
-        ["git", "-C", str(repo), "--no-replace-objects", *args],  # noqa: S607
-        capture_output=True,
-        check=False,
-        env=env,
-    )
-    if result.returncode:
-        fail(
-            f"Git {args[0]} failed: {result.stderr.decode('utf-8', 'replace').strip()}"
-        )
-    return result.stdout
+    # Files let timeout cleanup finish even if a Git helper still holds its output handles.
+    with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+        try:
+            result = subprocess.run(  # noqa: S603
+                [  # noqa: S607
+                    "git",
+                    "-C",
+                    str(repo),
+                    "--no-replace-objects",
+                    "-c",
+                    f"core.hooksPath={repo / 'disabled-hooks'}",
+                    *args,
+                ],
+                stdout=stdout,
+                stderr=stderr,
+                check=False,
+                env=env,
+                timeout=GIT_TIMEOUT_SECONDS,
+            )
+        except subprocess.TimeoutExpired as exc:
+            message = f"Git {args[0]} timed out after {GIT_TIMEOUT_SECONDS} seconds."
+            raise ReleaseError(message) from exc
+        if result.returncode:
+            stderr.seek(0)
+            fail(
+                f"Git {args[0]} failed: {stderr.read().decode('utf-8', 'replace').strip()}"
+            )
+        stdout.seek(0)
+        return stdout.read()
 
 
 def fetch_source(repository: Path, name: str, source: Source) -> str:
@@ -307,6 +340,24 @@ def expand_includes(
             yield File(name, path, validate_path(destination, archive=True), object_id)
 
 
+def read_source_file(repository: Path, item: File) -> bytes:
+    data = git(repository, "cat-file", "blob", item.object_id)
+    if len(data) < LFS_POINTER_MAX_BYTES and data.startswith(b"version "):
+        header, *fields = data.splitlines()
+        if (
+            header in LFS_POINTER_HEADERS
+            and any(
+                re.fullmatch(rb"oid sha256:[0-9a-f]{64}", field) for field in fields
+            )
+            and any(re.fullmatch(rb"size [0-9]+", field) for field in fields)
+        ):
+            fail(
+                f"Source file {item.source}:{item.path} is a Git LFS pointer. "
+                "Select a committed copy of the file itself."
+            )
+    return data
+
+
 def collect_files(
     manifest: Manifest,
 ) -> tuple[dict[str, str], dict[str, File], dict[str, bytes]]:
@@ -330,9 +381,7 @@ def collect_files(
                     )
         validate_archive_layout(files)
         contents = {
-            destination: git(
-                repositories[item.source], "cat-file", "blob", item.object_id
-            )
+            destination: read_source_file(repositories[item.source], item)
             for destination, item in sorted(files.items())
         }
     return commits, files, contents
@@ -465,6 +514,44 @@ def write_report(
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
+@contextmanager
+def publish_lock(lock: Path) -> Iterator[None]:
+    # Defer Ctrl+C during the short publication step, including lock acquisition
+    # and release. An interrupt must never remove another writer's lock.
+    defer_sigint = (
+        current_thread() is main_thread()
+        and signal.getsignal(signal.SIGINT) is signal.default_int_handler
+    )
+    acquired = False
+    interrupted = False
+
+    def remember_interrupt(_signum: int, _frame: FrameType | None) -> None:
+        nonlocal interrupted
+        interrupted = True
+
+    try:
+        if defer_sigint:
+            signal.signal(signal.SIGINT, remember_interrupt)
+        try:
+            lock.mkdir()
+        except FileExistsError as exc:
+            message = f"Output lock exists at {lock}. If a build was interrupted, remove it once no build is running."
+            raise ReleaseError(message) from exc
+        acquired = True
+        if interrupted:
+            raise KeyboardInterrupt
+        yield
+    finally:
+        try:
+            if acquired:
+                lock.rmdir()
+        finally:
+            if defer_sigint:
+                signal.signal(signal.SIGINT, signal.default_int_handler)
+    if interrupted:
+        raise KeyboardInterrupt
+
+
 def build_zip(manifest_path: Path, output_dir: Path) -> tuple[Path, Path]:
     manifest = load_manifest(manifest_path)
     commits, files, contents = collect_files(manifest)
@@ -483,13 +570,7 @@ def build_zip(manifest_path: Path, output_dir: Path) -> tuple[Path, Path]:
             staged_report, staged_zip, manifest, commits, files=files, contents=contents
         )
 
-        lock = output_dir / f".{stem}.lock"
-        try:
-            lock.mkdir()
-        except FileExistsError as exc:
-            message = f"Output lock exists at {lock}. If a build was interrupted, remove it once no build is running."
-            raise ReleaseError(message) from exc
-        try:
+        with publish_lock(output_dir / f".{stem}.lock"):
             previous_report = Path(staging) / "previous-report"
             if report.exists():
                 shutil.copyfile(report, previous_report)
@@ -504,8 +585,6 @@ def build_zip(manifest_path: Path, output_dir: Path) -> tuple[Path, Path]:
                     else:
                         report.unlink()
                 raise
-        finally:
-            lock.rmdir()
     return archive, report
 
 

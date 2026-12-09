@@ -2,6 +2,7 @@
 
 import hashlib
 import runpy
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -217,6 +218,149 @@ def test_git_uses_temporary_repositories_with_inherited_git_variables(
         tmp_path / "generated" / "health-ri-metadata-v3.0.0-test.zip"
     ) as archive:
         assert archive.read("text.md") == MARKDOWN
+
+
+def test_source_git_commands_skip_configured_hooks(tmp_path, source, monkeypatch):
+    hooks = tmp_path / "hooks"
+    hooks.mkdir()
+    hook = hooks / "reference-transaction"
+    hook.write_text('#!/bin/sh\n: > "$RELEASE_TEST_HOOK_MARKER"\n', encoding="utf-8")
+    hook.chmod(0o755)
+    marker = tmp_path / "hook-ran"
+    config = tmp_path / "gitconfig"
+    git(tmp_path, "config", "--file", str(config), "core.hooksPath", str(hooks))
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
+    monkeypatch.setenv("RELEASE_TEST_HOOK_MARKER", str(marker))
+
+    result = run_builder(tmp_path, {"schema": (source, ('"text.md"',))})
+
+    assert result.returncode == 0, result.stderr
+    assert not marker.exists()
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"GIT_CONFIG_PARAMETERS": "'protocol.file.allow'='never'"},
+        {
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "protocol.file.allow",
+            "GIT_CONFIG_VALUE_0": "never",
+        },
+    ],
+)
+def test_source_fetch_ignores_injected_git_config(
+    tmp_path, source, monkeypatch, overrides
+):
+    for key, value in overrides.items():
+        monkeypatch.setenv(key, value)
+
+    result = run_builder(tmp_path, {"schema": (source, ('"text.md"',))})
+
+    assert result.returncode == 0, result.stderr
+
+
+def test_build_rejects_selected_git_lfs_pointer(tmp_path):
+    pointer = (
+        b"version https://git-lfs.github.com/spec/v1\noid sha256:"
+        + b"a" * 64
+        + b"\nsize 12345\n"
+    )
+    source = create_source(tmp_path / "source", {"asset.png": pointer})
+
+    result = run_builder(tmp_path, {"schema": (source, ('"asset.png"',))})
+
+    assert result.returncode == 1
+    assert "schema:asset.png is a Git LFS pointer" in result.stderr
+    assert not (tmp_path / "generated").exists()
+
+
+def test_git_timeout_is_reported_by_cli(tmp_path, source, monkeypatch, capsys):
+    builder = runpy.run_path(str(BUILDER))
+    output = tmp_path / "generated"
+    manifest = write_manifest(tmp_path, {"schema": (source, ('"text.md"',))})
+    real_run = subprocess.run
+
+    def time_out_fetch(command, **kwargs):
+        if "fetch" in command:
+            assert kwargs["timeout"] > 0
+            raise subprocess.TimeoutExpired(command, kwargs["timeout"])
+        return real_run(command, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", time_out_fetch)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [str(BUILDER), "--manifest", str(manifest), "--output-dir", str(output)],
+    )
+    assert builder["main"]() == 1
+    error = capsys.readouterr().err
+    assert f"Cannot fetch commit {source['revision']}" in error
+    assert "Git fetch timed out" in error
+    assert not output.exists()
+
+
+def test_reports_raw_html_images_in_markdown(tmp_path):
+    source = create_source(
+        tmp_path / "source",
+        {
+            "README.md": b"""Inline <img src="missing.png">.
+
+<picture><source srcset="available.png 1x, absent.png 2x"></picture>
+
+```html
+<img src="example.png">
+```
+""",
+            "available.png": b"\x00fixture\n",
+        },
+    )
+    result = run_builder(
+        tmp_path, {"schema": (source, ('"README.md"', '"available.png"'))}
+    )
+
+    assert result.returncode == 0, result.stderr
+    report = (
+        tmp_path / "generated/health-ri-metadata-v3.0.0-test-verification.txt"
+    ).read_text(encoding="utf-8")
+    assert "Missing internal Markdown link and HTML image targets (2)" in report
+    assert "README.md: 'missing.png'" in report
+    assert "README.md: 'absent.png'" in report
+
+
+def test_sigint_during_lock_creation_leaves_no_stale_lock(
+    tmp_path, source, monkeypatch
+):
+    builder = runpy.run_path(str(BUILDER))
+    output = tmp_path / "generated"
+    manifest = write_manifest(tmp_path, {"schema": (source, ('"text.md"',))})
+    real_mkdir = Path.mkdir
+
+    def interrupt_after_mkdir(path, *args, **kwargs):
+        real_mkdir(path, *args, **kwargs)
+        if path.name.endswith(".lock"):
+            signal.raise_signal(signal.SIGINT)
+
+    monkeypatch.setattr(Path, "mkdir", interrupt_after_mkdir)
+    original_handler = signal.signal(signal.SIGINT, signal.default_int_handler)
+    try:
+        with pytest.raises(KeyboardInterrupt):
+            builder["build_zip"](manifest, output)
+    finally:
+        signal.signal(signal.SIGINT, original_handler)
+    assert list(output.iterdir()) == []
+
+
+def test_contending_build_leaves_the_existing_lock(tmp_path, source):
+    output = tmp_path / "generated"
+    lock = output / ".health-ri-metadata-v3.0.0-test.lock"
+    lock.mkdir(parents=True)
+
+    result = run_builder(tmp_path, {"schema": (source, ('"text.md"',))})
+
+    assert result.returncode == 1
+    assert "Output lock exists" in result.stderr
+    assert list(output.iterdir()) == [lock]
 
 
 @pytest.mark.parametrize(

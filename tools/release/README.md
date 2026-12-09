@@ -10,7 +10,7 @@ hatch run python tools/release/build_zip.py --manifest tools/release/manifests/v
 
 The output directory contains `health-ri-metadata-v2.1.0.zip` and `health-ri-metadata-v2.1.0-verification.txt`. The report records the resolved source commits, the mapping and SHA-256 for each member, the ZIP's SHA-256, and any missing internal targets. The builder reads Git blobs in temporary repositories and verifies each ZIP member against those blobs. A successful rerun replaces the generated files for that version in the chosen directory.
 
-Use the ZIP and report from a successful run. If the process is forcibly terminated during output replacement, rerun it in a fresh output directory to produce a verified pair.
+Use the ZIP and report together after the command succeeds. Use a separate output directory for a rebuild while someone is using the previous outputs. If the process is forcibly terminated during output replacement, rerun it in a fresh output directory to produce a verified pair.
 
 ## What the `revision` field means
 
@@ -29,6 +29,8 @@ To find a commit's full SHA, open the desired commit on GitHub and copy its comm
 A plain entry such as `"README.md"` keeps the source path inside the archive root. To rename a file or move a folder, use an entry such as `{ path = "releases/v2.1.0/", destination = "Documentation" }`. This puts the snapshot's `index.html` at `health-ri-metadata-v2.1.0/Documentation/index.html` and keeps its images under `Documentation/src/images/`.
 
 The builder checks that each file or folder exists at its pinned commit. Overlapping selections of the same source file and ZIP destination produce one member. If different source files map to the same destination, the build reports both paths and stops.
+
+The builder fetches the complete snapshot at each pinned commit into a temporary Git repository. The download and temporary disk usage depend on all files at those commits. Each Git command has a two-minute timeout. A selected Git LFS pointer causes the build to stop with the affected path.
 
 The link check covers local Markdown links and images and HTML image references, including `srcset`. Relative URLs are resolved from the referencing member, and paths starting with `/` are resolved from the ZIP root. Link fragments and external URLs are outside this check. Missing targets are reported as findings and the selected files are packaged as listed.
 
