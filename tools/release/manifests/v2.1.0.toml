@@ -2,6 +2,7 @@ version = "v2.1.0"
 zip_date = 2026-01-01
 archive_root = "health-ri-metadata-v2.1.0"
 
+# Each revision pins a source repository to a full Git commit SHA.
 [sources.schema]
 url = "https://github.com/Health-RI/health-ri-metadata.git"
 revision = "c61ccb2415eeb4b1a803b05c3faacd4e4474e308"

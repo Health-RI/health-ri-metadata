@@ -10,10 +10,16 @@ hatch run python tools/release/build_zip.py --manifest tools/release/manifests/v
 
 The output directory contains `health-ri-metadata-v2.1.0.zip` and `health-ri-metadata-v2.1.0-verification.txt`. The report records the resolved source commits, the mapping and SHA-256 for each member, the ZIP's SHA-256, and any missing internal targets. The builder reads Git blobs in temporary repositories and verifies each ZIP member against those blobs. A successful rerun replaces the generated files for that version in the chosen directory.
 
+## What the `revision` field means
+
+In each source section, `url` identifies the Git repository and `revision` pins the exact commit to package. Use the full lowercase 40-character commit SHA. When a branch moves forward, a rebuild still reads the files from the pinned commit. The schema and documentation sections each have their own `revision`.
+
+To find a commit's full SHA, open the desired commit on GitHub and copy its commit ID. From a local clone, you can get the SHA for the commit you have checked out with `git rev-parse HEAD`. Set `revision` to the approved commit for each source when preparing a new release.
+
 ## Prepare a manifest for another release
 
 1. Copy [the v2.1.0 manifest](manifests/v2.1.0.toml) to a new file under `manifests/`. Set `version` to the release identifier, such as `v2.2.0`, and `zip_date` to an unquoted date in `YYYY-MM-DD` format. Set `archive_root` to the common folder in the ZIP, or omit it to place destinations at the ZIP root.
-2. Set the Git HTTPS URL and full lowercase commit SHA in each source section. For a schema-only release, remove the `[sources.documentation]` section.
+2. Set `url` to the Git HTTPS URL and [`revision`](#what-the-revision-field-means) to the approved commit SHA in each source section. For a schema-only release, remove the `[sources.documentation]` section.
 3. Edit each source's `include` list using paths relative to that repository's root. Use forward slashes. A file path includes that file. A folder path includes every committed file underneath it and preserves the subfolders. A trailing `/` requires the source path to be a folder.
 4. If the release includes documentation, choose the documentation commit that contains its published snapshot. Check the contents under `releases/<version>/` before selecting the whole folder. Map the snapshot and its images together so the HTML's relative image links still resolve in the ZIP. Select the citation and license from the same commit.
 5. Run the same command with the new manifest and output directory. Review the expanded file inventory and the link findings before using the ZIP as a release asset.
@@ -23,6 +29,10 @@ A plain entry such as `"README.md"` keeps the source path inside the archive roo
 The builder checks that each file or folder exists at its pinned commit. Overlapping selections of the same source file and ZIP destination produce one member. If different source files map to the same destination, the build reports both paths and stops.
 
 The link check covers local Markdown links and images and HTML image references, including `srcset`. Relative URLs are resolved from the referencing member, and paths starting with `/` are resolved from the ZIP root. Link fragments and external URLs are outside this check. Missing targets are reported as findings and the selected files are packaged as listed.
+
+## Run the builder tests
+
+From the repository root, run `hatch run pytest tests/test_release_zip.py`. The tests use temporary local Git repositories and exercise the same command that builds release packages.
 
 ## Historical findings for v2.1.0
 

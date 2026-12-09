@@ -1,4 +1,4 @@
-"""Exercise the release ZIP CLI against a local Git repository."""
+"""Exercise the release ZIP CLI against local Git repositories."""
 
 import hashlib
 import subprocess
@@ -35,16 +35,7 @@ def git(repo, *args):
     ).strip()
 
 
-@pytest.fixture
-def source(tmp_path):
-    repo = tmp_path / "source"
-    repo.mkdir()
-    git(repo, "init", "--quiet", "--template=", "--object-format=sha1")
-    (repo / "text.md").write_bytes(MARKDOWN)
-    (repo / "assets" / "previews").mkdir(parents=True)
-    (repo / "assets" / "previews" / "file name.png").write_bytes(b"\x00fixture\n")
-    (repo / "assets" / "cover.png").write_bytes(b"\x00cover\n")
-    (repo / "snapshot.html").write_bytes(HTML)
+def commit_source(repo):
     git(repo, "add", ".")
     git(
         repo,
@@ -57,28 +48,49 @@ def source(tmp_path):
         "-m",
         "Fixture",
     )
-    revision = git(repo, "rev-parse", "HEAD")
+    return git(repo, "rev-parse", "HEAD")
+
+
+def create_source(repo, contents):
+    repo.mkdir()
+    git(repo, "init", "--quiet", "--template=", "--object-format=sha1")
+    for path, data in contents.items():
+        file = repo / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(data)
+    return {"url": repo.as_uri(), "revision": commit_source(repo)}
+
+
+@pytest.fixture
+def source(tmp_path):
+    repo = tmp_path / "source"
+    snapshot = create_source(
+        repo,
+        {
+            "text.md": MARKDOWN,
+            "assets/previews/file name.png": b"\x00fixture\n",
+            "assets/cover.png": b"\x00cover\n",
+            "snapshot.html": HTML,
+        },
+    )
     (repo / "text.md").write_bytes(b"Uncommitted change")
     (repo / "assets" / "uncommitted.png").write_bytes(b"\x00uncommitted\n")
-    return {"url": repo.as_uri(), "revision": revision}
+    return snapshot
 
 
-def run_builder(tmp_path, source, includes, directory="generated"):
+def run_builder(tmp_path, sources, directory="generated"):
     path = tmp_path / "manifest.toml"
-    entries = "\n".join(f"    {selection}," for selection in includes)
-    path.write_text(
-        f"""version = "v3.0.0-test"
-zip_date = 2027-01-02
-
-[sources.schema]
+    manifest = ['version = "v3.0.0-test"\nzip_date = 2027-01-02\n']
+    for name, (source, includes) in sources.items():
+        entries = "\n".join(f"    {selection}," for selection in includes)
+        manifest.append(f"""[sources.{name}]
 url = "{source['url']}"
 revision = "{source['revision']}"
 include = [
 {entries}
 ]
-""",
-        encoding="utf-8",
-    )
+""")
+    path.write_text("\n".join(manifest), encoding="utf-8")
     return subprocess.run(  # noqa: S603
         [
             sys.executable,
@@ -95,7 +107,7 @@ include = [
 
 
 def test_schema_only_with_overlapping_folder_and_file_selections(tmp_path, source):
-    result = run_builder(tmp_path, source, INCLUDES)
+    result = run_builder(tmp_path, {"schema": (source, INCLUDES)})
     assert result.returncode == 0, result.stderr
     directory = tmp_path / "generated"
     zip_path = directory / "health-ri-metadata-v3.0.0-test.zip"
@@ -122,11 +134,78 @@ def test_schema_only_with_overlapping_folder_and_file_selections(tmp_path, sourc
     assert "guide.md: 'images/missing.png'" in report
     assert "pages/reference/page.html: 'absent.png'" in report
 
-    result = run_builder(tmp_path, source, reversed(INCLUDES), "second-build")
+    result = run_builder(
+        tmp_path, {"schema": (source, reversed(INCLUDES))}, "second-build"
+    )
     assert result.returncode == 0, result.stderr
     assert (
         tmp_path / "second-build" / zip_path.name
     ).read_bytes() == zip_path.read_bytes()
+
+
+def test_two_sources_use_pinned_commits_after_branches_advance(tmp_path):
+    schema_repo = tmp_path / "schema"
+    docs_repo = tmp_path / "documentation"
+    readme = b"Schema release notes\n"
+    html = b'<img src="diagram.png" alt="Schema diagram">'
+    diagram = b"\x00published diagram\n"
+    schema = create_source(schema_repo, {"README.md": readme})
+    docs = create_source(
+        docs_repo,
+        {"published/index.html": html, "published/diagram.png": diagram},
+    )
+
+    (schema_repo / "README.md").write_bytes(b"Newer schema notes\n")
+    (docs_repo / "published" / "diagram.png").write_bytes(b"Newer diagram\n")
+    (docs_repo / "published" / "draft.html").write_bytes(b"Newer draft\n")
+    later_schema = commit_source(schema_repo)
+    later_docs = commit_source(docs_repo)
+
+    result = run_builder(
+        tmp_path,
+        {
+            "schema": (schema, ('"README.md"',)),
+            "documentation": (
+                docs,
+                ('{ path = "published/", destination = "Documentation" }',),
+            ),
+        },
+    )
+    assert result.returncode == 0, result.stderr
+    directory = tmp_path / "generated"
+    with ZipFile(directory / "health-ri-metadata-v3.0.0-test.zip") as archive:
+        assert archive.namelist() == [
+            "Documentation/diagram.png",
+            "Documentation/index.html",
+            "README.md",
+        ]
+        assert archive.read("README.md") == readme
+        assert archive.read("Documentation/index.html") == html
+        assert archive.read("Documentation/diagram.png") == diagram
+    report = (directory / "health-ri-metadata-v3.0.0-test-verification.txt").read_text(
+        encoding="utf-8"
+    )
+    assert f"schema: {schema['url']} @ {schema['revision']}" in report
+    assert f"documentation: {docs['url']} @ {docs['revision']}" in report
+    assert later_schema not in report
+    assert later_docs not in report
+    assert "Missing internal Markdown link and HTML image targets (0)" in report
+
+
+@pytest.mark.parametrize(
+    ("revision", "error"),
+    [
+        ("HEAD", "requires a full, lowercase 40-character Git commit SHA"),
+        ("0" * 40, "Cannot fetch commit"),
+    ],
+)
+def test_rejects_non_commit_or_unavailable_revision(tmp_path, source, revision, error):
+    result = run_builder(
+        tmp_path, {"schema": ({**source, "revision": revision}, ('"text.md"',))}
+    )
+    assert result.returncode == 1
+    assert error in result.stderr
+    assert not (tmp_path / "generated").exists()
 
 
 @pytest.mark.parametrize(
@@ -154,7 +233,7 @@ def test_schema_only_with_overlapping_folder_and_file_selections(tmp_path, sourc
     ],
 )
 def test_rejects_invalid_file_mappings(tmp_path, source, selection, error):
-    result = run_builder(tmp_path, source, (selection, *INCLUDES[1:]))
+    result = run_builder(tmp_path, {"schema": (source, (selection, *INCLUDES[1:]))})
     assert result.returncode == 1
     assert error in result.stderr
     assert not (tmp_path / "generated").exists()
