@@ -4,7 +4,7 @@ These PDFs explain the modelling decisions behind specific releases of the Healt
 
 | PDF | Contents |
 | --- | --- |
-| [v2.0.0-rationale.pdf](v2.0.0-rationale.pdf) | Historical decision log for the initial v2 release. [Markdown source](../V2_decisionLog.md) |
+| [v2.0.0-rationale.pdf](v2.0.0-rationale.pdf) | Historical decision log for the initial v2 release. [Archived Markdown source](https://github.com/Health-RI/health-ri-metadata/blob/fe81f2afc2f0e2bca3f67346f9f7540200a80de1/Documents/V2_decisionLog.md) |
 | [v2.1.0-rationale.pdf](v2.1.0-rationale.pdf) | Published modelling rationale and design considerations for v2.1.0. [Zenodo DOI for citation](https://doi.org/10.5281/zenodo.24396797) |
 
 ## Add a rationale PDF
