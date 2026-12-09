@@ -130,6 +130,8 @@ def test_schema_only_with_different_layout(tmp_path, manifest):
         ("destination", "pages/reference/page.html", "Duplicate archive destination"),
         ("destination", "../outside.txt", "Unsafe archive path"),
         ("destination", "C:/outside.txt", "Unsafe archive path"),
+        ("destination", "CONIN$", "Unsafe archive path"),
+        ("destination", "assets/conout$.txt", "Unsafe archive path"),
         ("destination", "assets", "both a file and a directory"),
     ],
 )

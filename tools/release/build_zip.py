@@ -86,7 +86,9 @@ def validate_path(value: object, *, archive: bool) -> None:
             if (
                 re.search(r'[<>:"|?*]', part)
                 or part.endswith((".", " "))
-                or re.fullmatch(r"CON|PRN|AUX|NUL|(?:COM|LPT)[1-9¹²³]", stem)
+                or re.fullmatch(
+                    r"CON|CONIN\$|CONOUT\$|PRN|AUX|NUL|(?:COM|LPT)[1-9¹²³]", stem
+                )
             ):
                 fail(f"Unsafe archive path: {value!r}")
 
