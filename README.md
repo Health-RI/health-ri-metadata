@@ -19,6 +19,8 @@ The [latest model release](https://github.com/Health-RI/health-ri-metadata/relea
 
 ## Modelling rationale
 
+The [modelling rationale index](Documents/modelling-rationale/README.md) links to the historical v2 decision log and release-specific rationale PDFs.
+
 [Health-RI Metadata Schema v2.1.0: Modelling Rationale and Design Considerations](https://doi.org/10.5281/zenodo.24396797) complements the technical specifications by explaining why the release reuses existing properties and introduces new Health-RI terms, how the controlled value lists were curated, and how the release advances alignment with HealthDCAT-AP.
 
 ## How to cite
