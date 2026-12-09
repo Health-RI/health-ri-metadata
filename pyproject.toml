@@ -28,6 +28,9 @@ filterwarnings = [
 [tool.hatch.build.targets.wheel]
 packages = ["tests/"]
 
+[tool.hatch.envs.default]
+dependencies = ["markdown-it-py ~= 4.0"]
+
 [tool.hatch.envs.default.scripts]
 test = "pytest {args:tests}"
 

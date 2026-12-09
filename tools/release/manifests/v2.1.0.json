@@ -1,0 +1,286 @@
+{
+  "version": "v2.1.0",
+  "zip_date": "2026-01-01",
+  "sources": {
+    "schema": {
+      "url": "https://github.com/Health-RI/health-ri-metadata.git",
+      "revision": "c61ccb2415eeb4b1a803b05c3faacd4e4474e308"
+    },
+    "documentation": {
+      "url": "https://github.com/Health-RI/metadata-documentation.git",
+      "revision": "06c4e204623a8ffb096f3585804319017bf14097"
+    }
+  },
+  "files": [
+    {
+      "source": "schema",
+      "path": "CHANGELOG.md",
+      "destination": "health-ri-metadata-v2.1.0/CHANGELOG.md"
+    },
+    {
+      "source": "schema",
+      "path": "CITATION.cff",
+      "destination": "health-ri-metadata-v2.1.0/CITATION.cff"
+    },
+    {
+      "source": "documentation",
+      "path": "CITATION.cff",
+      "destination": "health-ri-metadata-v2.1.0/Documentation/CITATION.cff"
+    },
+    {
+      "source": "documentation",
+      "path": "LICENSE.md",
+      "destination": "health-ri-metadata-v2.1.0/Documentation/LICENSE.md"
+    },
+    {
+      "source": "documentation",
+      "path": "releases/v2.1.0/index.html",
+      "destination": "health-ri-metadata-v2.1.0/Documentation/index.html"
+    },
+    {
+      "source": "documentation",
+      "path": "releases/v2.1.0/src/images/HRI_metadata_V2.1.png",
+      "destination": "health-ri-metadata-v2.1.0/Documentation/src/images/HRI_metadata_V2.1.png"
+    },
+    {
+      "source": "documentation",
+      "path": "releases/v2.1.0/src/images/health-ri-logo-blue.png",
+      "destination": "health-ri-metadata-v2.1.0/Documentation/src/images/health-ri-logo-blue.png"
+    },
+    {
+      "source": "documentation",
+      "path": "releases/v2.1.0/src/images/health-ri-logo-white.png",
+      "destination": "health-ri-metadata-v2.1.0/Documentation/src/images/health-ri-logo-white.png"
+    },
+    {
+      "source": "schema",
+      "path": "Documents/Controlled_Vocabularies_Instructions.xlsx",
+      "destination": "health-ri-metadata-v2.1.0/Documents/Controlled_Vocabularies_Instructions.xlsx"
+    },
+    {
+      "source": "schema",
+      "path": "Documents/Health-RI_v2.1.0-for-FDP.xlsx",
+      "destination": "health-ri-metadata-v2.1.0/Documents/Health-RI_v2.1.0-for-FDP.xlsx"
+    },
+    {
+      "source": "schema",
+      "path": "Documents/Health-RI_v2.1.0.xlsx",
+      "destination": "health-ri-metadata-v2.1.0/Documents/Health-RI_v2.1.0.xlsx"
+    },
+    {
+      "source": "schema",
+      "path": "Documents/README.md",
+      "destination": "health-ri-metadata-v2.1.0/Documents/README.md"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/Example-Data/README.md",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/Example-Data/README.md"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/Example-Data/example-catalog.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/Example-Data/example-catalog.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/Example-Data/example-dataservice.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/Example-Data/example-dataservice.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/Example-Data/example-dataset.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/Example-Data/example-dataset.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/Example-Data/example-distribution.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/Example-Data/example-distribution.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/FairDataPointShape/Catalog.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/FairDataPointShape/Catalog.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/FairDataPointShape/DataService.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/FairDataPointShape/DataService.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/FairDataPointShape/Dataset.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/FairDataPointShape/Dataset.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/FairDataPointShape/DatasetSeries.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/FairDataPointShape/DatasetSeries.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/FairDataPointShape/Distribution.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/FairDataPointShape/Distribution.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/FairDataPointShape/README.md",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/FairDataPointShape/README.md"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/FairDataPointShape/Resource.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/FairDataPointShape/Resource.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/FairDataPointShape/TableGroup.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/FairDataPointShape/TableGroup.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/README.md",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/README.md"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-activity.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-activity.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-adms_identifier.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-adms_identifier.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-agent.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-agent.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-attribution.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-attribution.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-catalogue.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-catalogue.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-checksum.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-checksum.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-column.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-column.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-dataservice.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-dataservice.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-dataset.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-dataset.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-datasetseries.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-datasetseries.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-distribution.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-distribution.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-kind.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-kind.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-periodoftime.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-periodoftime.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-provenancestatement.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-provenancestatement.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-qualitycertificate.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-qualitycertificate.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-relationship.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-relationship.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-resource.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-resource.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-table.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-table.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/PiecesShape/hrishapes-tablegroup.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/PiecesShape/hrishapes-tablegroup.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/Properties.yaml",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/Properties.yaml"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/README.md",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/README.md"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/ValidationShape/HRI-Datamodel-shapes.ttl",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/ValidationShape/HRI-Datamodel-shapes.ttl"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/ValidationShape/README.md",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/ValidationShape/README.md"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/ValueLists/README.md",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/ValueLists/README.md"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/ValueLists/edam-has-topic.tsv",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/ValueLists/edam-has-topic.tsv"
+    },
+    {
+      "source": "schema",
+      "path": "Formalisation(shacl)/Core/ValueLists/schema-measurement-technique.tsv",
+      "destination": "health-ri-metadata-v2.1.0/Formalisation(shacl)/Core/ValueLists/schema-measurement-technique.tsv"
+    },
+    {
+      "source": "schema",
+      "path": "LICENSE",
+      "destination": "health-ri-metadata-v2.1.0/LICENSE"
+    },
+    {
+      "source": "schema",
+      "path": "README.md",
+      "destination": "health-ri-metadata-v2.1.0/README.md"
+    }
+  ]
+}
