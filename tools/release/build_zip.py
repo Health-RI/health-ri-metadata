@@ -3,7 +3,6 @@
 
 import argparse
 import hashlib
-import json
 import os
 import posixpath
 import re
@@ -11,7 +10,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 import zipfile
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import date
 from html.parser import HTMLParser
@@ -32,9 +33,17 @@ class ReleaseError(RuntimeError):
 
 
 @dataclass(frozen=True)
+class Selection:
+    path: str
+    destination: str
+    folder_only: bool
+
+
+@dataclass(frozen=True)
 class Source:
     url: str
     revision: str
+    includes: list[Selection]
 
 
 @dataclass(frozen=True)
@@ -42,37 +51,29 @@ class File:
     source: str
     path: str
     destination: str
+    object_id: str
 
 
 @dataclass(frozen=True)
 class Manifest:
     version: str
     zip_date: date
+    archive_root: str
     sources: dict[str, Source]
-    files: list[File]
 
 
 def fail(message: str) -> Never:
     raise ReleaseError(message)
 
 
-def unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            fail(f"Duplicate JSON key: {key!r}")
-        result[key] = value
-    return result
-
-
 def require_fields(value: object, fields: set[str], context: str) -> None:
     if not isinstance(value, dict) or set(value) != fields:
         fail(
-            f"{context} must be an object with these fields: {', '.join(sorted(fields))}"
+            f"{context} must be a table with these fields: {', '.join(sorted(fields))}"
         )
 
 
-def validate_path(value: object, *, archive: bool) -> None:
+def validate_path(value: object, *, archive: bool) -> str:
     label = "archive" if archive else "source"
     if (
         not isinstance(value, str)
@@ -91,11 +92,46 @@ def validate_path(value: object, *, archive: bool) -> None:
                 )
             ):
                 fail(f"Unsafe archive path: {value!r}")
+    return value
+
+
+def load_includes(values: object, source_name: str) -> list[Selection]:
+    if not isinstance(values, list) or not values:
+        fail(f"Source {source_name!r} must have a nonempty include list.")
+    includes = []
+    for index, value in enumerate(values, start=1):
+        if isinstance(value, str):
+            path = value
+            destination = value.removesuffix("/")
+        else:
+            require_fields(
+                value,
+                {"path", "destination"},
+                f"Source {source_name!r} include entry {index}",
+            )
+            path, destination = value["path"], value["destination"]
+        folder_only = isinstance(path, str) and path.endswith("/")
+        if folder_only:
+            path = path.removesuffix("/")
+        includes.append(
+            Selection(
+                validate_path(path, archive=False),
+                validate_path(destination, archive=True),
+                folder_only,
+            )
+        )
+    return includes
 
 
 def load_manifest(path: Path) -> Manifest:
-    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
-    require_fields(data, {"version", "zip_date", "sources", "files"}, "Manifest")
+    with path.open("rb") as stream:
+        data = tomllib.load(stream)
+    fields = {"version", "zip_date", "sources"}
+    archive_root = ""
+    if "archive_root" in data:
+        fields.add("archive_root")
+        archive_root = validate_path(data["archive_root"], archive=True)
+    require_fields(data, fields, "Manifest")
     version = data["version"]
     if not isinstance(version, str) or not re.fullmatch(
         r"v[0-9][A-Za-z0-9.+-]*", version
@@ -103,25 +139,19 @@ def load_manifest(path: Path) -> Manifest:
         fail(
             "Manifest version must start with v and a digit and use only letters, digits, dots, + or -."
         )
-    try:
-        zip_date = date.fromisoformat(data["zip_date"])
-    except (TypeError, ValueError):
-        fail("Manifest zip_date must be a date in YYYY-MM-DD format.")
-    if (
-        zip_date.isoformat() != data["zip_date"]
-        or not ZIP_MIN_YEAR <= zip_date.year <= ZIP_MAX_YEAR
-    ):
+    zip_date = data["zip_date"]
+    if type(zip_date) is not date or not ZIP_MIN_YEAR <= zip_date.year <= ZIP_MAX_YEAR:
         fail(
-            f"Manifest zip_date must be in YYYY-MM-DD format with a year from {ZIP_MIN_YEAR} to {ZIP_MAX_YEAR}."
+            f"Manifest zip_date must be an unquoted YYYY-MM-DD date with a year from {ZIP_MIN_YEAR} to {ZIP_MAX_YEAR}."
         )
 
     sources = {}
     if not isinstance(data["sources"], dict) or not data["sources"]:
-        fail("Manifest sources must be a nonempty object.")
+        fail("Manifest must have at least one source section.")
     for name, source in data["sources"].items():
         if not re.fullmatch(r"[a-zA-Z0-9_-]+", name):
             fail(f"Invalid source name: {name!r}")
-        require_fields(source, {"url", "revision"}, f"Source {name!r}")
+        require_fields(source, {"url", "revision", "include"}, f"Source {name!r}")
         url, revision = source["url"], source["revision"]
         if (
             not isinstance(url, str)
@@ -143,23 +173,8 @@ def load_manifest(path: Path) -> Manifest:
             fail(
                 f"Source {name!r} requires a full, lowercase 40-character Git commit SHA."
             )
-        sources[name] = Source(url, revision)
-
-    if not isinstance(data["files"], list) or not data["files"]:
-        fail("Manifest files must be a nonempty array.")
-    files = {}
-    for index, row in enumerate(data["files"], start=1):
-        require_fields(row, {"source", "path", "destination"}, f"File {index}")
-        source, path, destination = row["source"], row["path"], row["destination"]
-        if not isinstance(source, str) or source not in sources:
-            fail(f"File {index} refers to an unknown source: {source!r}")
-        validate_path(path, archive=False)
-        validate_path(destination, archive=True)
-        if destination in files:
-            fail(f"Duplicate archive destination: {destination!r}")
-        files[destination] = File(source, path, destination)
-    validate_archive_layout(files)
-    return Manifest(version, zip_date, sources, [files[name] for name in sorted(files)])
+        sources[name] = Source(url, revision, load_includes(source["include"], name))
+    return Manifest(version, zip_date, archive_root, sources)
 
 
 def validate_archive_layout(files: dict[str, File]) -> None:
@@ -222,37 +237,79 @@ def fetch_source(repository: Path, name: str, source: Source) -> str:
     return resolved
 
 
-def git_blob(repository: Path, revision: str, item: File) -> bytes:
-    record = git(repository, "ls-tree", "-z", revision, "--", f":(literal){item.path}")
-    if not record:
-        fail(f"Missing source file {item.source}:{item.path} at {revision}.")
-    metadata, path = record.removesuffix(b"\0").split(b"\t", 1)
-    mode, entry_type, object_id = metadata.split()
-    if (
-        path != item.path.encode("utf-8")
-        or mode not in {b"100644", b"100755"}
-        or entry_type != b"blob"
-    ):
-        fail(
-            f"Source path is not a regular Git file: {item.source}:{item.path} at {revision}."
-        )
-    return git(repository, "cat-file", "blob", object_id.decode("ascii"))
+def expand_includes(
+    repository: Path, name: str, source: Source, revision: str, archive_root: str
+) -> Iterator[File]:
+    paths = sorted({include.path for include in source.includes})
+    pathspecs = [f":(literal){path}" for path in paths]
+    listing = git(repository, "ls-tree", "-r", "-t", "-z", revision, "--", *pathspecs)
+    entries = {}
+    for record in listing.split(b"\0")[:-1]:
+        metadata, raw_path = record.split(b"\t", 1)
+        mode, kind, object_id = metadata.split()
+        entries[raw_path.decode("utf-8")] = (mode, kind, object_id.decode("ascii"))
+
+    for include in source.includes:
+        entry = entries.get(include.path)
+        if entry is None:
+            fail(f"Missing source path {name}:{include.path} at {revision}.")
+        if entry[1] == b"tree":
+            prefix = include.path + "/"
+            files = [
+                path
+                for path, (_, kind, _) in entries.items()
+                if path.startswith(prefix) and kind != b"tree"
+            ]
+            if not files:
+                fail(f"Source folder {name}:{include.path} has no files at {revision}.")
+        elif include.folder_only:
+            fail(
+                f"Source path is not a Git folder: {name}:{include.path} at {revision}."
+            )
+        else:
+            files = [include.path]
+
+        for path in files:
+            mode, kind, object_id = entries[path]
+            if mode not in {b"100644", b"100755"} or kind != b"blob":
+                fail(
+                    f"Source path is not a regular Git file: {name}:{path} at {revision}."
+                )
+            destination = include.destination + path.removeprefix(include.path)
+            if archive_root:
+                destination = f"{archive_root}/{destination}"
+            yield File(name, path, validate_path(destination, archive=True), object_id)
 
 
-def collect_files(manifest: Manifest) -> tuple[dict[str, str], dict[str, bytes]]:
+def collect_files(
+    manifest: Manifest,
+) -> tuple[dict[str, str], dict[str, File], dict[str, bytes]]:
     commits = {}
-    contents = {}
+    files = {}
     with tempfile.TemporaryDirectory(prefix="health-ri-release-sources-") as source_dir:
         repositories = {}
-        for index, name in enumerate(sorted({item.source for item in manifest.files})):
+        for index, (name, source) in enumerate(sorted(manifest.sources.items())):
             repository = Path(source_dir) / str(index)
             repositories[name] = repository
-            commits[name] = fetch_source(repository, name, manifest.sources[name])
-        for item in manifest.files:
-            contents[item.destination] = git_blob(
-                repositories[item.source], commits[item.source], item
+            revision = fetch_source(repository, name, source)
+            commits[name] = revision
+            for item in expand_includes(
+                repository, name, source, revision, manifest.archive_root
+            ):
+                previous = files.setdefault(item.destination, item)
+                if previous != item:
+                    fail(
+                        f"Duplicate archive destination {item.destination!r}: "
+                        f"{previous.source}:{previous.path} and {item.source}:{item.path}."
+                    )
+        validate_archive_layout(files)
+        contents = {
+            destination: git(
+                repositories[item.source], "cat-file", "blob", item.object_id
             )
-    return commits, contents
+            for destination, item in sorted(files.items())
+        }
+    return commits, files, contents
 
 
 def srcset_urls(value: str):
@@ -350,6 +407,8 @@ def write_report(
     archive: Path,
     manifest: Manifest,
     commits: dict[str, str],
+    *,
+    files: dict[str, File],
     contents: dict[str, bytes],
 ) -> None:
     with archive.open("rb") as stream:
@@ -367,8 +426,8 @@ def write_report(
     lines.extend(
         ["", "Inventory (member SHA-256, byte count, source => archive path):"]
     )
-    for item in manifest.files:
-        data = contents[item.destination]
+    for destination, data in contents.items():
+        item = files[destination]
         lines.append(
             f"  {hashlib.sha256(data).hexdigest()}  {len(data):>9} B  {item.source}:{item.path} => {item.destination}"
         )
@@ -382,7 +441,7 @@ def write_report(
 
 def build_zip(manifest_path: Path, output_dir: Path) -> tuple[Path, Path]:
     manifest = load_manifest(manifest_path)
-    commits, contents = collect_files(manifest)
+    commits, files, contents = collect_files(manifest)
     stem = f"health-ri-metadata-{manifest.version}"
     archive = output_dir / f"{stem}.zip"
     report = output_dir / f"{stem}-verification.txt"
@@ -394,7 +453,9 @@ def build_zip(manifest_path: Path, output_dir: Path) -> tuple[Path, Path]:
         )
         write_zip(staged_zip, manifest.zip_date, contents)
         verify_zip(staged_zip, contents)
-        write_report(staged_report, staged_zip, manifest, commits, contents)
+        write_report(
+            staged_report, staged_zip, manifest, commits, files=files, contents=contents
+        )
 
         lock = output_dir / f".{stem}.lock"
         try:
@@ -423,7 +484,7 @@ def build_zip(manifest_path: Path, output_dir: Path) -> tuple[Path, Path]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--manifest", type=Path, required=True, help="Path to the release manifest JSON"
+        "--manifest", type=Path, required=True, help="Path to the release manifest TOML"
     )
     parser.add_argument(
         "--output-dir",

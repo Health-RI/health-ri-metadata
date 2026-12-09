@@ -1,0 +1,38 @@
+version = "v2.1.0"
+zip_date = 2026-01-01
+archive_root = "health-ri-metadata-v2.1.0"
+
+[sources.schema]
+url = "https://github.com/Health-RI/health-ri-metadata.git"
+revision = "c61ccb2415eeb4b1a803b05c3faacd4e4474e308"
+include = [
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "LICENSE",
+    "README.md",
+
+    # Workbooks and their guide as selected for the published ZIP.
+    "Documents/Controlled_Vocabularies_Instructions.xlsx",
+    "Documents/Health-RI_v2.1.0-for-FDP.xlsx",
+    "Documents/Health-RI_v2.1.0.xlsx",
+    "Documents/README.md",
+
+    # Core files and complete selected subfolders.
+    "Formalisation(shacl)/Core/Properties.yaml",
+    "Formalisation(shacl)/Core/README.md",
+    "Formalisation(shacl)/Core/Example-Data/",
+    "Formalisation(shacl)/Core/FairDataPointShape/",
+    "Formalisation(shacl)/Core/PiecesShape/",
+    "Formalisation(shacl)/Core/ValidationShape/",
+    "Formalisation(shacl)/Core/ValueLists/",
+]
+
+[sources.documentation]
+url = "https://github.com/Health-RI/metadata-documentation.git"
+revision = "06c4e204623a8ffb096f3585804319017bf14097"
+include = [
+    # Move the published snapshot as a unit so its relative image links still work.
+    { path = "releases/v2.1.0/", destination = "Documentation" },
+    { path = "CITATION.cff", destination = "Documentation/CITATION.cff" },
+    { path = "LICENSE.md", destination = "Documentation/LICENSE.md" },
+]
