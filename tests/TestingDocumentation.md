@@ -24,7 +24,11 @@ error message was.
 
 ## Developing your own tests
 
-> **Note:** This section is to be expanded
+The harness uses [pytest](https://docs.pytest.org/), RDFLib, and [pySHACL](https://github.com/RDFLib/pySHACL).
+The [fixture guide](testdata/README.md) describes the two canonical data graphs and their named records.
 
-The testing is performed using [pySHACL](https://github.com/RDFLib/pySHACL) and [pytest](https://docs.pytest.org/).
-Full documentation on these tools is currently outside of the scope of this document.
+The combined-shape tests check the full conforming graph and the expected report for the invalid graph. FDP bundle cases check the intended target class and focus nodes. This includes a Catalog with no Dataset links, as allowed by the FDP shapes.
+
+For a single-property test, start with the `canonical_dataset` fixture or another isolated conforming record, including any needed supporting triples. Change one condition per case. Parameterize distinct inputs with readable IDs. For dateTime lexical tests, construct the input with `Literal(..., normalize=False)` and pass the RDFLib graph directly to pySHACL.
+
+For a positive case, check conformance, the target, and zero validation results. For a negative case, check the expected focus node, path, constraint component, severity, source shape, and value where relevant. Check nested results under their parent and any corresponding direct results from supporting class shapes. This keeps unrelated violations from satisfying a negative assertion.
