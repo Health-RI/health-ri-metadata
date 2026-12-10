@@ -3,9 +3,11 @@ from pathlib import Path
 import pytest
 from pyshacl.entrypoints import meta_validate
 from rdflib import Graph
+from rdflib.namespace import RDF, SH
 from rdflib.plugins.parsers.notation3 import BadSyntax
 
 SHACL_ROOT = Path(__file__).resolve().parents[1] / "Formalisation(shacl)"
+# Only Health-RI-authored shape files; reused community standards are reference materials.
 SHAPE_PATTERNS = (
     "Core/PiecesShape/**/*.ttl",
     "Core/FairDataPointShape/**/*.ttl",
@@ -34,6 +36,11 @@ def test_shape_integrity(shape_path):
         shapes = Graph().parse(shape_path, format="turtle")
     except BadSyntax as exc:
         pytest.fail(f"{shape_path}: invalid Turtle syntax: {exc}")
+
+    # Health-RI shape files explicitly declare at least one node or property shape.
+    assert (None, RDF.type, SH.NodeShape) in shapes or (None, RDF.type, SH.PropertyShape) in shapes, (
+        f"{shape_path}: no SHACL node or property shape declarations found"
+    )
 
     # Validate the shapes graph itself, without requiring example metadata.
     conforms, _, result_text = meta_validate(shapes, inference="none", allow_warnings=False)
