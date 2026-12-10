@@ -1,7 +1,9 @@
 import pytest
 from pyshacl import validate
-from rdflib import Graph, Literal, URIRef
-from rdflib.namespace import DCAT, DCTERMS, FOAF, RDF, SH, VCARD
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCAT, DCTERMS, FOAF, RDF, SH
+
+VCARD = Namespace("http://www.w3.org/2006/vcard/ns#")
 
 
 @pytest.mark.parametrize(
