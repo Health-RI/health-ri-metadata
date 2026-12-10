@@ -1,6 +1,6 @@
 import pytest
 from pyshacl import validate
-from rdflib import Graph
+from rdflib import Graph, URIRef
 from rdflib.namespace import DCAT, DCTERMS, RDF, SH
 
 
@@ -32,7 +32,8 @@ def test_dataset_without_modified():
     datasets = list(data.subjects(RDF.type, DCAT.Dataset))
     assert len(datasets) == 1
     assert (datasets[0], DCTERMS.modified, None) not in data
-    assert (None, SH.targetClass, DCAT.Dataset) in shapes
+    dataset_shape = URIRef("http://data.health-ri.nl/core/p2/DatasetShape")
+    assert (dataset_shape, SH.targetClass, DCAT.Dataset) in shapes
 
     conform, _, result_text = validate(
         data_graph=data,
