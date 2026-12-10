@@ -12,6 +12,9 @@ the shapes against test data of which we know the expected test result.
 GitHub Actions runs the tests when a pull request changes files that match the `pull_request.paths`
 patterns in the [SHACL workflow](../.github/workflows/ci.yml).
 
+To run the same workflow manually, open **Actions** in GitHub, select **Automated SHACL validation testing**,
+choose **Run workflow**, select the branch to test, and click **Run workflow** again.
+
 Use a Python version that meets the [`requires-python` requirement in `pyproject.toml`](../pyproject.toml).
 Install [Hatch](https://hatch.pypa.io/latest/) using the
 [installation instructions for your operating system](https://hatch.pypa.io/latest/install/).
