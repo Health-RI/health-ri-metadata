@@ -1,0 +1,32 @@
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+        args: [--assume-in-merge]
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        types_or: [python, pyi]
+  - repo: https://github.com/psf/black-pre-commit-mirror
+    rev: 26.12.0
+    hooks:
+      - id: black
+        args: [--check]
+  - repo: local
+    hooks:
+      - id: commitlint
+        name: Lint commit message
+        entry: commitlint --config .commitlintrc.json --edit
+        language: node
+        stages: [commit-msg]
+        additional_dependencies:
+          - '@commitlint/cli@19.2.1'
+          - '@commitlint/config-conventional@19.1.0'

@@ -1,8 +1,8 @@
 [project]
 name = "healthri-metadata"
 version = "1.0"
-requires-python = ">=3.8"
-dependencies = ["rdflib ~= 7.6", "pyshacl ~= 0.31", "pytest ~= 8.4"]
+requires-python = ">=3.12"
+dependencies = ["rdflib ~= 7.6", "pyshacl ~= 0.40.2", "pytest ~= 9.2"]
 
 [build-system]
 requires = ["hatchling >= 1.27.0"]
@@ -64,7 +64,7 @@ lint.select = [
     "W",
     "YTT",
 ]
-target-version = "py38"
+target-version = "py312"
 line-length = 120
 lint.ignore = [
     # Allow non-abstract empty methods in abstract base classes

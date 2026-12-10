@@ -3,11 +3,11 @@
 
 #### New properties Based on user requirements
 The following properties have been added to meet user requirements
-- Dataset: domain of the data (including [value list for edam:has_topic](https://github.com/Health-RI/health-ri-metadata/blob/master/Formalisation(shacl)/Core/ValueLists/edam-has-topic.tsv))
-- Dataset: measurement technique (including [value list for schema:measurementTechnique](https://github.com/Health-RI/health-ri-metadata/blob/master/Formalisation(shacl)/Core/ValueLists/schema-measurement-technique.tsv))
+- Dataset: domain of the data (including [value list for edam:has_topic](https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation%28shacl%29/Core/ValueLists/edam-has-topic.tsv))
+- Dataset: measurement technique (including [value list for schema:measurementTechnique](https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation%28shacl%29/Core/ValueLists/schema-measurement-technique.tsv))
 - Dataset: health condition of interest
 - Dataset: anatomical location covered
-#### New classes and properties for HealthDCAT-AP compliance
+#### New classes and properties for closer alignment with HealthDCAT-AP
 The following classes and properties have been added:
 - Dataset: alternative
 - Dataset: landing page
