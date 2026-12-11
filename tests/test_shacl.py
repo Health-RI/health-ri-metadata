@@ -1,5 +1,7 @@
 import pytest
 from pyshacl import validate
+from rdflib import Graph, URIRef
+from rdflib.namespace import DCAT, DCTERMS, RDF, SH
 
 
 @pytest.mark.parametrize(
@@ -24,11 +26,28 @@ def test_core_shapes_examples(shacl, example):
     assert conform, result_text
 
 
+def test_dataset_without_modified():
+    data = Graph().parse(get_testcase_path("dataset-nomodified"), format="turtle")
+    shapes = Graph().parse(get_shacl_path("Dataset"), format="turtle")
+    datasets = list(data.subjects(RDF.type, DCAT.Dataset))
+    assert len(datasets) == 1
+    assert (datasets[0], DCTERMS.modified, None) not in data
+    dataset_shape = URIRef("http://data.health-ri.nl/core/p2/DatasetShape")
+    assert (dataset_shape, SH.targetClass, DCAT.Dataset) in shapes
+
+    conform, _, result_text = validate(
+        data_graph=data,
+        shacl_graph=shapes,
+        allow_warnings=False,
+        meta_shacl=True,
+    )
+    assert conform, result_text
+
+
 @pytest.mark.parametrize(
     ("shacl", "example"),
     [
         ("Dataset", "example-dataset-bad"),
-        ("Dataset", "dataset-nomodified"),
         ("Dataset", "dataset-nopublisher"),
         ("Dataset", "dataset-nolicense"),
         ("Dataset", "dataset-nodescription"),
