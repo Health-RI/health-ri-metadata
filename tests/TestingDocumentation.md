@@ -32,3 +32,9 @@ The combined-shape tests check the full conforming graph and the expected report
 For a single-property test, start with the `canonical_dataset` fixture or another isolated conforming record, including any needed supporting triples. Change one condition per case. Parameterize distinct inputs with readable IDs. For dateTime lexical tests, construct the input with `Literal(..., normalize=False)` and pass the RDFLib graph directly to pySHACL.
 
 For a positive case, check conformance, the target, and zero validation results. For a negative case, check the expected focus node, path, constraint component, severity, source shape, and value where relevant. Check nested results under their parent and any corresponding direct results from supporting class shapes. This keeps unrelated violations from satisfying a negative assertion.
+
+## Core shape composition
+
+Run `hatch run pytest tests/test_shape_composition.py` to check that the combined graph contains all the individual core shapes and that each FDP bundle contains its configured pieces. These tests compare RDF graphs, so Turtle formatting and blank-node labels may differ. They also check that each `sh:node` reference resolves to a declared shape in the same graph.
+
+Keep the bundle table in the test module aligned with the `schemas` mapping in [Properties.yaml](../Formalisation%28shacl%29/Core/Properties.yaml). The FDP comparisons exclude the descriptive fields on ontology headers that differ during bundling. All remaining triples are compared, including constraints, targets and lists.
