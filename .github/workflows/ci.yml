@@ -5,6 +5,7 @@ on:
     paths:
       - 'Formalisation(shacl)/**'
       - 'tests/**'
+      - 'tools/release/**'
       - 'pyproject.toml'
       - '.github/workflows/ci.yml'
 jobs:
