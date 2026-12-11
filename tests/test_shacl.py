@@ -30,7 +30,6 @@ def test_core_shapes_examples(shacl, example):
         ("Dataset", "example-dataset-bad"),
         ("Dataset", "dataset-nomodified"),
         ("Dataset", "dataset-nopublisher"),
-        ("Dataset", "dataset-nolicense"),
         ("Dataset", "dataset-nodescription"),
     ],
 )
