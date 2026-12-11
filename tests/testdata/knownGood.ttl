@@ -19,6 +19,13 @@
 @prefix csvw: <http://www.w3.org/ns/csvw#> .
 @prefix hri: <https://w3id.org/health-ri/metadata-vocabulary#> .
 
+<http://www.example.com/test_catalog>
+        a                               dcat:Catalog ;
+        dct:title                       "Example health data catalog"@en ;
+        dct:description                 "Catalog for testing the Health-RI FDP shapes"@en ;
+        dct:publisher                   <internalURI:publisher2> ;
+        dcat:contactPoint                <internalURI:contactPoint2> .
+
 <http://www.example.com/test_dataset>
         a                               dcat:Resource , dcat:Dataset ;
         dct:accessRights                <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
