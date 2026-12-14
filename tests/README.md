@@ -1,3 +1,3 @@
 # SHACL tests
 
-Contains the SHACL test harness and RDF test fixtures for the core shapes. See [TestingDocumentation.md](TestingDocumentation.md) for the existing test setup and execution instructions.
+Contains the SHACL test harness for the core shapes. The two canonical RDF fixtures are in [testdata/](testdata/). See [TestingDocumentation.md](TestingDocumentation.md) for setup, execution, and how to add cases.

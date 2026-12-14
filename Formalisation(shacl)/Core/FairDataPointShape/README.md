@@ -8,4 +8,4 @@ The existing preprocessing target documented for these files is FDP Reference Im
 
 ## Automated tests
 
-[test_shacl.py](../../../tests/test_shacl.py) uses pytest and pySHACL to validate example RDF data against the Catalog, Dataset, Distribution, and Data Service bundles. Additional test cases focus on Dataset. These tests do not cover every bundle or exercise a running FDP installation.
+The automated tests use pytest and pySHACL to validate canonical test data against the Catalog, Dataset, Distribution, and Data Service bundles. They also check individual Dataset constraints and run whole-graph tests against the combined validation shapes. These are offline checks of the authored shapes.

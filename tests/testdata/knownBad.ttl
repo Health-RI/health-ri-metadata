@@ -19,16 +19,16 @@
 @prefix csvw: <http://www.w3.org/ns/csvw#> .
 @prefix hri: <https://w3id.org/health-ri/metadata-vocabulary#> .
 
-# ERRORS:
-# - Dataset.minTypicalAge is not a non negative integer
-# - Dataset.creator is missing
-# - Dataset.has_topic is not using a correct value
-# - Distribution.availability is not using controlled vocabulary 
-# - Kind.hasEmail not using "mailto" prefix 
-# - Dataset.measurement_technique is not using a correct value
-# - Dataset.anatomical_location is not using a term from SNOMED
-# - Dataset.health_condition is not using a term from SNOMED, ICD-10, ICD-11 or ORPHAcodes
-# - TableGroup.title is missing 
+# Intentional SHACL violations:
+# - Dataset dct:creator is missing.
+# - Dataset healthdcatap:minTypicalAge is not an xsd:nonNegativeInteger.
+# - Dataset edam:has_topic and schema:measurementTechnique are literals instead of IRIs.
+# - Dataset hri:anatomicalLocationCovered fails the IRI and SNOMED pattern checks.
+# - Dataset hri:healthConditionOfInterest fails the allowed identifier patterns.
+# - Distribution dcatap:availability is a literal instead of an IRI.
+# - Kind vcard:hasEmail fails the mailto pattern.
+# - TableGroup dct:title is missing.
+# - Three spdx:checksumValue literals lack the xsd:hexBinary datatype.
 
 <http://www.example.com/test_dataset>
         a                               dcat:Resource , dcat:Dataset ;
@@ -141,13 +141,13 @@
                                         "Tien personen toegevoegd aan de dataset, in vergelijking tot de 1224 personen in versie 1.2.2."@nl ;
         prov:wasGeneratedBy             <internalURI:wasGeneratedBy1> ,
                                         <internalURI:wasGeneratedBy2> ;
-                                        # ERROR: has_topic is not using a correct value
+                                        # ERROR: has_topic requires an IRI
         edam:has_topic                  "Genomics" ;        
-                                        # ERROR: measurement_technique is not using a correct value 
+                                        # ERROR: measurementTechnique requires an IRI
         schema:measurementTechnique     "NGS" ;
-                                        # ERROR: anatomical location is not using a term from SNOMED
+                                        # ERROR: anatomicalLocationCovered requires an IRI matching the SNOMED pattern
         hri:anatomicalLocationCovered   "left lung" ;
-                                        # ERROR: health condition is not using a term from SNOMED, ICD-10, ICD-11 or ORPHAcodes
+                                        # ERROR: healthConditionOfInterest does not match an allowed identifier pattern
         hri:healthConditionOfInterest   <https://www.wikidata.org/wiki/Q128581> ;
         dct:alternative                 "HRI Test"@en ;
         dcat:landingPage                <https://github.com/Health-RI/health-ri-metadata> ;
@@ -225,6 +225,7 @@ sct:22298006 a skos:Concept .
         spdx:checksum
                 [ a     spdx:Checksum ;
                         spdx:algorithm  spdx:checksumAlgorithm_md5 ;
+                        # ERROR: checksumValue requires xsd:hexBinary
                         spdx:checksumValue "6d67f73778176fef8d2cfc697e03d59e" ; 
                 ] ;
         dcat:compressFormat             <https://www.iana.org/assignments/media-types/application/zstd> ;
@@ -253,7 +254,7 @@ sct:22298006 a skos:Concept .
         dcat:temporalResolution         "P1Y"^^xsd:duration ;
         dct:title                       "Distribution title"@en ,
                                         "Distributie titel"@nl ;
-                                        # ERROR: availability is not using controlled vocabulary 
+                                        # ERROR: availability requires an IRI
         dcatap:availability             "2031-12-31T00:00:00Z"^^xsd:dateTime  .
 
 <internalURI:analytics0>
@@ -266,6 +267,7 @@ sct:22298006 a skos:Concept .
         spdx:checksum
                 [ a     spdx:Checksum ;
                         spdx:algorithm  spdx:checksumAlgorithm_sha1 ;
+                        # ERROR: checksumValue requires xsd:hexBinary
                         spdx:checksumValue "68c4283db8074b12df1660b31c0220a9" ; 
                 ] ;
         dcat:compressFormat             <https://www.iana.org/assignments/media-types/application/gzip> ;
@@ -305,6 +307,7 @@ sct:22298006 a skos:Concept .
         spdx:checksum
                 [ a     spdx:Checksum ;
                         spdx:algorithm  spdx:checksumAlgorithm_sha256 ;
+                        # ERROR: checksumValue requires xsd:hexBinary
                         spdx:checksumValue "5e8ff9bf55ba3508199d22e984129be6" ; 
                 ] ;
         dcat:compressFormat             <https://www.iana.org/assignments/media-types/application/zip> ;
@@ -376,7 +379,7 @@ sct:22298006 a skos:Concept .
         a                               vcard:Kind ;
         vcard:hasURL                    <https://www.example.com/website_contactPoint1> ,
                                         <https://www.example.com/website_contactPoint2> ;
-                                        # hasEmail is not using "mailto" prefix 
+                                        # ERROR: hasEmail fails the mailto pattern
         vcard:hasEmail                  <contact_point@example.com> ;
         vcard:fn                        "Contact Point" .
 
