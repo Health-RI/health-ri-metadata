@@ -1,0 +1,1831 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/health-ri/linkml-migration/fdp-profile.schema.json",
+  "title": "Health-RI FDP profile v1.0.0 — frozen Core 2.1.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "profile_name": {
+      "const": "fdp"
+    },
+    "target_namespace": {
+      "const": "http://data.health-ri.nl/core/p2/"
+    },
+    "shape_suffix": {
+      "const": "Shape"
+    },
+    "base_reference_schema": {
+      "const": "schema/health-ri-core.yaml"
+    },
+    "scope": {
+      "enum": [
+        "full",
+        "poc"
+      ]
+    },
+    "classes": {
+      "type": "object",
+      "properties": {
+        "Resource": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "Resource"
+            },
+            "piece_filename": {
+              "const": "hrishapes-resource.ttl"
+            },
+            "node_shape_name": {
+              "const": "ResourceShape"
+            },
+            "independent_fdp_class": {
+              "const": true
+            },
+            "fdp_bundle_filename": {
+              "const": "Resource.ttl"
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class",
+            "fdp_bundle_filename"
+          ],
+          "additionalProperties": false
+        },
+        "Dataset": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "Dataset"
+            },
+            "piece_filename": {
+              "const": "hrishapes-dataset.ttl"
+            },
+            "node_shape_name": {
+              "const": "DatasetShape"
+            },
+            "independent_fdp_class": {
+              "const": true
+            },
+            "fdp_bundle_filename": {
+              "const": "Dataset.ttl"
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class",
+            "fdp_bundle_filename"
+          ],
+          "additionalProperties": false
+        },
+        "Catalog": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "Catalogue"
+            },
+            "piece_filename": {
+              "const": "hrishapes-catalogue.ttl"
+            },
+            "node_shape_name": {
+              "const": "CatalogShape"
+            },
+            "independent_fdp_class": {
+              "const": true
+            },
+            "fdp_bundle_filename": {
+              "const": "Catalog.ttl"
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class",
+            "fdp_bundle_filename"
+          ],
+          "additionalProperties": false
+        },
+        "Agent": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "Agent"
+            },
+            "piece_filename": {
+              "const": "hrishapes-agent.ttl"
+            },
+            "node_shape_name": {
+              "const": "AgentShape"
+            },
+            "independent_fdp_class": {
+              "const": false
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class"
+          ],
+          "additionalProperties": false
+        },
+        "Kind": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "Kind"
+            },
+            "piece_filename": {
+              "const": "hrishapes-kind.ttl"
+            },
+            "node_shape_name": {
+              "const": "KindShape"
+            },
+            "independent_fdp_class": {
+              "const": false
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class"
+          ],
+          "additionalProperties": false
+        },
+        "Distribution": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "Distribution"
+            },
+            "piece_filename": {
+              "const": "hrishapes-distribution.ttl"
+            },
+            "node_shape_name": {
+              "const": "DistributionShape"
+            },
+            "independent_fdp_class": {
+              "const": true
+            },
+            "fdp_bundle_filename": {
+              "const": "Distribution.ttl"
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class",
+            "fdp_bundle_filename"
+          ],
+          "additionalProperties": false
+        },
+        "DatasetSeries": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "DatasetSeries"
+            },
+            "piece_filename": {
+              "const": "hrishapes-datasetseries.ttl"
+            },
+            "node_shape_name": {
+              "const": "DatasetSeriesShape"
+            },
+            "independent_fdp_class": {
+              "const": true
+            },
+            "fdp_bundle_filename": {
+              "const": "DatasetSeries.ttl"
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class",
+            "fdp_bundle_filename"
+          ],
+          "additionalProperties": false
+        },
+        "DataService": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "DataService"
+            },
+            "piece_filename": {
+              "const": "hrishapes-dataservice.ttl"
+            },
+            "node_shape_name": {
+              "const": "DataServiceShape"
+            },
+            "independent_fdp_class": {
+              "const": true
+            },
+            "fdp_bundle_filename": {
+              "const": "DataService.ttl"
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class",
+            "fdp_bundle_filename"
+          ],
+          "additionalProperties": false
+        },
+        "Identifier": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "adms_Identifier"
+            },
+            "piece_filename": {
+              "const": "hrishapes-adms_identifier.ttl"
+            },
+            "node_shape_name": {
+              "const": "IdentifierShape"
+            },
+            "independent_fdp_class": {
+              "const": false
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class"
+          ],
+          "additionalProperties": false
+        },
+        "PeriodOfTime": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "PeriodOfTime"
+            },
+            "piece_filename": {
+              "const": "hrishapes-periodoftime.ttl"
+            },
+            "node_shape_name": {
+              "const": "PeriodOfTimeShape"
+            },
+            "independent_fdp_class": {
+              "const": false
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class"
+          ],
+          "additionalProperties": false
+        },
+        "Attribution": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "Attribution"
+            },
+            "piece_filename": {
+              "const": "hrishapes-attribution.ttl"
+            },
+            "node_shape_name": {
+              "const": "AttributionShape"
+            },
+            "independent_fdp_class": {
+              "const": false
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class"
+          ],
+          "additionalProperties": false
+        },
+        "Relationship": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "Relationship"
+            },
+            "piece_filename": {
+              "const": "hrishapes-relationship.ttl"
+            },
+            "node_shape_name": {
+              "const": "RelationshipShape"
+            },
+            "independent_fdp_class": {
+              "const": false
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class"
+          ],
+          "additionalProperties": false
+        },
+        "QualityCertificate": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "QualityCertificate"
+            },
+            "piece_filename": {
+              "const": "hrishapes-qualitycertificate.ttl"
+            },
+            "node_shape_name": {
+              "const": "QualityCertificateShape"
+            },
+            "independent_fdp_class": {
+              "const": false
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class"
+          ],
+          "additionalProperties": false
+        },
+        "Checksum": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "Checksum"
+            },
+            "piece_filename": {
+              "const": "hrishapes-checksum.ttl"
+            },
+            "node_shape_name": {
+              "const": "ChecksumShape"
+            },
+            "independent_fdp_class": {
+              "const": false
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class"
+          ],
+          "additionalProperties": false
+        },
+        "TableGroup": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "TableGroup"
+            },
+            "piece_filename": {
+              "const": "hrishapes-tablegroup.ttl"
+            },
+            "node_shape_name": {
+              "const": "TableGroupShape"
+            },
+            "independent_fdp_class": {
+              "const": true
+            },
+            "fdp_bundle_filename": {
+              "const": "TableGroup.ttl"
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class",
+            "fdp_bundle_filename"
+          ],
+          "additionalProperties": false
+        },
+        "Table": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "Table"
+            },
+            "piece_filename": {
+              "const": "hrishapes-table.ttl"
+            },
+            "node_shape_name": {
+              "const": "TableShape"
+            },
+            "independent_fdp_class": {
+              "const": false
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class"
+          ],
+          "additionalProperties": false
+        },
+        "Column": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "Column"
+            },
+            "piece_filename": {
+              "const": "hrishapes-column.ttl"
+            },
+            "node_shape_name": {
+              "const": "ColumnShape"
+            },
+            "independent_fdp_class": {
+              "const": false
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class"
+          ],
+          "additionalProperties": false
+        },
+        "Activity": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "Activity"
+            },
+            "piece_filename": {
+              "const": "hrishapes-activity.ttl"
+            },
+            "node_shape_name": {
+              "const": "ActivityShape"
+            },
+            "independent_fdp_class": {
+              "const": false
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class"
+          ],
+          "additionalProperties": false
+        },
+        "ProvenanceStatement": {
+          "type": "object",
+          "properties": {
+            "sheet_name": {
+              "const": "ProvenanceStatement"
+            },
+            "piece_filename": {
+              "const": "hrishapes-provenancestatement.ttl"
+            },
+            "node_shape_name": {
+              "const": "ProvenanceStatementShape"
+            },
+            "independent_fdp_class": {
+              "const": false
+            }
+          },
+          "required": [
+            "sheet_name",
+            "piece_filename",
+            "node_shape_name",
+            "independent_fdp_class"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "properties": {
+      "type": "object",
+      "properties": {
+        "Resource": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "Dataset": {
+          "type": "object",
+          "properties": {
+            "dct:accessRights": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:alternative": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:analytics": {
+              "$ref": "#/$defs/property"
+            },
+            "hri:anatomicalLocationCovered": {
+              "$ref": "#/$defs/property"
+            },
+            "dcatap:applicableLegislation": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:hasCodeValues": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:hasCodingSystem": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:conformsTo": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:contactPoint": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:creator": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:description": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:distribution": {
+              "$ref": "#/$defs/property"
+            },
+            "foaf:page": {
+              "$ref": "#/$defs/property"
+            },
+            "edam:has_topic": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:accrualPeriodicity": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:spatial": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:hasVersion": {
+              "$ref": "#/$defs/property"
+            },
+            "hri:healthConditionOfInterest": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:healthTheme": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:identifier": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:inSeries": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:isReferencedBy": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:keyword": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:landingPage": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:language": {
+              "$ref": "#/$defs/property"
+            },
+            "dpv:hasLegalBasis": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:maxTypicalAge": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:minTypicalAge": {
+              "$ref": "#/$defs/property"
+            },
+            "schema:measurementTechnique": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:modified": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:numberOfRecords": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:numberOfUniqueIndividuals": {
+              "$ref": "#/$defs/property"
+            },
+            "adms:identifier": {
+              "$ref": "#/$defs/property"
+            },
+            "dpv:hasPersonalData": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:populationCoverage": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:provenance": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:publisher": {
+              "$ref": "#/$defs/property"
+            },
+            "dpv:hasPurpose": {
+              "$ref": "#/$defs/property"
+            },
+            "prov:qualifiedAttribution": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:qualifiedRelation": {
+              "$ref": "#/$defs/property"
+            },
+            "dqv:hasQualityAnnotation": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:issued": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:retentionPeriod": {
+              "$ref": "#/$defs/property"
+            },
+            "adms:sample": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:source": {
+              "$ref": "#/$defs/property"
+            },
+            "adms:status": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:temporal": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:temporalResolution": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:theme": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:title": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:type": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:hasVariables": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:version": {
+              "$ref": "#/$defs/property"
+            },
+            "adms:versionNotes": {
+              "$ref": "#/$defs/property"
+            },
+            "prov:wasGeneratedBy": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Catalog": {
+          "type": "object",
+          "properties": {
+            "dcatap:applicableLegislation": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:catalog": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:contactPoint": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:creator": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:dataset": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:description": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:spatial": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:hasPart": {
+              "$ref": "#/$defs/property"
+            },
+            "foaf:homepage": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:language": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:license": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:modified": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:publisher": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:issued": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:rights": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:service": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:temporal": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:themeTaxonomy": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:title": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Agent": {
+          "type": "object",
+          "properties": {
+            "dct:spatial": {
+              "$ref": "#/$defs/property"
+            },
+            "foaf:mbox": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:identifier": {
+              "$ref": "#/$defs/property"
+            },
+            "foaf:name": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:publishernote": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:publishertype": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:type": {
+              "$ref": "#/$defs/property"
+            },
+            "foaf:homepage": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Kind": {
+          "type": "object",
+          "properties": {
+            "vcard:hasURL": {
+              "$ref": "#/$defs/property"
+            },
+            "vcard:hasEmail": {
+              "$ref": "#/$defs/property"
+            },
+            "vcard:fn": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Distribution": {
+          "type": "object",
+          "properties": {
+            "dcat:accessService": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:accessURL": {
+              "$ref": "#/$defs/property"
+            },
+            "dcatap:applicableLegislation": {
+              "$ref": "#/$defs/property"
+            },
+            "dcatap:availability": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:byteSize": {
+              "$ref": "#/$defs/property"
+            },
+            "spdx:checksum": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:compressFormat": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:description": {
+              "$ref": "#/$defs/property"
+            },
+            "foaf:page": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:downloadURL": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:format": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:language": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:license": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:conformsTo": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:mediaType": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:modified": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:packageFormat": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:issued": {
+              "$ref": "#/$defs/property"
+            },
+            "healthdcatap:retentionPeriod": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:rights": {
+              "$ref": "#/$defs/property"
+            },
+            "adms:status": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:temporalResolution": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:title": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "DatasetSeries": {
+          "type": "object",
+          "properties": {
+            "dcatap:applicableLegislation": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:contactPoint": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:description": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:accrualPeriodicity": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:spatial": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:modified": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:publisher": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:issued": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:temporal": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:title": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "DataService": {
+          "type": "object",
+          "properties": {
+            "dct:accessRights": {
+              "$ref": "#/$defs/property"
+            },
+            "dcatap:applicableLegislation": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:conformsTo": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:contactPoint": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:creator": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:rights": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:description": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:endpointDescription": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:endpointURL": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:format": {
+              "$ref": "#/$defs/property"
+            },
+            "dcatap:hvdCategory": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:identifier": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:keyword": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:landingPage": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:language": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:license": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:modified": {
+              "$ref": "#/$defs/property"
+            },
+            "adms:identifier": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:publisher": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:servesDataset": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:theme": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:title": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Identifier": {
+          "type": "object",
+          "properties": {
+            "skos:notation": {
+              "$ref": "#/$defs/property"
+            },
+            "adms:schemaAgency": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "PeriodOfTime": {
+          "type": "object",
+          "properties": {
+            "dcat:endDate": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:startDate": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Attribution": {
+          "type": "object",
+          "properties": {
+            "prov:agent": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:hadRole": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Relationship": {
+          "type": "object",
+          "properties": {
+            "dcat:hadRole": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:relation": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "QualityCertificate": {
+          "type": "object",
+          "properties": {
+            "oa:hasTarget": {
+              "$ref": "#/$defs/property"
+            },
+            "oa:hasBody": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Checksum": {
+          "type": "object",
+          "properties": {
+            "spdx:algorithm": {
+              "$ref": "#/$defs/property"
+            },
+            "spdx:checksumValue": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "TableGroup": {
+          "type": "object",
+          "properties": {
+            "csvw:table": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:title": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Table": {
+          "type": "object",
+          "properties": {
+            "csvw:url": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:title": {
+              "$ref": "#/$defs/property"
+            },
+            "dcat:keyword": {
+              "$ref": "#/$defs/property"
+            },
+            "csvw:column": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Column": {
+          "type": "object",
+          "properties": {
+            "csvw:name": {
+              "$ref": "#/$defs/property"
+            },
+            "csvw:title": {
+              "$ref": "#/$defs/property"
+            },
+            "dct:description": {
+              "$ref": "#/$defs/property"
+            },
+            "csvw:datatype": {
+              "$ref": "#/$defs/property"
+            },
+            "csvw:propertyUrl": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Activity": {
+          "type": "object",
+          "properties": {
+            "dct:type": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "ProvenanceStatement": {
+          "type": "object",
+          "properties": {
+            "rdfs:label": {
+              "$ref": "#/$defs/property"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "packaging": {
+      "const": {
+        "bundles": {
+          "Resource": {
+            "publication_name": "Resource",
+            "pieces": [
+              "hrishapes-resource.ttl"
+            ]
+          },
+          "Dataset": {
+            "publication_name": "Dataset",
+            "pieces": [
+              "hrishapes-dataset.ttl",
+              "hrishapes-kind.ttl",
+              "hrishapes-agent.ttl",
+              "hrishapes-adms_identifier.ttl",
+              "hrishapes-provenancestatement.ttl",
+              "hrishapes-attribution.ttl",
+              "hrishapes-relationship.ttl",
+              "hrishapes-qualitycertificate.ttl",
+              "hrishapes-periodoftime.ttl",
+              "hrishapes-activity.ttl"
+            ]
+          },
+          "Catalog": {
+            "publication_name": "Catalog",
+            "pieces": [
+              "hrishapes-catalogue.ttl",
+              "hrishapes-kind.ttl",
+              "hrishapes-agent.ttl",
+              "hrishapes-periodoftime.ttl"
+            ]
+          },
+          "Distribution": {
+            "publication_name": "Distribution",
+            "pieces": [
+              "hrishapes-distribution.ttl",
+              "hrishapes-checksum.ttl",
+              "hrishapes-periodoftime.ttl"
+            ]
+          },
+          "DatasetSeries": {
+            "publication_name": "Dataset Series",
+            "pieces": [
+              "hrishapes-datasetseries.ttl",
+              "hrishapes-kind.ttl",
+              "hrishapes-agent.ttl",
+              "hrishapes-periodoftime.ttl"
+            ]
+          },
+          "DataService": {
+            "publication_name": "Data Service",
+            "pieces": [
+              "hrishapes-dataservice.ttl",
+              "hrishapes-kind.ttl",
+              "hrishapes-agent.ttl",
+              "hrishapes-adms_identifier.ttl"
+            ]
+          },
+          "TableGroup": {
+            "publication_name": "Table Group",
+            "pieces": [
+              "hrishapes-tablegroup.ttl",
+              "hrishapes-table.ttl",
+              "hrishapes-column.ttl"
+            ]
+          }
+        },
+        "parent_child": {
+          "Resource": [
+            "Dataset",
+            "Catalog",
+            "DataService"
+          ]
+        },
+        "resources": {
+          "Analytics Distribution": {
+            "parent_class": "Dataset",
+            "property_curie": "healthdcatap:analytics",
+            "schema_class": "Distribution"
+          },
+          "Dataset Series": {
+            "parent_class": "Dataset",
+            "property_curie": "dcat:inSeries",
+            "schema_class": "DatasetSeries"
+          },
+          "Sample Distribution": {
+            "parent_class": "Dataset",
+            "property_curie": "adms:sample",
+            "schema_class": "Distribution"
+          },
+          "Variable": {
+            "parent_class": "Dataset",
+            "property_curie": "healthdcatap:hasVariables",
+            "schema_class": "TableGroup"
+          },
+          "Data Service": {
+            "parent_class": "Distribution",
+            "property_curie": "dcat:accessService",
+            "schema_class": "DataService"
+          }
+        },
+        "schemas_to_publish": [
+          "Resource",
+          "Dataset",
+          "Catalog",
+          "Distribution",
+          "DatasetSeries",
+          "DataService",
+          "TableGroup"
+        ],
+        "schema_version": "2.1.0",
+        "input_dir": "https://raw.githubusercontent.com/Health-RI/health-ri-metadata/refs/tags/v2.1.0/Formalisation(shacl)/Core/PiecesShape/",
+        "pieces_dir": "PiecesShape",
+        "fair_data_point_dir": "FairDataPointShape",
+        "validation_dir": "ValidationShape"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "profile_name",
+    "target_namespace",
+    "shape_suffix",
+    "base_reference_schema",
+    "scope",
+    "classes",
+    "properties"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "property": {
+      "type": "object",
+      "properties": {
+        "dash:viewer": {
+          "enum": [
+            "dash:DetailsViewer",
+            "dash:LabelViewer",
+            "dash:LiteralViewer",
+            "dash:URIViewer"
+          ]
+        },
+        "dash:editor": {
+          "enum": [
+            "dash:BlankNodeEditor",
+            "dash:DateTimePickerEditor",
+            "dash:EnumSelectEditor",
+            "dash:TextAreaEditor",
+            "dash:TextFieldEditor",
+            "dash:URIEditor"
+          ]
+        },
+        "sh:node": {
+          "anyOf": [
+            {
+              "enum": [
+                "hrishapes:ResourceShape",
+                "hrishapes:DatasetShape",
+                "hrishapes:CatalogShape",
+                "hrishapes:AgentShape",
+                "hrishapes:KindShape",
+                "hrishapes:DistributionShape",
+                "hrishapes:DatasetSeriesShape",
+                "hrishapes:DataServiceShape",
+                "hrishapes:IdentifierShape",
+                "hrishapes:PeriodOfTimeShape",
+                "hrishapes:AttributionShape",
+                "hrishapes:RelationshipShape",
+                "hrishapes:QualityCertificateShape",
+                "hrishapes:ChecksumShape",
+                "hrishapes:TableGroupShape",
+                "hrishapes:TableShape",
+                "hrishapes:ColumnShape",
+                "hrishapes:ActivityShape",
+                "hrishapes:ProvenanceStatementShape"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sh:nodeKind": {
+          "enum": [
+            null,
+            "sh:IRI",
+            "sh:Literal",
+            "sh:BlankNodeOrIRI"
+          ]
+        },
+        "sh:datatype": {
+          "enum": [
+            null,
+            "xsd:string",
+            "xsd:dateTime",
+            "xsd:nonNegativeInteger",
+            "xsd:duration",
+            "xsd:hexBinary"
+          ]
+        },
+        "range_override": {
+          "const": "uri"
+        },
+        "cardinality_override": {
+          "$ref": "#/$defs/cardinality_override"
+        },
+        "sh:uniqueLang": {
+          "const": true
+        },
+        "sh:defaultValue": {
+          "type": "string",
+          "pattern": "^https?://[^\\s<>]+$",
+          "format": "uri"
+        },
+        "sh:pattern": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "dash:viewer",
+        "dash:editor",
+        "sh:node",
+        "sh:nodeKind",
+        "sh:datatype"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "range_override"
+            ]
+          },
+          "then": {
+            "properties": {
+              "sh:node": {
+                "const": null
+              },
+              "sh:nodeKind": {
+                "const": "sh:IRI"
+              },
+              "sh:datatype": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "sh:uniqueLang"
+            ]
+          },
+          "then": {
+            "properties": {
+              "sh:nodeKind": {
+                "const": "sh:Literal"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sh:datatype": {
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sh:nodeKind": {
+                "const": "sh:Literal"
+              },
+              "sh:node": {
+                "const": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    "cardinality_override": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "recommended": {
+          "type": "boolean"
+        },
+        "multivalued": {
+          "type": "boolean"
+        },
+        "minimum_cardinality": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "maximum_cardinality": {
+          "enum": [
+            1,
+            null
+          ]
+        }
+      },
+      "required": [
+        "required",
+        "recommended",
+        "multivalued",
+        "minimum_cardinality",
+        "maximum_cardinality"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "minimum_cardinality": {
+                "const": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "required": {
+                "const": true
+              },
+              "recommended": {
+                "const": false
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "required": {
+                "const": false
+              },
+              "recommended": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "maximum_cardinality": {
+                "const": null
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "multivalued": {
+                "const": true
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "multivalued": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "full"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "packaging"
+        ],
+        "properties": {
+          "classes": {
+            "required": [
+              "Resource",
+              "Dataset",
+              "Catalog",
+              "Agent",
+              "Kind",
+              "Distribution",
+              "DatasetSeries",
+              "DataService",
+              "Identifier",
+              "PeriodOfTime",
+              "Attribution",
+              "Relationship",
+              "QualityCertificate",
+              "Checksum",
+              "TableGroup",
+              "Table",
+              "Column",
+              "Activity",
+              "ProvenanceStatement"
+            ]
+          },
+          "properties": {
+            "required": [
+              "Resource",
+              "Dataset",
+              "Catalog",
+              "Agent",
+              "Kind",
+              "Distribution",
+              "DatasetSeries",
+              "DataService",
+              "Identifier",
+              "PeriodOfTime",
+              "Attribution",
+              "Relationship",
+              "QualityCertificate",
+              "Checksum",
+              "TableGroup",
+              "Table",
+              "Column",
+              "Activity",
+              "ProvenanceStatement"
+            ],
+            "properties": {
+              "Resource": {
+                "required": []
+              },
+              "Dataset": {
+                "required": [
+                  "dct:accessRights",
+                  "dct:alternative",
+                  "healthdcatap:analytics",
+                  "hri:anatomicalLocationCovered",
+                  "dcatap:applicableLegislation",
+                  "healthdcatap:hasCodeValues",
+                  "healthdcatap:hasCodingSystem",
+                  "dct:conformsTo",
+                  "dcat:contactPoint",
+                  "dct:creator",
+                  "dct:description",
+                  "dcat:distribution",
+                  "foaf:page",
+                  "edam:has_topic",
+                  "dct:accrualPeriodicity",
+                  "dct:spatial",
+                  "dcat:hasVersion",
+                  "hri:healthConditionOfInterest",
+                  "healthdcatap:healthTheme",
+                  "dct:identifier",
+                  "dcat:inSeries",
+                  "dct:isReferencedBy",
+                  "dcat:keyword",
+                  "dcat:landingPage",
+                  "dct:language",
+                  "dpv:hasLegalBasis",
+                  "healthdcatap:maxTypicalAge",
+                  "healthdcatap:minTypicalAge",
+                  "schema:measurementTechnique",
+                  "dct:modified",
+                  "healthdcatap:numberOfRecords",
+                  "healthdcatap:numberOfUniqueIndividuals",
+                  "adms:identifier",
+                  "dpv:hasPersonalData",
+                  "healthdcatap:populationCoverage",
+                  "dct:provenance",
+                  "dct:publisher",
+                  "dpv:hasPurpose",
+                  "prov:qualifiedAttribution",
+                  "dcat:qualifiedRelation",
+                  "dqv:hasQualityAnnotation",
+                  "dct:issued",
+                  "healthdcatap:retentionPeriod",
+                  "adms:sample",
+                  "dct:source",
+                  "adms:status",
+                  "dct:temporal",
+                  "dcat:temporalResolution",
+                  "dcat:theme",
+                  "dct:title",
+                  "dct:type",
+                  "healthdcatap:hasVariables",
+                  "dcat:version",
+                  "adms:versionNotes",
+                  "prov:wasGeneratedBy"
+                ]
+              },
+              "Catalog": {
+                "required": [
+                  "dcatap:applicableLegislation",
+                  "dcat:catalog",
+                  "dcat:contactPoint",
+                  "dct:creator",
+                  "dcat:dataset",
+                  "dct:description",
+                  "dct:spatial",
+                  "dct:hasPart",
+                  "foaf:homepage",
+                  "dct:language",
+                  "dct:license",
+                  "dct:modified",
+                  "dct:publisher",
+                  "dct:issued",
+                  "dct:rights",
+                  "dcat:service",
+                  "dct:temporal",
+                  "dcat:themeTaxonomy",
+                  "dct:title"
+                ]
+              },
+              "Agent": {
+                "required": [
+                  "dct:spatial",
+                  "foaf:mbox",
+                  "dct:identifier",
+                  "foaf:name",
+                  "healthdcatap:publishernote",
+                  "healthdcatap:publishertype",
+                  "dct:type",
+                  "foaf:homepage"
+                ]
+              },
+              "Kind": {
+                "required": [
+                  "vcard:hasURL",
+                  "vcard:hasEmail",
+                  "vcard:fn"
+                ]
+              },
+              "Distribution": {
+                "required": [
+                  "dcat:accessService",
+                  "dcat:accessURL",
+                  "dcatap:applicableLegislation",
+                  "dcatap:availability",
+                  "dcat:byteSize",
+                  "spdx:checksum",
+                  "dcat:compressFormat",
+                  "dct:description",
+                  "foaf:page",
+                  "dcat:downloadURL",
+                  "dct:format",
+                  "dct:language",
+                  "dct:license",
+                  "dct:conformsTo",
+                  "dcat:mediaType",
+                  "dct:modified",
+                  "dcat:packageFormat",
+                  "dct:issued",
+                  "healthdcatap:retentionPeriod",
+                  "dct:rights",
+                  "adms:status",
+                  "dcat:temporalResolution",
+                  "dct:title"
+                ]
+              },
+              "DatasetSeries": {
+                "required": [
+                  "dcatap:applicableLegislation",
+                  "dcat:contactPoint",
+                  "dct:description",
+                  "dct:accrualPeriodicity",
+                  "dct:spatial",
+                  "dct:modified",
+                  "dct:publisher",
+                  "dct:issued",
+                  "dct:temporal",
+                  "dct:title"
+                ]
+              },
+              "DataService": {
+                "required": [
+                  "dct:accessRights",
+                  "dcatap:applicableLegislation",
+                  "dct:conformsTo",
+                  "dcat:contactPoint",
+                  "dct:creator",
+                  "dct:rights",
+                  "dct:description",
+                  "dcat:endpointDescription",
+                  "dcat:endpointURL",
+                  "dct:format",
+                  "dcatap:hvdCategory",
+                  "dct:identifier",
+                  "dcat:keyword",
+                  "dcat:landingPage",
+                  "dct:language",
+                  "dct:license",
+                  "dct:modified",
+                  "adms:identifier",
+                  "dct:publisher",
+                  "dcat:servesDataset",
+                  "dcat:theme",
+                  "dct:title"
+                ]
+              },
+              "Identifier": {
+                "required": [
+                  "skos:notation",
+                  "adms:schemaAgency"
+                ]
+              },
+              "PeriodOfTime": {
+                "required": [
+                  "dcat:endDate",
+                  "dcat:startDate"
+                ]
+              },
+              "Attribution": {
+                "required": [
+                  "prov:agent",
+                  "dcat:hadRole"
+                ]
+              },
+              "Relationship": {
+                "required": [
+                  "dcat:hadRole",
+                  "dct:relation"
+                ]
+              },
+              "QualityCertificate": {
+                "required": [
+                  "oa:hasTarget",
+                  "oa:hasBody"
+                ]
+              },
+              "Checksum": {
+                "required": [
+                  "spdx:algorithm",
+                  "spdx:checksumValue"
+                ]
+              },
+              "TableGroup": {
+                "required": [
+                  "csvw:table",
+                  "dct:title"
+                ]
+              },
+              "Table": {
+                "required": [
+                  "csvw:url",
+                  "dct:title",
+                  "dcat:keyword",
+                  "csvw:column"
+                ]
+              },
+              "Column": {
+                "required": [
+                  "csvw:name",
+                  "csvw:title",
+                  "dct:description",
+                  "csvw:datatype",
+                  "csvw:propertyUrl"
+                ]
+              },
+              "Activity": {
+                "required": [
+                  "dct:type"
+                ]
+              },
+              "ProvenanceStatement": {
+                "required": [
+                  "rdfs:label"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

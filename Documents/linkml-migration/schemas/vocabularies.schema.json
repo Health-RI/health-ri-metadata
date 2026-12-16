@@ -1,0 +1,1875 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/health-ri/linkml-migration/vocabularies.schema.json",
+  "title": "Health-RI vocabulary registry v1.0.0 — frozen Core 2.1.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "baseline_commit": {
+      "const": "a0643906a3f6f234d0fad6f39b44069b6edce91c"
+    },
+    "scope": {
+      "enum": [
+        "full",
+        "poc"
+      ]
+    },
+    "entries": {
+      "type": "object",
+      "properties": {
+        "Dataset": {
+          "type": "object",
+          "properties": {
+            "dct:accessRights": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "enforced_sh_in"
+                    },
+                    "values": {
+                      "const": [
+                        "http://publications.europa.eu/resource/authority/access-right/PUBLIC",
+                        "http://publications.europa.eu/resource/authority/access-right/RESTRICTED",
+                        "http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "hri:anatomicalLocationCovered": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "enforced_uri_pattern"
+                    },
+                    "pattern": {
+                      "const": "^http://snomed\\.info/id/[0-9]{6,18}$"
+                    }
+                  }
+                }
+              ]
+            },
+            "healthdcatap:hasCodeValues": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "healthdcatap:hasCodingSystem": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:conformsTo": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "edam:has_topic": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "value_list_tsv"
+                    },
+                    "tsv": {
+                      "const": {
+                        "path": "Formalisation(shacl)/Core/ValueLists/edam-has-topic.tsv",
+                        "git_blob_sha": "1131b0410a71fc98d140820ea9fdadb16cad9ec9",
+                        "sha256": "b240b8b3845a726588c429cb2d625bca636b0e86627a303fa230d64e1a79079b",
+                        "data_rows": 9,
+                        "columns": [
+                          "iri",
+                          "label",
+                          "source_vocabulary"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:accrualPeriodicity": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:spatial": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "hri:healthConditionOfInterest": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "enforced_uri_pattern"
+                    },
+                    "pattern": {
+                      "const": "^(http://snomed[.]info/id/[0-9]+|http://id[.]who[.]int/icd/entity/[0-9]+|http://id[.]who[.]int/icd/release/10/([0-9]{4}/)?[A-Za-z0-9][A-Za-z0-9.-]*|http://id[.]who[.]int/icd/release/11/.+|http://www[.]orpha[.]net/ORDO/Orphanet_[0-9]+)$"
+                    }
+                  }
+                }
+              ]
+            },
+            "healthdcatap:healthTheme": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:language": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dpv:hasLegalBasis": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "schema:measurementTechnique": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "value_list_tsv"
+                    },
+                    "tsv": {
+                      "const": {
+                        "path": "Formalisation(shacl)/Core/ValueLists/schema-measurement-technique.tsv",
+                        "git_blob_sha": "dbce3c52bc3a2043e6573c1943a014bef1d6a6e4",
+                        "sha256": "f7b82a1f2b83e2f0491d5723d24d9a52d8ef4c3cffab7fc3335cbcdf6c216c31",
+                        "data_rows": 27,
+                        "columns": [
+                          "iri",
+                          "label",
+                          "source_vocabulary"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "dpv:hasPersonalData": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dpv:hasPurpose": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "prov:qualifiedAttribution": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dcat:qualifiedRelation": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "adms:status": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dcat:theme": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:type": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Catalog": {
+          "type": "object",
+          "properties": {
+            "dct:spatial": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:language": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:license": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dcat:themeTaxonomy": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Agent": {
+          "type": "object",
+          "properties": {
+            "dct:spatial": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:identifier": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "healthdcatap:publishertype": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:type": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Distribution": {
+          "type": "object",
+          "properties": {
+            "dcatap:availability": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dcat:compressFormat": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:format": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:language": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:license": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dcat:mediaType": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dcat:packageFormat": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "adms:status": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "enforced_sh_in"
+                    },
+                    "values": {
+                      "const": [
+                        "http://publications.europa.eu/resource/authority/distribution-status/COMPLETED",
+                        "http://publications.europa.eu/resource/authority/distribution-status/DEVELOP",
+                        "http://publications.europa.eu/resource/authority/distribution-status/WITHDRAWN",
+                        "http://publications.europa.eu/resource/authority/distribution-status/PLANNED",
+                        "http://publications.europa.eu/resource/authority/distribution-status/ARCHIVE",
+                        "http://publications.europa.eu/resource/authority/distribution-status/ONGOING",
+                        "http://publications.europa.eu/resource/authority/distribution-status/REQUIRED",
+                        "http://publications.europa.eu/resource/authority/distribution-status/OP_DATPRO",
+                        "http://publications.europa.eu/resource/authority/distribution-status/DEPRECATED"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "DatasetSeries": {
+          "type": "object",
+          "properties": {
+            "dct:accrualPeriodicity": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:spatial": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "DataService": {
+          "type": "object",
+          "properties": {
+            "dct:accessRights": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:format": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:language": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dct:license": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "dcat:theme": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Attribution": {
+          "type": "object",
+          "properties": {
+            "dcat:hadRole": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Relationship": {
+          "type": "object",
+          "properties": {
+            "dcat:hadRole": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Checksum": {
+          "type": "object",
+          "properties": {
+            "spdx:algorithm": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Column": {
+          "type": "object",
+          "properties": {
+            "csvw:datatype": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            },
+            "csvw:propertyUrl": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "Activity": {
+          "type": "object",
+          "properties": {
+            "dct:type": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entry"
+                },
+                {
+                  "properties": {
+                    "mode": {
+                      "const": "recommended_external"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "baseline_commit",
+    "scope",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "entry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "enforced_sh_in"
+            },
+            "workbook_text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "url": {
+                    "type": "string",
+                    "pattern": "^https?://[^\\s<>]+$",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "instructions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "class_label": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "property_label": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "property_curie": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "vocabulary": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "description": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "example": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rdf_example": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "alternative_view": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "row": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 38
+                  },
+                  "hyperlinks": {
+                    "type": "object",
+                    "properties": {
+                      "class_label": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "property_label": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "property_curie": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "vocabulary": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "description": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "example": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "rdf_example": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "alternative_view": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "class_label",
+                  "property_label",
+                  "property_curie",
+                  "vocabulary",
+                  "description",
+                  "example",
+                  "rdf_example",
+                  "alternative_view",
+                  "row"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "guidance_status": {
+              "enum": [
+                "listed",
+                "no_prescribed_vocabulary"
+              ]
+            },
+            "reconciliation_note": {
+              "type": "string"
+            },
+            "default_value_from_profile": {
+              "const": true
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^https?://[^\\s<>]+$",
+                "format": "uri"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "editor_override": {
+              "const": "dash:EnumSelectEditor"
+            }
+          },
+          "required": [
+            "mode",
+            "workbook_text",
+            "sources",
+            "instructions",
+            "guidance_status",
+            "values",
+            "editor_override"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "enforced_uri_pattern"
+            },
+            "workbook_text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "url": {
+                    "type": "string",
+                    "pattern": "^https?://[^\\s<>]+$",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "instructions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "class_label": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "property_label": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "property_curie": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "vocabulary": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "description": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "example": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rdf_example": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "alternative_view": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "row": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 38
+                  },
+                  "hyperlinks": {
+                    "type": "object",
+                    "properties": {
+                      "class_label": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "property_label": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "property_curie": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "vocabulary": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "description": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "example": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "rdf_example": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "alternative_view": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "class_label",
+                  "property_label",
+                  "property_curie",
+                  "vocabulary",
+                  "description",
+                  "example",
+                  "rdf_example",
+                  "alternative_view",
+                  "row"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "guidance_status": {
+              "enum": [
+                "listed",
+                "no_prescribed_vocabulary"
+              ]
+            },
+            "reconciliation_note": {
+              "type": "string"
+            },
+            "default_value_from_profile": {
+              "const": true
+            },
+            "pattern": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "mode",
+            "workbook_text",
+            "sources",
+            "instructions",
+            "guidance_status",
+            "pattern"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "value_list_tsv"
+            },
+            "workbook_text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "url": {
+                    "type": "string",
+                    "pattern": "^https?://[^\\s<>]+$",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "instructions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "class_label": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "property_label": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "property_curie": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "vocabulary": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "description": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "example": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rdf_example": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "alternative_view": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "row": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 38
+                  },
+                  "hyperlinks": {
+                    "type": "object",
+                    "properties": {
+                      "class_label": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "property_label": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "property_curie": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "vocabulary": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "description": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "example": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "rdf_example": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "alternative_view": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "class_label",
+                  "property_label",
+                  "property_curie",
+                  "vocabulary",
+                  "description",
+                  "example",
+                  "rdf_example",
+                  "alternative_view",
+                  "row"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "guidance_status": {
+              "enum": [
+                "listed",
+                "no_prescribed_vocabulary"
+              ]
+            },
+            "reconciliation_note": {
+              "type": "string"
+            },
+            "default_value_from_profile": {
+              "const": true
+            },
+            "tsv": {
+              "oneOf": [
+                {
+                  "const": {
+                    "path": "Formalisation(shacl)/Core/ValueLists/edam-has-topic.tsv",
+                    "git_blob_sha": "1131b0410a71fc98d140820ea9fdadb16cad9ec9",
+                    "sha256": "b240b8b3845a726588c429cb2d625bca636b0e86627a303fa230d64e1a79079b",
+                    "data_rows": 9,
+                    "columns": [
+                      "iri",
+                      "label",
+                      "source_vocabulary"
+                    ]
+                  }
+                },
+                {
+                  "const": {
+                    "path": "Formalisation(shacl)/Core/ValueLists/schema-measurement-technique.tsv",
+                    "git_blob_sha": "dbce3c52bc3a2043e6573c1943a014bef1d6a6e4",
+                    "sha256": "f7b82a1f2b83e2f0491d5723d24d9a52d8ef4c3cffab7fc3335cbcdf6c216c31",
+                    "data_rows": 27,
+                    "columns": [
+                      "iri",
+                      "label",
+                      "source_vocabulary"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "mode",
+            "workbook_text",
+            "sources",
+            "instructions",
+            "guidance_status",
+            "tsv"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "recommended_external"
+            },
+            "workbook_text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "url": {
+                    "type": "string",
+                    "pattern": "^https?://[^\\s<>]+$",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "instructions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "class_label": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "property_label": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "property_curie": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "vocabulary": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "description": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "example": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rdf_example": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "alternative_view": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "row": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 38
+                  },
+                  "hyperlinks": {
+                    "type": "object",
+                    "properties": {
+                      "class_label": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "property_label": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "property_curie": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "vocabulary": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "description": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "example": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "rdf_example": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      },
+                      "alternative_view": {
+                        "type": "string",
+                        "pattern": "^https?://[^\\s<>]+$",
+                        "format": "uri"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "class_label",
+                  "property_label",
+                  "property_curie",
+                  "vocabulary",
+                  "description",
+                  "example",
+                  "rdf_example",
+                  "alternative_view",
+                  "row"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "guidance_status": {
+              "enum": [
+                "listed",
+                "no_prescribed_vocabulary"
+              ]
+            },
+            "reconciliation_note": {
+              "type": "string"
+            },
+            "default_value_from_profile": {
+              "const": true
+            }
+          },
+          "required": [
+            "mode",
+            "workbook_text",
+            "sources",
+            "instructions",
+            "guidance_status"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "full"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "required": [
+              "Dataset",
+              "Catalog",
+              "Agent",
+              "Distribution",
+              "DatasetSeries",
+              "DataService",
+              "Attribution",
+              "Relationship",
+              "Checksum",
+              "Column",
+              "Activity"
+            ],
+            "properties": {
+              "Dataset": {
+                "required": [
+                  "dct:accessRights",
+                  "hri:anatomicalLocationCovered",
+                  "healthdcatap:hasCodeValues",
+                  "healthdcatap:hasCodingSystem",
+                  "dct:conformsTo",
+                  "edam:has_topic",
+                  "dct:accrualPeriodicity",
+                  "dct:spatial",
+                  "hri:healthConditionOfInterest",
+                  "healthdcatap:healthTheme",
+                  "dct:language",
+                  "dpv:hasLegalBasis",
+                  "schema:measurementTechnique",
+                  "dpv:hasPersonalData",
+                  "dpv:hasPurpose",
+                  "prov:qualifiedAttribution",
+                  "dcat:qualifiedRelation",
+                  "adms:status",
+                  "dcat:theme",
+                  "dct:type"
+                ]
+              },
+              "Catalog": {
+                "required": [
+                  "dct:spatial",
+                  "dct:language",
+                  "dct:license",
+                  "dcat:themeTaxonomy"
+                ]
+              },
+              "Agent": {
+                "required": [
+                  "dct:spatial",
+                  "dct:identifier",
+                  "healthdcatap:publishertype",
+                  "dct:type"
+                ]
+              },
+              "Distribution": {
+                "required": [
+                  "dcatap:availability",
+                  "dcat:compressFormat",
+                  "dct:format",
+                  "dct:language",
+                  "dct:license",
+                  "dcat:mediaType",
+                  "dcat:packageFormat",
+                  "adms:status"
+                ]
+              },
+              "DatasetSeries": {
+                "required": [
+                  "dct:accrualPeriodicity",
+                  "dct:spatial"
+                ]
+              },
+              "DataService": {
+                "required": [
+                  "dct:accessRights",
+                  "dct:format",
+                  "dct:language",
+                  "dct:license",
+                  "dcat:theme"
+                ]
+              },
+              "Attribution": {
+                "required": [
+                  "dcat:hadRole"
+                ]
+              },
+              "Relationship": {
+                "required": [
+                  "dcat:hadRole"
+                ]
+              },
+              "Checksum": {
+                "required": [
+                  "spdx:algorithm"
+                ]
+              },
+              "Column": {
+                "required": [
+                  "csvw:datatype",
+                  "csvw:propertyUrl"
+                ]
+              },
+              "Activity": {
+                "required": [
+                  "dct:type"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
