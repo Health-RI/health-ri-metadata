@@ -118,6 +118,18 @@ Verbatim final pytest summary:
 
 The two warnings were pytest's existing RDFLib namespace attribute introspection warnings (non-failing).
 
+## Post-cutover review correction
+
+At the original published Step 5A commit `e829b52fe6ae15255462b1be43ccb803ce646c13`, the default manifest comparison accepted a numeric `1` substituted for the JSON boolean `true` in `meta_shacl_conforms` (Python considers those values equal). The requested exact JSON structural comparison now uses sorted JSON serialization of each of the five required fields, preserving field types while ignoring key order. All other sync behavior is unchanged. The existing manifest test includes a regression assertion for the defect; no model, generated artifact, baseline test, or configuration was changed.
+
+The corrected CLI rejected the same mutation in an isolated scratch copy (exit 1): `dist/linkml/release-manifest.json: manifest field differs: generated_artifacts`. The normal sync, strict 31/31 sync, schema validation/lint, 31/31 cross-seed determinism, manifest integrity, and independent audit (0 discrepancies) all passed again. A fresh comparison against the pre-cutover graphs verified 27/27 header-normalized isomorphism (4,631/4,631 triples). The initial published commit's GitHub Actions push workflow completed successfully (run `50070304547`).
+
+Corrected unified suite, verbatim:
+
+```text
+================== 325 passed, 2 warnings in 86.92s (0:01:26) ==================
+```
+
 ## Verdict and remaining scope
 
 **PASS — Step 5A cutover complete.** The LinkML authoritative model, FDP profile, and vocabulary policy now drive the committed Core SHACL and distribution exports. The frozen Excel archive remains intact; Excel-to-YAML audit and conversion are historical migration tools, not continuous equality locks. The complete CI quality gate has been executed locally. This is branch-level cutover only: no release, merge, or live deployment to upstream was performed.

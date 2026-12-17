@@ -275,6 +275,10 @@ def test_manifest_patch_safe():
     changed = json.loads(raw)
     changed["generated_artifacts"]["pieces"][0]["sha256"] = "incorrect"
     assert manifest_drift(raw, json.dumps(changed).encode())
+    changed = json.loads(raw)
+    changed["generated_artifacts"]["pieces"][0]["meta_shacl_conforms"] = 1
+    assert manifest_drift(raw, json.dumps(changed).encode()) == [
+        "manifest field differs: generated_artifacts"]
 
 
 def test_package_nonempty_output(tmp_path):

@@ -61,8 +61,9 @@ def manifest_drift(expected: bytes, committed: bytes, *, strict: bool = False) -
         regenerated, current = json.loads(expected), json.loads(committed)
         if not isinstance(current, dict) or set(current) != set(regenerated):
             return ["manifest fields differ"]
+        # Compare JSON values without Python's bool/int equality (True == 1).
         problems = [f"manifest field differs: {key}" for key in MANIFEST_FIELDS
-                    if current[key] != regenerated[key]]
+                    if json.dumps(current[key], sort_keys=True) != json.dumps(regenerated[key], sort_keys=True)]
         toolchain = current["toolchain"]
         if (not isinstance(toolchain, dict) or set(toolchain) != set(regenerated["toolchain"])
                 or not all(isinstance(v, str) and v.strip() for v in toolchain.values())):
