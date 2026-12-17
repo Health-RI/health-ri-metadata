@@ -6,6 +6,7 @@ Contains frozen historical v2.1.0 workbooks, controlled vocabulary instructions,
 - `Health-RI_v2.1.0-for-FDP.xlsx`: the FDP-specific workbook variant.
 - `Controlled_Vocabularies_Instructions.xlsx`: controlled vocabulary guidance.
 - [Modelling rationale](modelling-rationale/README.md): release-specific PDFs and publishing instructions.
+- [LinkML migration](linkml-migration/): historical migration evidence, current contributor guide and active configuration contracts.
 
 ## Model and FDP specifications
 

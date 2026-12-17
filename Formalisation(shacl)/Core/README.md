@@ -2,6 +2,8 @@
 
 The core SHACL shapes for v2.1.0 are available in three layouts based on the **for-FDP specification**. Each layout serves a different FDP publication or RDF instance validation workflow.
 
+The 27 Turtle files and `Properties.yaml` are generated from the LinkML Reference schema, FDP profile and vocabulary policy. They are not editable sources. Follow the [LinkML contributor workflow](../../Documents/linkml-migration/CONTRIBUTING-LINKML.md) to regenerate them. The [ValueLists](ValueLists/) TSV files are maintained vocabulary inputs, while the legacy Excel templates are retained for historical reference.
+
 ## Which shapes should I use?
 
 | Directory | v2.1.0 layout | Purpose |
@@ -39,7 +41,7 @@ flowchart TD
 
 [Properties.yaml](Properties.yaml) defines the pieces included in each schema bundle, the schemas to publish, FDP resource relationships, the schema version, and the input/output locations. For v2.1.0, its `inputDir` references the upstream `v2.1.0` tag.
 
-See [SHACL_pipeline_templates](SHACL_pipeline_templates/) for the intermediate Excel templates and [Documents](../../Documents/README.md) for the model and FDP workbooks.
+See [SHACL_pipeline_templates](SHACL_pipeline_templates/) and [Documents](../../Documents/README.md) for the historical v2.1.0 Excel-based generation inputs.
 
 ## Validation considerations
 

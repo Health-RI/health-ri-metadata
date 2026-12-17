@@ -19,6 +19,16 @@ See the [human-readable specification](https://health-ri.github.io/metadata-docu
 
 The [latest model release](https://github.com/Health-RI/health-ri-metadata/releases/latest) contains the published workbooks and SHACL shapes. See [which SHACL shapes to use](https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation%28shacl%29/Core/README.md#which-shapes-should-i-use).
 
+## Repository structure
+
+| Location | Role |
+|---|---|
+| [schema/](schema/) | Authoritative Reference model |
+| [profiles/](profiles/) and [vocabularies/](vocabularies/) | FDP-specific realization and vocabulary policy |
+| [dist/](dist/) and [Core SHACL](Formalisation%28shacl%29/Core/) | Generated distribution and SHACL artifacts; Core also contains maintained value lists and supporting materials |
+| [scripts/](scripts/) and [tests/](tests/) | Generation and verification tools |
+| [Documents/](Documents/) | Historical workbooks, modelling rationale and [migration records / active contributor resources](Documents/linkml-migration/) |
+
 ## Modelling rationale
 
 The [modelling rationale index](Documents/modelling-rationale/README.md) links to the historical v2 decision log and release-specific rationale PDFs.
