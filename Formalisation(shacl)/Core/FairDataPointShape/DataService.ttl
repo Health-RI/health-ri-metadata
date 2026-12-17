@@ -6,7 +6,6 @@
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix healthdcatap: <http://healthdataportal.eu/ns/health#> .
 @prefix hrishapes: <http://data.health-ri.nl/core/p2/> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -38,30 +37,6 @@ hrishapes:DataServiceShape a sh:NodeShape ;
         <http://data.health-ri.nl/core/p2/DataServiceShape#dct:rights>,
         <http://data.health-ri.nl/core/p2/DataServiceShape#dct:title> ;
     sh:targetClass dcat:DataService .
-
-hrishapes:aux-AgentShape a owl:Ontology ;
-    rdfs:label "Excel template for Agent class"@en ;
-    dct:description "This is an excel template for Agent class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Agent class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-DataServiceShape a owl:Ontology ;
-    rdfs:label "Excel template for DataService class"@en ;
-    dct:description "This is an excel template for DataService class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for DataService class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-IdentifierShape a owl:Ontology ;
-    rdfs:label "Excel template for Identifier class"@en ;
-    dct:description "This is an excel template for Identifier class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Identifier class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-KindShape a owl:Ontology ;
-    rdfs:label "Excel template for Kind class"@en ;
-    dct:description "This is an excel template for Kind class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Kind class"@en ;
-    owl:versionInfo "0.1" .
 
 <http://data.health-ri.nl/core/p2/AgentShape#dct:identifier> dash:editor dash:TextFieldEditor ;
     dash:viewer dash:LiteralViewer ;

@@ -2,11 +2,7 @@ name: Automated SHACL validation testing
 on:
   workflow_dispatch:
   pull_request:
-    paths:
-      - 'Formalisation(shacl)/**'
-      - 'tests/**'
-      - 'pyproject.toml'
-      - '.github/workflows/ci.yml'
+  push:
 jobs:
   ci:
     runs-on: ubuntu-latest
@@ -16,7 +12,19 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip' # caching pip dependencies
-      - name: Install Hatch
-        run: pipx install hatch
+      - name: Install project and qualified toolchain
+        run: python -m pip install .
+      - name: Validate LinkML schemas
+        run: |
+          linkml validate schema/health-ri-core.yaml
+          linkml validate dist/linkml/consolidated-reference.yaml
+          linkml validate dist/linkml/derived-fdp.yaml
+      - name: Lint LinkML schemas
+        run: |
+          linkml lint --config .linkmllint.yaml --format json schema/health-ri-core.yaml
+          linkml lint --config .linkmllint.yaml --format json dist/linkml/consolidated-reference.yaml
+          linkml lint --config .linkmllint.yaml --format json dist/linkml/derived-fdp.yaml
+      - name: Check generated artifacts
+        run: python scripts/linkml_migration/sync_artifacts.py --root . --check
       - name: Run tests
-        run: hatch run pytest
+        run: pytest -v tests

@@ -261,8 +261,11 @@ class Audit:
                 expected_local = {p for cls, p in self.source_pairs if cls == c and p not in shared}
                 self.equal({v["annotations"]["property_curie"] for v in definition.get("attributes", {}).values()},
                            expected_local, f"{c}: local attributes")
-        self.equal((self.root / ".linkmllint.yaml").read_bytes(),
-                   (self.root / "poc/linkml/.linkmllint.yaml").read_bytes(), "qualified lint policy")
+        spec = (self.root / DOCS / "linkml-migration/phase-1-excel-to-linkml-mapping-spec.md").read_text(
+            encoding="utf-8")
+        lint_policy = spec.split("## 7. Exact future", 1)[1].split("```yaml\n", 1)[1].split("```", 1)[0]
+        self.equal(load_yaml(self.root / ".linkmllint.yaml"), yaml.safe_load(lint_policy),
+                   "qualified lint policy from the frozen Phase 1 specification")
         self.counts(modules=len(self.modules), published_prefixes=len(self.prefixes),
                     prefix_links=len(prefix_links), neutral_slots=len(declared),
                     distinct_predicates=len(counts), local_predicates=len(counts)-len(shared),

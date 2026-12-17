@@ -13,7 +13,9 @@
 This repository contains the **Health-RI Metadata Model** for the [National Health Data Catalogue](https://catalogus.healthdata.nl/). See the [catalogue release information](https://www.healthdata.nl/en/data-catalogue/release-information) for when schema versions are implemented in the catalogue.
 
 ## Technical specifications
-See the [human-readable specification](https://health-ri.github.io/metadata-documentation/) for class and property definitions and the [reference workbook](Documents/Health-RI_v2.1.0.xlsx) for the full list of classes and properties.
+See the [human-readable specification](https://health-ri.github.io/metadata-documentation/) for class and property definitions.
+
+**Single source of truth:** the Reference model is maintained in [schema/](schema/), FDP-specific adaptations and packaging in [profiles/fdp.yaml](profiles/fdp.yaml), and vocabulary policy in [vocabularies/vocabularies.yaml](vocabularies/vocabularies.yaml). The [distribution LinkML schemas and release manifest](dist/linkml/) and Core SHACL artifacts are generated from these sources; do not edit them manually. The v2.1.0 [Excel workbooks](Documents/) are frozen historical baselines, not editable specifications. Follow the [LinkML contributor workflow](Documents/linkml-migration/CONTRIBUTING-LINKML.md) to make and verify changes.
 
 The [latest model release](https://github.com/Health-RI/health-ri-metadata/releases/latest) contains the published workbooks and SHACL shapes. See [which SHACL shapes to use](https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation%28shacl%29/Core/README.md#which-shapes-should-i-use).
 

@@ -387,8 +387,8 @@ def convert(root: Path, output_dir: Path):
     validate_document(profile, schema_dir / "fdp-profile.schema.json")
     validate_document(vocab, schema_dir / "vocabularies.schema.json")
     lint_policy = specs["excel-to-linkml-mapping"].split("## 7. Exact future", 1)[1].split("```yaml\n", 1)[1].split("```", 1)[0]
-    require(yaml.safe_load(lint_policy) == read_yaml(root / "poc/linkml/.linkmllint.yaml"),
-            "Lint policy disagrees with PoC")
+    require(yaml.safe_load(lint_policy) == read_yaml(root / ".linkmllint.yaml"),
+            "Lint policy disagrees with the frozen Phase 1 specification")
     outputs = {Path("schema") / (name + ".yaml"): obj for name, obj in modules.items()}
     outputs.update({Path("profiles/fdp.yaml"): profile, Path("vocabularies/vocabularies.yaml"): vocab})
     for relative, obj in outputs.items():
@@ -396,7 +396,7 @@ def convert(root: Path, output_dir: Path):
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(yaml.safe_dump(obj, sort_keys=False, allow_unicode=True, width=110),
                         encoding="utf-8")
-    (output_dir / ".linkmllint.yaml").write_bytes((root / "poc/linkml/.linkmllint.yaml").read_bytes())
+    (output_dir / ".linkmllint.yaml").write_bytes((root / ".linkmllint.yaml").read_bytes())
     entries = [entry for fields in vocab["entries"].values() for entry in fields.values()]
     print(f"Converted {len(classes)} classes / {len(reference_pairs)} pairs / {len(counts)} distinct predicates; "
           f"{sum(n >= 2 for n in counts.values())} shared / {sum(n == 1 for n in counts.values())} local; "

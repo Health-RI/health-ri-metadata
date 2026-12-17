@@ -11,7 +11,6 @@
 @prefix hri: <https://w3id.org/health-ri/metadata-vocabulary#> .
 @prefix hrishapes: <http://data.health-ri.nl/core/p2/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -79,66 +78,6 @@ hrishapes:DatasetShape a sh:NodeShape ;
         <http://data.health-ri.nl/core/p2/DatasetShape#prov:wasGeneratedBy>,
         <http://data.health-ri.nl/core/p2/DatasetShape#schema:measurementTechnique> ;
     sh:targetClass dcat:Dataset .
-
-hrishapes:aux-ActivityShape a owl:Ontology ;
-    rdfs:label "Excel template for Activity class"@en ;
-    dct:description "This is an excel template for Activity class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Activity class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-AgentShape a owl:Ontology ;
-    rdfs:label "Excel template for Agent class"@en ;
-    dct:description "This is an excel template for Agent class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Agent class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-AttributionShape a owl:Ontology ;
-    rdfs:label "Excel template for Attribution class"@en ;
-    dct:description "This is an excel template for Attribution class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Attribution class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-DatasetShape a owl:Ontology ;
-    rdfs:label "Excel template for Dataset class"@en ;
-    dct:description "This is an excel template for Dataset class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Dataset class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-IdentifierShape a owl:Ontology ;
-    rdfs:label "Excel template for Identifier class"@en ;
-    dct:description "This is an excel template for Identifier class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Identifier class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-KindShape a owl:Ontology ;
-    rdfs:label "Excel template for Kind class"@en ;
-    dct:description "This is an excel template for Kind class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Kind class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-PeriodOfTimeShape a owl:Ontology ;
-    rdfs:label "Excel template for PeriodOfTime class"@en ;
-    dct:description "This is an excel template for PeriodOfTime class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for PeriodOfTime class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-ProvenanceStatementShape a owl:Ontology ;
-    rdfs:label "Excel template for ProvenanceStatement class"@en ;
-    dct:description "This is an excel template for ProvenanceStatement class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for ProvenanceStatement class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-QualityCertificateShape a owl:Ontology ;
-    rdfs:label "Excel template for QualityCertificate class"@en ;
-    dct:description "This is an excel template for QualityCertificate class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for QualityCertificate class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-RelationshipShape a owl:Ontology ;
-    rdfs:label "Excel template for Relationship class"@en ;
-    dct:description "This is an excel template for Relationship class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Relationship class"@en ;
-    owl:versionInfo "0.1" .
 
 hrishapes:ActivityShape a sh:NodeShape ;
     rdfs:label "Activity"@en ;

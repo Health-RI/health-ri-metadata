@@ -1,4 +1,4 @@
-"""Full-model independent audit, CLI contract and isolated negative controls."""
+"""Permanent LinkML validation, artifact synchronization and isolated negative controls."""
 from copy import deepcopy
 import hashlib
 import json
@@ -11,18 +11,20 @@ import sys
 import pytest
 import yaml
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.linkml_migration.audit_completeness import audit_completeness
 from scripts.linkml_migration.compose_profile import compose
+from scripts.linkml_migration.package_artifacts import package
+from scripts.linkml_migration.sync_artifacts import artifact_paths, manifest_drift
+from rdflib import Graph
 SCRIPTS = ROOT / "scripts/linkml_migration"
 CONTRACTS = ROOT / "Documents/linkml-migration/schemas"
 PROFILE = Path("profiles/fdp.yaml")
 VOCAB = Path("vocabularies/vocabularies.yaml")
 LISTS = Path("Formalisation(shacl)/Core/ValueLists")
 LINKML = Path(sys.executable).with_name("linkml")
-SSOT = [*sorted(p.relative_to(ROOT) for p in (ROOT / "schema").glob("*.yaml")),
-        PROFILE, VOCAB, Path(".linkmllint.yaml")]
+DIST = ROOT / "dist/linkml"
+CORE = ROOT / "Formalisation(shacl)/Core"
 EXPORTS = ("consolidated-reference.yaml", "derived-fdp.yaml")
 
 
@@ -35,27 +37,10 @@ def dump(path, obj):
     path.write_text(yaml.safe_dump(obj, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
 
-@pytest.fixture(scope="session")
-def composed(tmp_path_factory):
-    output = tmp_path_factory.mktemp("phase3-composed")
-    result = audit_completeness(ROOT, output)
-    return output, result
-
-
-def test_independent_completeness(composed):
-    _, result = composed
-    assert result["discrepancies"] == 0, json.dumps(result, indent=2)
-    assert set(result["categories"]) == {
-        "prefixes_architecture", "class_registry", "reference_pairs",
-        "fdp_realization", "vocabularies", "packaging", "intentional_omissions",
-    }
-    assert all(not c["discrepancies"] and c["counts"] for c in result["categories"].values())
-
-
 @pytest.mark.parametrize("filename", ["health-ri-core.yaml", *EXPORTS])
 @pytest.mark.parametrize("operation", ["validate", "lint"])
-def test_schema_cli(composed, filename, operation):
-    path = ROOT / "schema" / filename if filename == "health-ri-core.yaml" else composed[0] / filename
+def test_schema_cli(filename, operation):
+    path = ROOT / "schema" / filename if filename == "health-ri-core.yaml" else DIST / filename
     args = [LINKML, operation]
     if operation == "lint":
         args += ["--config", ROOT / ".linkmllint.yaml", "--format", "json"]
@@ -65,19 +50,6 @@ def test_schema_cli(composed, filename, operation):
         assert json.loads(result.stdout) == [], result.stdout
     else:
         assert "No issues found" in result.stdout + result.stderr
-
-
-def test_full_regeneration_determinism(tmp_path):
-    assert len(SSOT) == 8
-    for seed in ("0", "321"):
-        output = tmp_path / seed
-        result = run([sys.executable, SCRIPTS / "convert_v210_to_linkml.py",
-                      "--root", ROOT, "--output-dir", output],
-                     env={**os.environ, "PYTHONHASHSEED": seed})
-        assert result.returncode == 0, result.stdout + result.stderr
-        assert {p.relative_to(output) for p in output.rglob("*") if p.is_file()} == set(SSOT)
-        for rel in SSOT:
-            assert (output / rel).read_bytes() == (ROOT / rel).read_bytes(), (seed, rel)
 
 
 @pytest.fixture
@@ -226,10 +198,10 @@ DATASET = {"dct_access_rights": "http://publications.europa.eu/resource/authorit
     ("Dataset", DATASET, EXPORTS[0], None),
 ], ids=["catalog-reference", "catalog-fdp", "distribution-reference",
         "distribution-fdp", "tablegroup-reference", "dataset-activity-reference"])
-def test_full_model_instances(composed, tmp_path, cls, data, schema, expected_missing):
+def test_full_model_instances(tmp_path, cls, data, schema, expected_missing):
     instance = tmp_path / "instance.yaml"
     dump(instance, data)
-    result = run([LINKML, "validate", "-s", composed[0] / schema, "--target-class", cls, instance])
+    result = run([LINKML, "validate", "-s", DIST / schema, "--target-class", cls, instance])
     output = result.stdout + result.stderr
     if expected_missing:
         assert result.returncode != 0, output
@@ -237,3 +209,99 @@ def test_full_model_instances(composed, tmp_path, cls, data, schema, expected_mi
     else:
         assert result.returncode == 0, output
         assert "No issues found" in output
+
+
+@pytest.fixture(scope="session")
+def builds(tmp_path_factory):
+    workspace = tmp_path_factory.mktemp("ssot-builds")
+    for seed in ("0", "321"):
+        output = workspace / seed
+        result = run([sys.executable, SCRIPTS / "package_artifacts.py", "--root", ROOT,
+                      "--output-dir", output], env={**os.environ, "PYTHONHASHSEED": seed})
+        assert result.returncode == 0, result.stdout + result.stderr
+    return workspace / "0", workspace / "321"
+
+
+def test_artifact_sync_cli():
+    result = run([sys.executable, SCRIPTS / "sync_artifacts.py", "--root", ROOT, "--check"])
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_cross_seed_determinism_and_manifest(builds):
+    first, second = builds
+    paths = artifact_paths(first)
+    assert paths == artifact_paths(second)
+    assert len(paths) == 31
+    for name in paths:
+        assert (first / name).read_bytes() == (second / name).read_bytes(), name
+        if name != Path("release-manifest.json"):
+            assert (first / name).read_bytes() == (ROOT / paths[name]).read_bytes(), name
+    raw = (DIST / "release-manifest.json").read_bytes()
+    assert not manifest_drift((first / "release-manifest.json").read_bytes(), raw)
+    manifest = json.loads(raw)
+    assert manifest["manifest_schema_version"] == "1.0.0"
+    assert manifest["model_version"] == "2.1.0"
+    assert manifest["baseline_anchor_commit"] == "a0643906a3f6f234d0fad6f39b44069b6edce91c"
+    expected_sources = {p.relative_to(ROOT).as_posix() for p in (ROOT / "schema").glob("*.yaml")} | {
+        "profiles/fdp.yaml", "vocabularies/vocabularies.yaml", ".linkmllint.yaml",
+        str(LISTS / "edam-has-topic.tsv"), str(LISTS / "schema-measurement-technique.tsv")}
+    sources = manifest["authoritative_sources"]
+    assert len(sources) == 10 and {r["path"] for r in sources} == expected_sources
+    groups = manifest["generated_artifacts"]
+    assert {k: len(v) for k, v in groups.items()} == {
+        "linkml": 2, "pieces": 19, "fdp_bundles": 7, "validation": 1, "config": 1}
+    records = [r for group in groups.values() for r in group]
+    assert len(records) == 30
+    assert {Path(r["path"]) for r in records} == set(paths) - {Path("release-manifest.json")}
+    for record, path in [(r, ROOT / r["path"]) for r in sources] + [
+            (r, ROOT / paths[Path(r["path"])]) for r in records]:
+        data = path.read_bytes()
+        assert record["size_bytes"] == len(data), path
+        assert record["sha256"] == hashlib.sha256(data).hexdigest(), path
+        if path.suffix == ".ttl":
+            assert record["triple_count"] == len(Graph().parse(path, format="turtle")), path
+            assert record["meta_shacl_conforms"] is True
+
+
+def test_manifest_patch_safe():
+    raw = (DIST / "release-manifest.json").read_bytes()
+    changed = json.loads(raw)
+    changed["toolchain"]["python"] = "3.12.999"
+    differing = json.dumps(changed).encode()
+    assert not manifest_drift(raw, differing)
+    assert manifest_drift(raw, differing, strict=True)
+    changed["toolchain"]["python"] = ""
+    assert manifest_drift(raw, json.dumps(changed).encode())
+    changed = json.loads(raw)
+    changed["generated_artifacts"]["pieces"][0]["sha256"] = "incorrect"
+    assert manifest_drift(raw, json.dumps(changed).encode())
+
+
+def test_package_nonempty_output(tmp_path):
+    output = tmp_path / "output"
+    output.mkdir()
+    sentinel = output / "keep.txt"
+    sentinel.write_bytes(b"untouched")
+    with pytest.raises(ValueError, match="absent or empty"):
+        package(ROOT, output)
+    assert list(output.iterdir()) == [sentinel]
+    assert sentinel.read_bytes() == b"untouched"
+
+
+def test_package_rejects_inline_poc(tmp_path):
+    root, output = tmp_path / "poc-input", tmp_path / "output"
+    # Valid minimal scope:poc config: one registered Resource, zero properties,
+    # no vocabulary records; the full-model gate must reject it before output.
+    profile = yaml.safe_load((ROOT / PROFILE).read_text())
+    profile["scope"] = "poc"
+    del profile["packaging"]
+    profile["classes"] = {"Resource": profile["classes"]["Resource"]}
+    profile["properties"] = {"Resource": {}}
+    vocab = {"schema_version": "1.0.0", "baseline_commit":
+             "a0643906a3f6f234d0fad6f39b44069b6edce91c", "scope": "poc", "entries": {}}
+    for path, data in ((PROFILE, profile), (VOCAB, vocab)):
+        (root / path).parent.mkdir(parents=True, exist_ok=True)
+        dump(root / path, data)
+    with pytest.raises(ValueError, match="requires scope: full"):
+        package(root, output, CONTRACTS)
+    assert not output.exists() or not any(p.is_file() for p in output.rglob("*"))

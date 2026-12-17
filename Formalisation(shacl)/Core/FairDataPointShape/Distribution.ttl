@@ -6,7 +6,6 @@
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix healthdcatap: <http://healthdataportal.eu/ns/health#> .
 @prefix hrishapes: <http://data.health-ri.nl/core/p2/> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
@@ -39,24 +38,6 @@ hrishapes:DistributionShape a sh:NodeShape ;
         <http://data.health-ri.nl/core/p2/DistributionShape#healthdcatap:retentionPeriod>,
         <http://data.health-ri.nl/core/p2/DistributionShape#spdx:checksum> ;
     sh:targetClass dcat:Distribution .
-
-hrishapes:aux-ChecksumShape a owl:Ontology ;
-    rdfs:label "Excel template for Checksum class"@en ;
-    dct:description "This is an excel template for Checksum class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Checksum class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-DistributionShape a owl:Ontology ;
-    rdfs:label "Excel template for Distribution class"@en ;
-    dct:description "This is an excel template for Distribution class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Distribution class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-PeriodOfTimeShape a owl:Ontology ;
-    rdfs:label "Excel template for PeriodOfTime class"@en ;
-    dct:description "This is an excel template for PeriodOfTime class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for PeriodOfTime class"@en ;
-    owl:versionInfo "0.1" .
 
 hrishapes:ChecksumShape a sh:NodeShape ;
     rdfs:label "Checksum"@en ;

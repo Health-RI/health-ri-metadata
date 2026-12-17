@@ -1,6 +1,6 @@
 # Schema documents
 
-Contains the v2.1.0 schema workbooks, controlled vocabulary instructions, and documentation on modelling decisions.
+Contains frozen historical v2.1.0 workbooks, controlled vocabulary instructions, and documentation on modelling decisions.
 
 - `Health-RI_v2.1.0.xlsx`: the schema workbook.
 - `Health-RI_v2.1.0-for-FDP.xlsx`: the FDP-specific workbook variant.
@@ -9,9 +9,9 @@ Contains the v2.1.0 schema workbooks, controlled vocabulary instructions, and do
 
 ## Model and FDP specifications
 
-`Health-RI_v2.1.0.xlsx` describes the metadata model. `Health-RI_v2.1.0-for-FDP.xlsx` is the FDP-oriented specification used for the current SHACL outputs. The individual class shapes, grouped FDP bundles, and combined validation graph all follow that FDP-oriented basis.
+`Health-RI_v2.1.0.xlsx` describes the metadata model. `Health-RI_v2.1.0-for-FDP.xlsx` records the historical FDP-oriented specification. These workbooks document the historical baseline and must not be edited for model changes.
 
-Exact spreadsheet editing and conversion steps require confirmation from the generation maintainers before they can be documented as reproducible instructions.
+**Single source of truth:** edit the Reference model in [schema/](../schema/), FDP adaptations and packaging in [profiles/fdp.yaml](../profiles/fdp.yaml), and vocabulary policy in [vocabularies/vocabularies.yaml](../vocabularies/vocabularies.yaml). The [distribution LinkML schemas and release manifest](../dist/linkml/) and Core SHACL outputs are generated, not manually maintained. See the [LinkML contributor workflow](linkml-migration/CONTRIBUTING-LINKML.md).
 
 ### FDP-specific validation rules
 
@@ -30,6 +30,6 @@ These adaptations accommodate the FDP reference implementation without changing 
 
 The FDP-oriented workbook also contains technical adaptations concerning IRI references, nested SHACL shapes, and DASH viewers and editors. These should be distinguished from the two cardinality changes described above.
 
-The individual class shapes, FDP-specific bundles, and combined validation shapes are all based on the FDP-oriented workbook. Consequently, the combined validation shapes also retain FDP-specific adaptations and should not be treated as an independent SHACL implementation of the reference specification.
+The individual class shapes, FDP-specific bundles, and combined validation shapes are all generated from the derived FDP LinkML model and profile, preserving the historical FDP-oriented behavior. Consequently, the combined validation shapes also retain FDP-specific adaptations and should not be treated as an independent SHACL implementation of the reference specification.
 
 See the [core SHACL overview](../Formalisation%28shacl%29/Core/README.md) for the relationships between these SHACL outputs.

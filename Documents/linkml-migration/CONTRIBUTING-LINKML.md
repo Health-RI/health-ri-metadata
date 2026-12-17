@@ -1,0 +1,48 @@
+# Contributing to the Health-RI LinkML model
+
+## Source of truth
+
+The editable model sources are the seven authoritative YAML files:
+
+- `schema/health-ri-core.yaml`, `schema/common.yaml`, `schema/catalogue-model.yaml`, `schema/supporting-entities.yaml`, and `schema/tabular-model.yaml`: Reference model semantics (classes, properties, ranges, cardinality, definitions, and documentation metadata).
+- `profiles/fdp.yaml`: FDP cardinality/range overrides, technical SHACL and DASH realization, class registry, and bundle packaging.
+- `vocabularies/vocabularies.yaml`: class/property-scoped vocabulary policies, enforcement, and guidance.
+
+The associated editable inputs are the root `.linkmllint.yaml` policy and the two versioned TSV value lists under `Formalisation(shacl)/Core/ValueLists/`. Keep vocabulary checksum/row metadata consistent with the TSV files and their validation contracts.
+
+The three v2.1.0 Excel workbooks in `Documents/` are frozen historical baselines. Do not edit them to change the model. The Core SHACL pieces, FDP bundles, combined graph, `Properties.yaml`, and `dist/linkml/` exports are generated artifacts; never edit these manually. Historical migration conversion and audit scripts are not part of the continuous source-of-truth gate.
+
+## Local workflow
+
+From the repository root, use Python 3.12 and an isolated environment with the qualified dependencies from `pyproject.toml`:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+```
+
+1. Edit the appropriate authoritative source(s). Keep Reference semantics separate from FDP overrides and vocabulary policy.
+2. Regenerate and verify the complete distribution:
+
+```bash
+python scripts/linkml_migration/sync_artifacts.py --root . --write
+linkml validate schema/health-ri-core.yaml
+linkml validate dist/linkml/consolidated-reference.yaml
+linkml validate dist/linkml/derived-fdp.yaml
+linkml lint --config .linkmllint.yaml --format json schema/health-ri-core.yaml
+linkml lint --config .linkmllint.yaml --format json dist/linkml/consolidated-reference.yaml
+linkml lint --config .linkmllint.yaml --format json dist/linkml/derived-fdp.yaml
+python scripts/linkml_migration/sync_artifacts.py --root . --check
+pytest -v tests
+```
+
+The check compares 30 generated artifacts byte-for-byte, rejects unexpected Turtle files, and checks manifest provenance and digests while tolerating toolchain version metadata differences. Use `--check --strict-manifest-bytes` when reproducing the exact qualified release environment. If the check reports drift, investigate and regenerate from the sources; do not repair generated files by hand.
+
+3. Review and commit the source changes and the corresponding generated artifacts together. In the PR, review the resolved SchemaView exports (`dist/linkml/consolidated-reference.yaml` and `dist/linkml/derived-fdp.yaml`) alongside the raw modular YAML diff. Inspect the SHACL and packaging differences, explain intended changes to behavior, and update the applicable validation contracts and regression tests when an approved model change alters them.
+
+CI runs the validation, lint, synchronization, and unified tests on pushes and pull requests.
+
+## Proposing changes without editing YAML
+
+A spreadsheet may be used for collecting or discussing proposals from non-technical contributors, but it is not an authoritative input or a supported generation bridge. A maintainer translates approved proposals into reviewed YAML changes in Git, regenerates the outputs, and verifies the PR.

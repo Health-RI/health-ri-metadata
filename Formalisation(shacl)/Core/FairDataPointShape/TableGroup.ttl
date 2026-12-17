@@ -3,7 +3,6 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix hrishapes: <http://data.health-ri.nl/core/p2/> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -13,24 +12,6 @@ hrishapes:TableGroupShape a sh:NodeShape ;
     sh:property <http://data.health-ri.nl/core/p2/TableGroupShape#csvw:table>,
         <http://data.health-ri.nl/core/p2/TableGroupShape#dct:title> ;
     sh:targetClass csvw:TableGroup .
-
-hrishapes:aux-ColumnShape a owl:Ontology ;
-    rdfs:label "Excel template for Column class"@en ;
-    dct:description "This is an excel template for Column class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Column class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-TableGroupShape a owl:Ontology ;
-    rdfs:label "Excel template for TableGroup class"@en ;
-    dct:description "This is an excel template for TableGroup class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for TableGroup class"@en ;
-    owl:versionInfo "0.1" .
-
-hrishapes:aux-TableShape a owl:Ontology ;
-    rdfs:label "Excel template for Table class"@en ;
-    dct:description "This is an excel template for Table class in Health RI Core plateau 2."@en ;
-    rdfs:comment "Excel template for Table class"@en ;
-    owl:versionInfo "0.1" .
 
 hrishapes:ColumnShape a sh:NodeShape ;
     rdfs:label "Column"@en ;

@@ -1,15 +1,7 @@
-"""Full, isolated Phase 4 release and behavioral equivalence checks."""
+"""Permanent Core SHACL invariants and the 161 Phase 4B regression cases."""
 from collections import Counter
 from dataclasses import dataclass
-import hashlib
-import json
-import os
 from pathlib import Path
-import re
-import runpy
-import shutil
-import subprocess
-import sys
 
 import pytest
 import yaml
@@ -17,21 +9,16 @@ from pyshacl import validate
 from pyshacl.entrypoints import meta_validate
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
-from rdflib.compare import graph_diff, isomorphic
 from rdflib.namespace import OWL, RDF, SH, XSD as _XSD
 
-ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT))
-from scripts.linkml_migration.package_artifacts import package
+ROOT = Path(__file__).resolve().parents[1]
 
 CORE = ROOT / "Formalisation(shacl)/Core"
 COMBINED = Path("ValidationShape/HRI-Datamodel-shapes.ttl")
 PIECES = sorted(p.relative_to(CORE) for p in (CORE / "PiecesShape").glob("*.ttl"))
 BUNDLES = sorted(p.relative_to(CORE) for p in (CORE / "FairDataPointShape").glob("*.ttl"))
 ARTIFACTS = [*PIECES, *BUNDLES, COMBINED]
-BASELINE_HELPERS = runpy.run_path(str(ROOT / "tests/test_shape_composition.py"))
-normalize = BASELINE_HELPERS["_remove_ontology_metadata"]
-MEMBERS = BASELINE_HELPERS["BUNDLE_PIECES"]
+MEMBERS = ("Resource", "Dataset", "Catalog", "Distribution", "DatasetSeries", "DataService", "TableGroup")
 PREFIXES = yaml.safe_load((ROOT / "schema/common.yaml").read_text())["prefixes"]
 EX = Namespace("http://example.org/phase4/")
 FOCUS = EX.focus
@@ -67,144 +54,27 @@ def union(graphs):
     return result
 
 
-def command(args, cwd=ROOT, env=None):
-    process = subprocess.run([str(x) for x in args], cwd=cwd, env=env,
-                             capture_output=True, text=True)
-    assert process.returncode == 0, process.stdout + process.stderr
-    return process.stdout
-
-
 @pytest.fixture(scope="session")
-def builds(tmp_path_factory):
-    workspace = tmp_path_factory.mktemp("phase4-builds")
-    for seed in ("0", "321"):
-        command([sys.executable, ROOT / "scripts/linkml_migration/package_artifacts.py",
-                 "--root", ROOT, "--output-dir", workspace / seed],
-                env={**os.environ, "PYTHONHASHSEED": seed})
-    return workspace / "0", workspace / "321"
-
-
-@pytest.fixture(scope="session")
-def shape_pairs(builds):
-    return {path: (parse(builds[0] / "Core" / path), parse(CORE / path))
-            for path in ARTIFACTS}
-
-
-def files(path):
-    return {p.relative_to(path).as_posix(): p for p in path.rglob("*") if p.is_file()}
-
-
-def test_cat1_determinism_manifest(builds):
-    first, second = map(files, builds)
-    assert len(ARTIFACTS) == 27 and len(PIECES) == 19 and len(BUNDLES) == 7
-    expected_files = {"Core/" + p.as_posix() for p in ARTIFACTS} | {
-        "Core/Properties.yaml", "linkml/consolidated-reference.yaml",
-        "linkml/derived-fdp.yaml", "release-manifest.json"}
-    assert set(first) == set(second) == expected_files
-    assert len(first) == 31
-    for name in first:
-        assert first[name].read_bytes() == second[name].read_bytes(), name
-    raw = first["release-manifest.json"].read_bytes()
-    assert raw == (ROOT / "Documents/linkml-migration/phase-4-release-manifest.json").read_bytes()
-    manifest = json.loads(raw)
-    assert manifest["baseline_anchor_commit"] == "a0643906a3f6f234d0fad6f39b44069b6edce91c"
-    assert manifest["manifest_schema_version"] == "1.0.0"
-    assert manifest["model_version"] == "2.1.0"
-    sources = manifest["authoritative_sources"]
-    expected_sources = {p.relative_to(ROOT).as_posix() for p in (ROOT / "schema").glob("*.yaml")} | {
-        "profiles/fdp.yaml", "vocabularies/vocabularies.yaml", ".linkmllint.yaml",
-        "Formalisation(shacl)/Core/ValueLists/edam-has-topic.tsv",
-        "Formalisation(shacl)/Core/ValueLists/schema-measurement-technique.tsv"}
-    assert len(sources) == 10 and {r["path"] for r in sources} == expected_sources
-    groups = manifest["generated_artifacts"]
-    assert {k: len(v) for k, v in groups.items()} == {
-        "linkml": 2, "pieces": 19, "fdp_bundles": 7, "validation": 1, "config": 1}
-    records = [r for group in groups.values() for r in group]
-    assert len(records) == 30 and {r["path"] for r in records} == expected_files - {"release-manifest.json"}
-    for record, base in [(r, ROOT) for r in sources] + [(r, builds[0]) for r in records]:
-        path = base / record["path"]
-        data = path.read_bytes()
-        assert record["size_bytes"] == len(data), path
-        assert record["sha256"] == hashlib.sha256(data).hexdigest(), path
-        if path.suffix == ".ttl":
-            assert record["triple_count"] == len(parse(path)), path
-            assert record["meta_shacl_conforms"] is True
+def shapes():
+    assert len(PIECES) == 19 and len(BUNDLES) == 7 and len(ARTIFACTS) == 27
+    return {path: parse(CORE / path) for path in ARTIFACTS}
 
 
 @pytest.mark.parametrize("path", ARTIFACTS, ids=str)
-def test_cat1_artifact_equivalence_and_meta(path, shape_pairs):
-    generated, frozen = shape_pairs[path]
-    expected, actual = fresh(frozen), fresh(generated)
-    normalize(expected)
-    normalize(actual)
-    assert isomorphic(expected, actual)
-    common, missing, extra = graph_diff(expected, actual)
-    assert len(common) == len(expected) == len(actual)
-    assert not missing and not extra
-    assert not list(generated.subjects(RDF.type, OWL.Ontology))
-    declarations = union(shape_pairs[p][0] for p in PIECES) if path in PIECES else generated
-    assert set(generated.objects(None, SH.node)) <= set(declarations.subjects(RDF.type, SH.NodeShape))
-    conforms, _, report = meta_validate(fresh(generated), inference="none", allow_warnings=False)
+def test_artifact_invariants(path, shapes):
+    graph = shapes[path]
+    assert not list(graph.subjects(RDF.type, OWL.Ontology))
+    declarations = union(shapes[p] for p in PIECES) if path in PIECES else graph
+    assert set(graph.objects(None, SH.node)) <= set(declarations.subjects(RDF.type, SH.NodeShape))
+    conforms, _, report = meta_validate(fresh(graph), inference="none", allow_warnings=False)
     assert conforms, report
-    print("ARTIFACT", json.dumps([str(path), len(frozen), len(expected), len(generated),
-                                  len(missing), len(extra)]))
 
 
-@pytest.mark.parametrize("name", ["combined", *MEMBERS])
-def test_cat1_strict_composition(name, shape_pairs):
-    if name == "combined":
-        paths, target = PIECES, COMBINED
-    else:
-        paths = [Path("PiecesShape") / p for p in MEMBERS[name]]
-        target = Path("FairDataPointShape") / f"{name}.ttl"
-    assert isomorphic(union(shape_pairs[p][0] for p in paths), shape_pairs[target][0])
-
-
-def test_cat1_predicate_totals(shape_pairs):
-    pieces = union(shape_pairs[p][0] for p in PIECES)
+def test_predicate_totals(shapes):
+    pieces = union(shapes[p] for p in PIECES)
     assert Counter(p for _, p, _ in pieces) == {iri(k): v for k, v in COUNTS.items()}
     for paths, total in [(PIECES, 1414), (BUNDLES, 1803), ([COMBINED], 1414)]:
-        assert sum(len(shape_pairs[p][0]) for p in paths) == total
-    assert sum(len(frozen) - len(generated) for generated, frozen in shape_pairs.values()) == 335
-
-
-def test_cat1_properties(builds):
-    actual = yaml.safe_load((builds[0] / "Core/Properties.yaml").read_text())
-    expected = yaml.safe_load((CORE / "Properties.yaml").read_text())
-    assert len(actual) == 9 and actual == expected
-
-
-@pytest.mark.parametrize("filename", ["consolidated-reference.yaml", "derived-fdp.yaml"])
-@pytest.mark.parametrize("operation", ["validate", "lint"])
-def test_cat1_distribution_linkml(builds, filename, operation):
-    cli = Path(sys.executable).with_name("linkml")
-    schema = builds[0] / "linkml" / filename
-    args = [cli, operation, schema] if operation == "validate" else [
-        cli, "lint", "--config", ROOT / ".linkmllint.yaml", "--format", "json", schema]
-    out = command(args)
-    if operation == "lint":
-        assert json.loads(out) == []
-    else:
-        assert "No issues found" in out
-
-
-def test_cat2_staged_baseline(builds, tmp_path):
-    staged = tmp_path / "staged_repo"
-    staged.mkdir()
-    shutil.copy2(ROOT / "pyproject.toml", staged)
-    shutil.copytree(ROOT / "tests", staged / "tests", ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copytree(ROOT / "Formalisation(shacl)", staged / "Formalisation(shacl)")
-    core = staged / "Formalisation(shacl)/Core"
-    for path in [*ARTIFACTS, Path("Properties.yaml")]:
-        generated = builds[0] / "Core" / path
-        shutil.copy2(generated, core / path)
-        assert (core / path).read_bytes() == generated.read_bytes()
-    assert not list(parse(core / COMBINED).subjects(RDF.type, OWL.Ontology))
-    assert parse(CORE / COMBINED).value(predicate=RDF.type, object=OWL.Ontology) is not None
-    out = command([sys.executable, "-m", "pytest", "-v", "tests"], cwd=staged)
-    print("STAGED", out.splitlines()[-1])
-    assert re.search(r"\b98 passed\b", out)
-    assert not re.search(r"\b\d+ (?:failed|skipped|errors?|xfailed|xpassed)\b", out)
+        assert sum(len(shapes[path]) for path in paths) == total
 
 
 # Explicit minimal RDF instances. Values are independently selected from the
@@ -453,14 +323,31 @@ for label, value in (
 ):
     property_case("Dataset", "hri:healthConditionOfInterest", label, [URIRef(value)])
 
-# Exact committed order and membership are verified structurally; independently
-# exercise every term from the frozen RDF collection in the behavioral matrix.
-FROZEN_COMBINED = parse(CORE / COMBINED)
-for cls, path, count in (("Dataset", "dct:accessRights", 3), ("Distribution", "adms:status", 9)):
+# Fixed enum values from the approved Phase 4B baseline.
+COMMITTED_COMBINED = parse(CORE / COMBINED)
+ENUMS = (
+    ('Dataset', 'dct:accessRights', (
+        'http://publications.europa.eu/resource/authority/access-right/PUBLIC',
+        'http://publications.europa.eu/resource/authority/access-right/RESTRICTED',
+        'http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC',
+    )),
+    ('Distribution', 'adms:status', (
+        'http://publications.europa.eu/resource/authority/distribution-status/COMPLETED',
+        'http://publications.europa.eu/resource/authority/distribution-status/DEVELOP',
+        'http://publications.europa.eu/resource/authority/distribution-status/WITHDRAWN',
+        'http://publications.europa.eu/resource/authority/distribution-status/PLANNED',
+        'http://publications.europa.eu/resource/authority/distribution-status/ARCHIVE',
+        'http://publications.europa.eu/resource/authority/distribution-status/ONGOING',
+        'http://publications.europa.eu/resource/authority/distribution-status/REQUIRED',
+        'http://publications.europa.eu/resource/authority/distribution-status/OP_DATPRO',
+        'http://publications.europa.eu/resource/authority/distribution-status/DEPRECATED',
+    )),
+ )
+for cls, path, values in ENUMS:
     node = URIRef(PREFIXES["hrishapes"] + cls + "Shape#" + path)
-    terms = list(Collection(FROZEN_COMBINED, FROZEN_COMBINED.value(node, SH["in"])))
-    assert len(terms) == count
-    for i, term in enumerate(terms, 1):
+    terms = list(Collection(COMMITTED_COMBINED, COMMITTED_COMBINED.value(node, SH["in"])))
+    assert terms == list(map(URIRef, values))
+    for i, term in enumerate(map(URIRef, values), 1):
         property_case(cls, path, f"enum-{i}-{str(term).rsplit('/', 1)[-1]}", [term])
     property_case(cls, path, "enum-unlisted", [EX.unlisted], "In")
 
@@ -472,27 +359,295 @@ def matched_violations(report, *, root_only=False):
                    for r in results)
 
 
-def test_cat3_coverage():
-    actual = {(str(s).split("/")[-1].split("Shape#")[0], FROZEN_COMBINED.value(s, SH.path))
-              for s in FROZEN_COMBINED.subjects(SH.pattern, None)}
+def test_behavior_coverage():
+    actual = {(str(s).split("/")[-1].split("Shape#")[0], COMMITTED_COMBINED.value(s, SH.path))
+              for s in COMMITTED_COMBINED.subjects(SH.pattern, None)}
     assert actual == {(cls, iri(path)) for cls, path in PATTERNS}
     assert len(actual) == 15
-    assert {FROZEN_COMBINED.value(s, SH.targetClass)
-            for s in FROZEN_COMBINED.subjects(RDF.type, SH.NodeShape)} == {iri(v) for v in CLASS_IRIS.values()}
+    assert {COMMITTED_COMBINED.value(s, SH.targetClass)
+            for s in COMMITTED_COMBINED.subjects(RDF.type, SH.NodeShape)} == {iri(v) for v in CLASS_IRIS.values()}
     assert len(CLASS_IRIS) == 19
+    assert len(CASES) == 161
+    assert {record.name for record in CASES if not record.conforms} == set(EXPECTED_VIOLATIONS)
     assert {record.cls for record in CASES if record.cls} == set(CLASS_IRIS)
     assert len({record.name for record in CASES}) == len(CASES)
-    assert set(FROZEN_COMBINED.objects(None, SH.datatype)) == {
+    assert set(COMMITTED_COMBINED.objects(None, SH.datatype)) == {
         _XSD.string, _XSD.dateTime, _XSD.nonNegativeInteger, _XSD.duration, _XSD.hexBinary}
 
 
-def display_pairs(counter):
-    return [[str(component), str(path) if path is not None else None, n]
-            for (component, path), n in sorted(counter.items(), key=lambda item: tuple(map(str, item[0])))]
+# Exact constraint/path multiplicities observed on the frozen baseline in
+# Phase 4B (including detail results). Positive cases must report no violations.
+EXPECTED_VIOLATIONS = {
+    'knownBad': (
+        ('sh:DatatypeConstraintComponent', 'healthdcatap:minTypicalAge', 1),
+        ('sh:DatatypeConstraintComponent', 'spdx:checksumValue', 6),
+        ('sh:MinCountConstraintComponent', 'dct:creator', 1),
+        ('sh:MinCountConstraintComponent', 'dct:title', 1),
+        ('sh:NodeConstraintComponent', 'spdx:checksum', 3),
+        ('sh:NodeConstraintComponent', 'dcat:contactPoint', 3),
+        ('sh:NodeKindConstraintComponent', 'dcatap:availability', 1),
+        ('sh:NodeKindConstraintComponent', 'edam:has_topic', 1),
+        ('sh:NodeKindConstraintComponent', 'schema:measurementTechnique', 1),
+        ('sh:NodeKindConstraintComponent', 'hri:anatomicalLocationCovered', 1),
+        ('sh:PatternConstraintComponent', 'vcard:hasEmail', 4),
+        ('sh:PatternConstraintComponent', 'hri:anatomicalLocationCovered', 1),
+        ('sh:PatternConstraintComponent', 'hri:healthConditionOfInterest', 1),
+    ),
+    'Agent-duplicate-lang-name': (
+        ('sh:UniqueLangConstraintComponent', 'foaf:name', 1),
+    ),
+    'Agent-foaf:homepage-literal': (
+        ('sh:NodeKindConstraintComponent', 'foaf:homepage', 1),
+    ),
+    'Identifier-skos:notation-missing': (
+        ('sh:MinCountConstraintComponent', 'skos:notation', 1),
+    ),
+    'Identifier-skos:notation-two': (
+        ('sh:MaxCountConstraintComponent', 'skos:notation', 1),
+    ),
+    'ProvenanceStatement-rdfs:label-missing': (
+        ('sh:MinCountConstraintComponent', 'rdfs:label', 1),
+    ),
+    'ProvenanceStatement-rdfs:label-duplicate-lang': (
+        ('sh:UniqueLangConstraintComponent', 'rdfs:label', 1),
+    ),
+    'Attribution-invalid-agent': (
+        ('sh:NodeConstraintComponent', 'prov:agent', 1),
+        ('sh:NodeKindConstraintComponent', 'foaf:homepage', 2),
+    ),
+    'Attribution-dcat:hadRole-literal': (
+        ('sh:NodeKindConstraintComponent', 'dcat:hadRole', 1),
+    ),
+    'Relationship-dcat:hadRole-missing': (
+        ('sh:MinCountConstraintComponent', 'dcat:hadRole', 1),
+    ),
+    'Relationship-dcat:hadRole-literal': (
+        ('sh:NodeKindConstraintComponent', 'dcat:hadRole', 1),
+    ),
+    'Relationship-dct:relation-missing': (
+        ('sh:MinCountConstraintComponent', 'dct:relation', 1),
+    ),
+    'Relationship-dct:relation-literal': (
+        ('sh:NodeKindConstraintComponent', 'dct:relation', 1),
+    ),
+    'QualityCertificate-oa:hasTarget-literal': (
+        ('sh:NodeKindConstraintComponent', 'oa:hasTarget', 1),
+    ),
+    'QualityCertificate-oa:hasBody-literal': (
+        ('sh:NodeKindConstraintComponent', 'oa:hasBody', 1),
+    ),
+    'Checksum-spdx:algorithm-missing': (
+        ('sh:MinCountConstraintComponent', 'spdx:algorithm', 1),
+    ),
+    'Checksum-spdx:checksumValue-missing': (
+        ('sh:MinCountConstraintComponent', 'spdx:checksumValue', 1),
+    ),
+    'Checksum-spdx:checksumValue-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'spdx:checksumValue', 1),
+    ),
+    'TableGroup-invalid-Column-csvw:name': (
+        ('sh:MinCountConstraintComponent', 'csvw:name', 3),
+        ('sh:NodeConstraintComponent', 'csvw:column', 2),
+        ('sh:NodeConstraintComponent', 'csvw:table', 1),
+    ),
+    'TableGroup-invalid-Column-csvw:title': (
+        ('sh:NodeConstraintComponent', 'csvw:column', 2),
+        ('sh:NodeConstraintComponent', 'csvw:table', 1),
+        ('sh:UniqueLangConstraintComponent', 'csvw:title', 3),
+    ),
+    'TableGroup-invalid-Column-dct:description': (
+        ('sh:NodeConstraintComponent', 'csvw:column', 2),
+        ('sh:NodeConstraintComponent', 'csvw:table', 1),
+        ('sh:UniqueLangConstraintComponent', 'dct:description', 3),
+    ),
+    'TableGroup-invalid-Column-csvw:propertyUrl': (
+        ('sh:NodeConstraintComponent', 'csvw:column', 2),
+        ('sh:NodeConstraintComponent', 'csvw:table', 1),
+        ('sh:NodeKindConstraintComponent', 'csvw:propertyUrl', 3),
+    ),
+    'TableGroup-invalid-Table-title': (
+        ('sh:NodeConstraintComponent', 'csvw:table', 1),
+        ('sh:UniqueLangConstraintComponent', 'dct:title', 2),
+    ),
+    'Activity-dct:type-literal': (
+        ('sh:NodeKindConstraintComponent', 'dct:type', 1),
+    ),
+    'R03-literal': (
+        ('sh:NodeKindConstraintComponent', 'prov:wasGeneratedBy', 1),
+    ),
+    'R03-invalid-nested': (
+        ('sh:NodeConstraintComponent', 'prov:wasGeneratedBy', 1),
+        ('sh:NodeKindConstraintComponent', 'dct:type', 2),
+    ),
+    'DatasetSeries-dct:title-missing': (
+        ('sh:MinCountConstraintComponent', 'dct:title', 1),
+    ),
+    'DatasetSeries-dct:description-missing': (
+        ('sh:MinCountConstraintComponent', 'dct:description', 1),
+    ),
+    'DatasetSeries-dct:description-duplicate-lang': (
+        ('sh:UniqueLangConstraintComponent', 'dct:description', 1),
+    ),
+    'DatasetSeries-invalid-publisher': (
+        ('sh:NodeConstraintComponent', 'dct:publisher', 1),
+        ('sh:NodeKindConstraintComponent', 'foaf:homepage', 2),
+    ),
+    'Dataset-dct:accessRights-R02-custom-combined': (
+        ('sh:InConstraintComponent', 'dct:accessRights', 1),
+    ),
+    'Dataset-dct:accessRights-R02-custom-bundle': (
+        ('sh:InConstraintComponent', 'dct:accessRights', 1),
+    ),
+    'DataService-dcat:endpointURL-missing': (
+        ('sh:MinCountConstraintComponent', 'dcat:endpointURL', 1),
+    ),
+    'DataService-dcat:endpointDescription-missing': (
+        ('sh:MinCountConstraintComponent', 'dcat:endpointDescription', 1),
+    ),
+    'DataService-dcat:servesDataset-literal': (
+        ('sh:NodeKindConstraintComponent', 'dcat:servesDataset', 1),
+    ),
+    'Dataset-dcat:theme-missing-default': (
+        ('sh:MinCountConstraintComponent', 'dcat:theme', 1),
+    ),
+    'DataService-dcat:theme-missing-default': (
+        ('sh:MinCountConstraintComponent', 'dcat:theme', 1),
+    ),
+    'Dataset-dcatap:applicableLegislation-missing-default': (
+        ('sh:MinCountConstraintComponent', 'dcatap:applicableLegislation', 1),
+    ),
+    'Dataset-healthdcatap:numberOfRecords-negative': (
+        ('sh:DatatypeConstraintComponent', 'healthdcatap:numberOfRecords', 1),
+    ),
+    'Dataset-healthdcatap:numberOfRecords-string': (
+        ('sh:DatatypeConstraintComponent', 'healthdcatap:numberOfRecords', 1),
+    ),
+    'Dataset-healthdcatap:numberOfUniqueIndividuals-negative': (
+        ('sh:DatatypeConstraintComponent', 'healthdcatap:numberOfUniqueIndividuals', 1),
+    ),
+    'Dataset-healthdcatap:numberOfUniqueIndividuals-string': (
+        ('sh:DatatypeConstraintComponent', 'healthdcatap:numberOfUniqueIndividuals', 1),
+    ),
+    'Dataset-healthdcatap:minTypicalAge-negative': (
+        ('sh:DatatypeConstraintComponent', 'healthdcatap:minTypicalAge', 1),
+    ),
+    'Dataset-healthdcatap:minTypicalAge-string': (
+        ('sh:DatatypeConstraintComponent', 'healthdcatap:minTypicalAge', 1),
+    ),
+    'Dataset-healthdcatap:maxTypicalAge-negative': (
+        ('sh:DatatypeConstraintComponent', 'healthdcatap:maxTypicalAge', 1),
+    ),
+    'Dataset-healthdcatap:maxTypicalAge-string': (
+        ('sh:DatatypeConstraintComponent', 'healthdcatap:maxTypicalAge', 1),
+    ),
+    'Distribution-dcat:byteSize-negative': (
+        ('sh:DatatypeConstraintComponent', 'dcat:byteSize', 1),
+    ),
+    'Distribution-dcat:byteSize-string': (
+        ('sh:DatatypeConstraintComponent', 'dcat:byteSize', 1),
+    ),
+    'Dataset-dcat:temporalResolution-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'dcat:temporalResolution', 1),
+    ),
+    'Distribution-dcat:temporalResolution-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'dcat:temporalResolution', 1),
+    ),
+    'Distribution-invalid-checksum': (
+        ('sh:DatatypeConstraintComponent', 'spdx:checksumValue', 2),
+        ('sh:NodeConstraintComponent', 'spdx:checksum', 1),
+    ),
+    'Kind-vcard:fn-langString': (
+        ('sh:DatatypeConstraintComponent', 'vcard:fn', 1),
+    ),
+    'Catalog-dct:issued-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'dct:issued', 1),
+    ),
+    'Catalog-dct:issued-datetime-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'dct:issued', 1),
+    ),
+    'Catalog-dct:modified-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'dct:modified', 1),
+    ),
+    'Catalog-dct:modified-datetime-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'dct:modified', 1),
+    ),
+    'DataService-dct:modified-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'dct:modified', 1),
+    ),
+    'DataService-dct:modified-datetime-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'dct:modified', 1),
+    ),
+    'DatasetSeries-dct:issued-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'dct:issued', 1),
+    ),
+    'DatasetSeries-dct:issued-datetime-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'dct:issued', 1),
+    ),
+    'DatasetSeries-dct:modified-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'dct:modified', 1),
+    ),
+    'DatasetSeries-dct:modified-datetime-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'dct:modified', 1),
+    ),
+    'Dataset-dct:issued-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'dct:issued', 1),
+    ),
+    'Dataset-dct:issued-datetime-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'dct:issued', 1),
+    ),
+    'Dataset-dct:modified-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'dct:modified', 1),
+    ),
+    'Dataset-dct:modified-datetime-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'dct:modified', 1),
+    ),
+    'Distribution-dct:issued-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'dct:issued', 1),
+    ),
+    'Distribution-dct:issued-datetime-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'dct:issued', 1),
+    ),
+    'Distribution-dct:modified-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'dct:modified', 1),
+    ),
+    'Distribution-dct:modified-datetime-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'dct:modified', 1),
+    ),
+    'PeriodOfTime-dcat:startDate-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'dcat:startDate', 1),
+    ),
+    'PeriodOfTime-dcat:startDate-datetime-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'dcat:startDate', 1),
+    ),
+    'PeriodOfTime-dcat:endDate-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'dcat:endDate', 1),
+    ),
+    'PeriodOfTime-dcat:endDate-datetime-wrong-datatype': (
+        ('sh:DatatypeConstraintComponent', 'dcat:endDate', 1),
+    ),
+    'Agent-foaf:mbox-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'foaf:mbox', 1),
+    ),
+    'Kind-vcard:hasEmail-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'vcard:hasEmail', 1),
+    ),
+    'Dataset-hri:anatomicalLocationCovered-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'hri:anatomicalLocationCovered', 1),
+    ),
+    'Dataset-hri:healthConditionOfInterest-regex-invalid': (
+        ('sh:PatternConstraintComponent', 'hri:healthConditionOfInterest', 1),
+    ),
+    'Dataset-dct:accessRights-enum-unlisted': (
+        ('sh:InConstraintComponent', 'dct:accessRights', 1),
+    ),
+    'Distribution-adms:status-enum-unlisted': (
+        ('sh:InConstraintComponent', 'adms:status', 1),
+    ),
+}
 
 
 @pytest.mark.parametrize("record", CASES, ids=lambda c: c.name)
-def test_cat3_behavior(record, shape_pairs):
+def test_behavior(record, shapes):
     if record.fixture:
         data = parse(ROOT / "tests/testdata" / record.fixture)
     else:
@@ -500,32 +655,9 @@ def test_cat3_behavior(record, shape_pairs):
         add_instance(data, record.cls, FOCUS)
         for modify in record.edits:
             modify(data, FOCUS)
-    generated, frozen = shape_pairs[record.target]
-    gen_ok, gen_report, gen_text = validate(fresh(data), shacl_graph=fresh(generated), inference="none")
-    base_ok, base_report, base_text = validate(fresh(data), shacl_graph=fresh(frozen), inference="none")
-    assert gen_ok == base_ok == record.conforms, (gen_text, base_text)
-    gen_pairs, base_pairs = matched_violations(gen_report), matched_violations(base_report)
-    assert gen_pairs == base_pairs, (gen_pairs, base_pairs)
-    assert matched_violations(gen_report, root_only=True) == matched_violations(base_report, root_only=True)
-    assert set(record.expected) <= set(gen_pairs), (record.expected, gen_pairs)
-    if record.fixture == "knownBad.ttl":
-        assert gen_pairs, gen_text
-    print("BEHAVIOR", json.dumps({"case": record.name, "target": str(record.target),
-          "generated": gen_ok, "frozen": base_ok, "violations": display_pairs(gen_pairs)}))
-
-
-def test_cat4_nonempty_output(tmp_path):
-    output = tmp_path / "output"
-    output.mkdir()
-    sentinel = output / "keep.txt"
-    sentinel.write_bytes(b"untouched")
-    with pytest.raises(ValueError, match="absent or empty"):
-        package(ROOT, output)
-    assert files(output) == {"keep.txt": sentinel} and sentinel.read_bytes() == b"untouched"
-
-
-def test_cat4_poc_rejected(tmp_path):
-    output = tmp_path / "output"
-    with pytest.raises(ValueError, match="requires scope: full"):
-        package(ROOT / "poc/linkml", output, ROOT / "Documents/linkml-migration/schemas")
-    assert not output.exists() or not files(output)
+    conforms, report, message = validate(fresh(data), shacl_graph=fresh(shapes[record.target]), inference="none")
+    expected = Counter({(iri(component), iri(path) if path else None): count
+                        for component, path, count in EXPECTED_VIOLATIONS.get(record.name, ())})
+    assert conforms == record.conforms, message
+    assert matched_violations(report) == expected, message
+    assert set(record.expected) <= set(expected)

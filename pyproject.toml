@@ -2,7 +2,16 @@
 name = "healthri-metadata"
 version = "1.0"
 requires-python = ">=3.12"
-dependencies = ["rdflib ~= 7.6", "pyshacl ~= 0.40.2", "pytest ~= 9.2"]
+dependencies = [
+    "linkml == 1.12.1",
+    "linkml-runtime == 1.12.1",
+    "rdflib == 7.6.0",
+    "pyshacl == 0.40.2",
+    "PyYAML == 6.0.5",
+    "jsonschema == 4.26.0",
+    "openpyxl == 3.1.5",
+    "pytest == 9.2.0",
+]
 
 [build-system]
 requires = ["hatchling >= 1.27.0"]
