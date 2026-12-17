@@ -1,0 +1,293 @@
+id: https://w3id.org/health-ri/linkml/catalogue-model
+name: catalogue-model
+version: 2.1.0
+prefixes:
+  adms: http://www.w3.org/ns/adms#
+  csvw: http://www.w3.org/ns/csvw#
+  dash: http://datashapes.org/dash#
+  dcat: http://www.w3.org/ns/dcat#
+  dcatap: http://data.europa.eu/r5r/
+  dct: http://purl.org/dc/terms/
+  dpv: https://w3id.org/dpv#
+  dqv: http://www.w3.org/ns/dqv#
+  eli: http://data.europa.eu/eli/ontology#
+  foaf: http://xmlns.com/foaf/0.1/
+  healthdcatap: http://healthdataportal.eu/ns/health#
+  hri: https://w3id.org/health-ri/metadata-vocabulary#
+  owl: http://www.w3.org/2002/07/owl#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  sh: http://www.w3.org/ns/shacl#
+  skos: http://www.w3.org/2004/02/skos/core#
+  spdx: http://spdx.org/rdf/terms#
+  vcard: http://www.w3.org/2006/vcard/ns#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  edam: http://edamontology.org/
+  oa: http://www.w3.org/ns/oa#
+  prov: http://www.w3.org/ns/prov#
+  schema: https://schema.org/
+  hrishapes: http://data.health-ri.nl/core/p2/
+  linkml: https://w3id.org/linkml/
+default_prefix: hrishapes
+default_range: string
+imports:
+- supporting-entities
+- common
+classes:
+  Catalog:
+    class_uri: dcat:Catalog
+    title: Catalog
+    annotations:
+      sheet_name: Catalogue
+      source_class_uri: hrishapes:Catalog
+    attributes:
+      dcat_dataset:
+        title: dataset
+        description: A dataset that is listed in the catalogue.
+        range: Dataset
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dcat:dataset
+          source_sheet: Catalogue
+          source_row: '6'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: dcat:Dataset
+          conceptual_range_curie: dcat:Dataset
+          usage_note: Each catalogue contains one or more datasets. This property serves to link datasets to a catalogue.
+            Therefore, a dataset is always contained inside a catalogue.
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/dcat#dataset
+  Dataset:
+    class_uri: dcat:Dataset
+    title: Dataset
+    annotations:
+      sheet_name: Dataset
+      source_class_uri: hrishapes:Dataset
+    slots:
+    - dct_title
+    - dct_access_rights
+    - dcat_contact_point
+    - dct_modified
+    - dcat_theme
+    slot_usage:
+      dct_title:
+        title: title
+        description: A name given to the resource.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:title
+          source_sheet: Dataset
+          source_row: '55'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'Provide a unique title for your Dataset, which can be repeated in multiple languages. Example: Healthy
+            Brain Study - Physiological Data'
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+          ckan_field: title
+      dct_access_rights:
+        title: access rights
+        description: Information about who can access the resource or an indication of its security status.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:accessRights
+          source_sheet: Dataset
+          source_row: '2'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: dct:RightsStatement (IRI)
+          conceptual_range_curie: dct:RightsStatement
+          usage_note: "Information that indicates whether the Dataset is publicly accessible, has access restrictions or is\
+            \ not public. One of the three options must be used: public, restricted, non-public.\n    Open Data (Public):\
+            \ The dataset is available under general open data rules, such as those covered by the High Value Datasets Implementing\
+            \ Regulation.\n    Protected Data (Restricted): The dataset contains protected data and is accessible only under\
+            \ specific conditions, as outlined in regulations like the Data Governance Act.\n    Sensitive Data (Non-public):\
+            \ The dataset includes resources that may contain sensitive or personal information, falling under regulations\
+            \ such as the EHDS Regulation.\n\nSince most data contain personal information, these datasets will need to take\
+            \ the value 'non-public' for the access rights property."
+          modelling_history: new
+          constraint_source: Health and NL
+          ckan_field: custom:access_rights
+      dcat_contact_point:
+        title: contact point
+        description: Relevant contact information for the catalogued resource.
+        range: Kind
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:contactPoint
+          source_sheet: Dataset
+          source_row: '10'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: vcard:Kind
+          conceptual_range_curie: vcard:Kind
+          usage_note: 'This property points to a contact point that can answer questions about the dataset. Details on how
+            to describe these are provided under the vcard:Kind class.
+
+            Whenever possible, use general contact information (for example, from a department) instead of the contact information
+            of an individual.'
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP NL
+          ckan_field: custom:contact_
+        inlined: true
+      dct_modified:
+        title: modification date
+        description: Date on which the resource was changed.
+        range: datetime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:modified
+          source_sheet: Dataset
+          source_row: '35'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:dateTime
+          conceptual_range_curie: xsd:dateTime
+          usage_note: This property indicates changes to the dataset, not the metadata record. An absent value may mean the
+            resource hasn't changed since publication, the modification date is unknown, or the resource is continuously updated.
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:modified
+      dcat_theme:
+        title: theme
+        description: A main category of the resource. A resource can have multiple themes.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dcat:theme
+          source_sheet: Dataset
+          source_row: '54'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: This property should use a controlled vocabulary. In the Health Data Catalogue, all datasets will use
+            the theme 'HEAL' (http://publications.europa.eu/resource/authority/data-theme/HEAL), but additional values from
+            the same vocabulary are allowed.
+          modelling_history: Identical to v1
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:theme
+    attributes:
+      dcat_has_version:
+        title: has version
+        description: This resource has a more specific, versioned resource.
+        range: Dataset
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:hasVersion
+          source_sheet: Dataset
+          source_row: '22'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dcat:Dataset
+          conceptual_range_curie: dcat:Dataset
+          usage_note: Indicate the dataset that is another version of the current dataset.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:has_version
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/dcat#hasVersion
+      hri_health_condition_of_interest:
+        title: health condition of interest
+        description: Relates a dataset to a SNOMED CT, ICD-10, ICD-11, or ORPHAcode concept representing a disease, disorder,
+          or other clinical condition that the dataset concerns as a whole.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: hri:healthConditionOfInterest
+          source_sheet: Dataset
+          source_row: '23'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: "\t\nUse this property to describe health conditions of interest in dataset-level metadata. Multiple\
+            \ values may be provided. Select only SNOMED CT, ICD-10, ICD-11, or ORPHAcode concepts that represent diseases,\
+            \ disorders, or other clinical conditions. The relation does not assert that any individual participant has been\
+            \ diagnosed with a condition and is not intended to enumerate diagnoses in individual records.\nExample: A Dataset\
+            \ concerning myocardial infarction can use http://snomed.info/id/22298006."
+          modelling_history: new
+        slot_uri: https://w3id.org/health-ri/metadata-vocabulary#healthConditionOfInterest
+  Distribution:
+    class_uri: dcat:Distribution
+    title: Distribution
+    annotations:
+      sheet_name: Distribution
+      source_class_uri: hrishapes:Distribution
+    slots:
+    - dct_title
+    - adms_status
+    slot_usage:
+      dct_title:
+        title: title
+        description: A name given to the resource.
+        range: rdf_literal
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:title
+          source_sheet: Distribution
+          source_row: '24'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: A title given to the distribution, e.g. Data Access Request for the Healthy Brain Study
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:name
+      adms_status:
+        title: status
+        description: The status of the Asset in the context of a particular workflow process.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: adms:status
+          source_sheet: Distribution
+          source_row: '22'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: 'It MUST take one of the following values from the provided controlled vocabulary: Completed, Deprecated,
+            Under Development or Withdrawn.'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:status

@@ -1,0 +1,18 @@
+@prefix dash: <http://datashapes.org/dash#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix hrishapes: <http://data.health-ri.nl/core/p2/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+hrishapes:CatalogShape a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    sh:property <http://data.health-ri.nl/core/p2/CatalogShape#dcat:dataset> ;
+    sh:targetClass dcat:Catalog .
+
+<http://data.health-ri.nl/core/p2/CatalogShape#dcat:dataset> dash:editor dash:URIEditor ;
+    dash:viewer dash:URIViewer ;
+    sh:description "A dataset that is listed in the catalogue."@en ;
+    sh:name "dataset"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcat:dataset .
+
