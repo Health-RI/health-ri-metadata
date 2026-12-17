@@ -1,6 +1,4 @@
-# LinkML pipeline and historical migration tools
-
-## Active generation pipeline
+# LinkML pipeline
 
 These scripts are used for regeneration and verification. They read the authoritative [Reference model](../../schema/), [FDP profile](../../profiles/) and [vocabulary policy](../../vocabularies/), with the associated contracts and value lists.
 
@@ -20,15 +18,4 @@ python scripts/linkml_migration/sync_artifacts.py --root . --check
 
 See the [contributor workflow](../../Documents/linkml-migration/CONTRIBUTING-LINKML.md) for installation, validation, lint and testing.
 
-## Historical v2.1.0 migration tools
-
-These scripts retain reproducible migration evidence. They are **not** normal authoring or continuous release-generation steps.
-
-| Script | Purpose |
-|---|---|
-| [audit_baseline.py](audit_baseline.py) | Initial inventory, baseline hashes and discrepancy audit at the frozen pre-cutover revision; requires the original baseline inputs |
-| [probe_linkml_toolchain.py](probe_linkml_toolchain.py) | Empirical qualification of the pinned LinkML toolchain using synthetic models |
-| [convert_v210_to_linkml.py](convert_v210_to_linkml.py) | One-time conversion of the frozen v2.1.0 workbook and migration evidence into the YAML sources |
-| [audit_completeness.py](audit_completeness.py) | Independent completeness verification against the archived v2.1.0 sources |
-
-Run historical reproduction only against the appropriate frozen baseline or into a disposable output directory. In particular, do not rerun the converter over revised authoritative YAML files: it is intended to reproduce the original v2.1.0 conversion, not to apply model updates. See the [migration records](../../Documents/linkml-migration/) for provenance and verification.
+The one-time v2.1.0 migration tools are preserved in [Git history](https://github.com/pedropaulofb/health-ri-metadata/tree/6ba18130820cad414c9e758b6af6c4b58ebe65e8/scripts/linkml_migration). They are not used in the current pipeline.

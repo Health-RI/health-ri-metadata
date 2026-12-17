@@ -10,7 +10,7 @@ The editable model sources are the seven authoritative YAML files:
 
 The associated editable inputs are the root `.linkmllint.yaml` policy and the two versioned TSV value lists under `Formalisation(shacl)/Core/ValueLists/`. Keep vocabulary checksum/row metadata consistent with the TSV files and their validation contracts.
 
-The three v2.1.0 Excel workbooks in `Documents/` are frozen historical baselines. Do not edit them to change the model. The Core SHACL pieces, FDP bundles, combined graph, `Properties.yaml`, and `dist/linkml/` exports are generated artifacts; never edit these manually. Historical migration conversion and audit scripts are not part of the continuous source-of-truth gate.
+The original v2.1.0 Excel workbooks and one-time migration tools are preserved in [Git history](https://github.com/pedropaulofb/health-ri-metadata/tree/6ba18130820cad414c9e758b6af6c4b58ebe65e8), not required by the current workflow. The Core SHACL pieces, FDP bundles, combined graph, `Properties.yaml`, and `dist/linkml/` exports are generated artifacts; never edit these manually.
 
 ## Local workflow
 

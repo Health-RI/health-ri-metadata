@@ -15,7 +15,7 @@ This repository contains the **Health-RI Metadata Model** for the [National Heal
 ## Technical specifications
 See the [human-readable specification](https://health-ri.github.io/metadata-documentation/) for class and property definitions.
 
-**Single source of truth:** the Reference model is maintained in [schema/](schema/), FDP-specific adaptations and packaging in [profiles/fdp.yaml](profiles/fdp.yaml), and vocabulary policy in [vocabularies/vocabularies.yaml](vocabularies/vocabularies.yaml). The [distribution LinkML schemas and release manifest](dist/linkml/) and Core SHACL artifacts are generated from these sources; do not edit them manually. The v2.1.0 [Excel workbooks](Documents/) are frozen historical baselines, not editable specifications. Follow the [LinkML contributor workflow](Documents/linkml-migration/CONTRIBUTING-LINKML.md) to make and verify changes.
+**Single source of truth:** the Reference model is maintained in [schema/](schema/), FDP-specific adaptations and packaging in [profiles/fdp.yaml](profiles/fdp.yaml), and vocabulary policy in [vocabularies/vocabularies.yaml](vocabularies/vocabularies.yaml). The [distribution LinkML schemas and release manifest](dist/linkml/) and Core SHACL artifacts are generated from these sources; do not edit them manually. The former v2.1.0 Excel workbooks are preserved in [Git history](https://github.com/pedropaulofb/health-ri-metadata/tree/6ba18130820cad414c9e758b6af6c4b58ebe65e8/Documents), not used by the current pipeline. Follow the [LinkML contributor workflow](Documents/linkml-migration/CONTRIBUTING-LINKML.md) to make and verify changes.
 
 The [latest model release](https://github.com/Health-RI/health-ri-metadata/releases/latest) contains the published workbooks and SHACL shapes. See [which SHACL shapes to use](https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation%28shacl%29/Core/README.md#which-shapes-should-i-use).
 
@@ -27,7 +27,7 @@ The [latest model release](https://github.com/Health-RI/health-ri-metadata/relea
 | [profiles/](profiles/) and [vocabularies/](vocabularies/) | FDP-specific realization and vocabulary policy |
 | [dist/](dist/) and [Core SHACL](Formalisation%28shacl%29/Core/) | Generated distribution and SHACL artifacts; Core also contains maintained value lists and supporting materials |
 | [scripts/](scripts/) and [tests/](tests/) | Generation and verification tools |
-| [Documents/](Documents/) | Historical workbooks, modelling rationale and [migration records / active contributor resources](Documents/linkml-migration/) |
+| [Documents/](Documents/) | Modelling rationale, [contributor workflow and configuration contracts](Documents/linkml-migration/) |
 
 ## Modelling rationale
 
@@ -37,7 +37,7 @@ The [modelling rationale index](Documents/modelling-rationale/README.md) links t
 
 ## How to cite
 
-This repository maintains the **Health-RI Metadata Model**, including schema workbooks, SHACL shapes, controlled vocabulary resources, and related machine-readable artifacts.
+This repository maintains the **Health-RI Metadata Model**, including LinkML schemas, SHACL shapes, controlled vocabulary resources, and related machine-readable artifacts.
 
 If your work uses, implements, extends, or evaluates the metadata model or its artifacts, please cite this repository using the metadata provided in [CITATION.cff](CITATION.cff). GitHub's **Cite this repository** feature can also be used to generate a citation.
 

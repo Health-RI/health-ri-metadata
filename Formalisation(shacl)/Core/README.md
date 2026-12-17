@@ -2,7 +2,7 @@
 
 The core SHACL shapes for v2.1.0 are available in three layouts based on the **for-FDP specification**. Each layout serves a different FDP publication or RDF instance validation workflow.
 
-The 27 Turtle files and `Properties.yaml` are generated from the LinkML Reference schema, FDP profile and vocabulary policy. They are not editable sources. Follow the [LinkML contributor workflow](../../Documents/linkml-migration/CONTRIBUTING-LINKML.md) to regenerate them. The [ValueLists](ValueLists/) TSV files are maintained vocabulary inputs, while the legacy Excel templates are retained for historical reference.
+The 27 Turtle files and `Properties.yaml` are generated from the LinkML Reference schema, FDP profile and vocabulary policy. They are not editable sources. Follow the [LinkML contributor workflow](../../Documents/linkml-migration/CONTRIBUTING-LINKML.md) to regenerate them. The [ValueLists](ValueLists/) TSV files are maintained vocabulary inputs.
 
 ## Which shapes should I use?
 
@@ -41,11 +41,11 @@ flowchart TD
 
 [Properties.yaml](Properties.yaml) defines the pieces included in each schema bundle, the schemas to publish, FDP resource relationships, the schema version, and the input/output locations. For v2.1.0, its `inputDir` references the upstream `v2.1.0` tag.
 
-See [SHACL_pipeline_templates](SHACL_pipeline_templates/) and [Documents](../../Documents/README.md) for the historical v2.1.0 Excel-based generation inputs.
+The legacy Excel-based SHACL templates are preserved in [Git history](https://github.com/pedropaulofb/health-ri-metadata/tree/6ba18130820cad414c9e758b6af6c4b58ebe65e8/Formalisation%28shacl%29/Core/SHACL_pipeline_templates). They are not inputs to the current pipeline.
 
 ## Validation considerations
 
-All three SHACL layouts are based on the FDP-oriented specification, not directly on the reference metadata workbook. They therefore retain FDP-specific validation adaptations, including the relaxed minimum cardinality of `dcat:dataset` for catalogues and the additional mandatory `dct:title` constraint for distributions.
+All three SHACL layouts are based on the FDP-oriented specification, not directly on the Reference LinkML model. They therefore retain FDP-specific validation adaptations, including the relaxed minimum cardinality of `dcat:dataset` for catalogues and the additional mandatory `dct:title` constraint for distributions.
 
 In particular, the combined `ValidationShape` graph should not be interpreted as an independent implementation of the reference specification.
 

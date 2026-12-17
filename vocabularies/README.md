@@ -13,4 +13,4 @@ The four policy modes are:
 
 The file also preserves vocabulary guidance and source links used by the Reference documentation. The two versioned TSV inputs are under [Core/ValueLists](../Formalisation%28shacl%29/Core/ValueLists/).
 
-Use the [vocabulary contract](../Documents/linkml-migration/schemas/vocabularies.schema.json) and the [contributor workflow](../Documents/linkml-migration/CONTRIBUTING-LINKML.md) when changing a policy. Keep TSV checksums and row metadata consistent when changing a value list. The historical controlled-vocabulary instructions workbook in [Documents/](../Documents/) is not an editable source.
+Use the [vocabulary contract](../Documents/linkml-migration/schemas/vocabularies.schema.json) and the [contributor workflow](../Documents/linkml-migration/CONTRIBUTING-LINKML.md) when changing a policy. Keep TSV checksums and row metadata consistent when changing a value list. The historical controlled-vocabulary instructions workbook is preserved in [Git history](https://github.com/pedropaulofb/health-ri-metadata/tree/6ba18130820cad414c9e758b6af6c4b58ebe65e8/Documents), not used as a pipeline input.
