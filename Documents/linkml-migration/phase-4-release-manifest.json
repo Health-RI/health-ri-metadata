@@ -1,0 +1,282 @@
+{
+  "authoritative_sources": [
+    {
+      "path": ".linkmllint.yaml",
+      "sha256": "faa48c546407bc5e56e1a6910ff2fe69f03a3ab9b510ca9701aaaa70a3d32b68",
+      "size_bytes": 597
+    },
+    {
+      "path": "Formalisation(shacl)/Core/ValueLists/edam-has-topic.tsv",
+      "sha256": "b240b8b3845a726588c429cb2d625bca636b0e86627a303fa230d64e1a79079b",
+      "size_bytes": 516
+    },
+    {
+      "path": "Formalisation(shacl)/Core/ValueLists/schema-measurement-technique.tsv",
+      "sha256": "f7b82a1f2b83e2f0491d5723d24d9a52d8ef4c3cffab7fc3335cbcdf6c216c31",
+      "size_bytes": 1967
+    },
+    {
+      "path": "profiles/fdp.yaml",
+      "sha256": "6148a597ff13af586fab0d6f251f8634e89f362971682211c0ce6e31ebd1f5fb",
+      "size_bytes": 36624
+    },
+    {
+      "path": "schema/catalogue-model.yaml",
+      "sha256": "76c5104846209f2f2d5292d29a28e6b0d87847b804adf432fde67f8618caa66b",
+      "size_bytes": 132198
+    },
+    {
+      "path": "schema/common.yaml",
+      "sha256": "a75446f02c164b55091b2569c20fbefd549a215ddf94a91ffebdd6848ff4dbdf",
+      "size_bytes": 7524
+    },
+    {
+      "path": "schema/health-ri-core.yaml",
+      "sha256": "d659b0f47a268717775032dae71494406e7cddc43365369ce93591735f739f5e",
+      "size_bytes": 1215
+    },
+    {
+      "path": "schema/supporting-entities.yaml",
+      "sha256": "eb496ac888a3221f9eeeded029a9d79d08e52581d174864a9bba546138630380",
+      "size_bytes": 26075
+    },
+    {
+      "path": "schema/tabular-model.yaml",
+      "sha256": "bbfe2f41a67ce7a7e30af1630ed55f22f2269721df5c9cd606b9aa32dc2e4f2f",
+      "size_bytes": 10890
+    },
+    {
+      "path": "vocabularies/vocabularies.yaml",
+      "sha256": "6ce104d8cd02f27bb6ab1eb589ba592bf7b2a78e4196f8bb2dbedaeb3ba5b2e4",
+      "size_bytes": 60543
+    }
+  ],
+  "baseline_anchor_commit": "a0643906a3f6f234d0fad6f39b44069b6edce91c",
+  "generated_artifacts": {
+    "config": [
+      {
+        "path": "Core/Properties.yaml",
+        "sha256": "c5d69e3d2eaf25801910d974e038028effe8d41a6dc3bf8f10004e21bb61c699",
+        "size_bytes": 2048
+      }
+    ],
+    "fdp_bundles": [
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/FairDataPointShape/Catalog.ttl",
+        "sha256": "04cf204169fce0c9a7131b7257d1d8afac39f1d8e5273c658d55ae91846027dc",
+        "size_bytes": 13961,
+        "triple_count": 276
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/FairDataPointShape/DataService.ttl",
+        "sha256": "e5970edc4d0e71983a3b6644fffd5ee1cdc9480ffec35261482cfe844daf8c74",
+        "size_bytes": 15713,
+        "triple_count": 300
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/FairDataPointShape/Dataset.ttl",
+        "sha256": "63d44c0d39352af14a3fcdd498b69a4d0ace0dbb8e08b98a6b37b5931461340b",
+        "size_bytes": 35544,
+        "triple_count": 659
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/FairDataPointShape/DatasetSeries.ttl",
+        "sha256": "6111ab5d38dd05407db1c9d26924af52031f2411a335d0885dabbd4388048e57",
+        "size_bytes": 10832,
+        "triple_count": 208
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/FairDataPointShape/Distribution.ttl",
+        "sha256": "d84069c8def6b22c4c171cc37d0bd3cd37aafe25886ecf2c3f538f42fb563f02",
+        "size_bytes": 13723,
+        "triple_count": 256
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/FairDataPointShape/Resource.ttl",
+        "sha256": "3c5d775fa0f1196fca634f9acfe8185f671edb285db6ada9329d7cd93ec1d12f",
+        "size_bytes": 311,
+        "triple_count": 3
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/FairDataPointShape/TableGroup.ttl",
+        "sha256": "3eecb326f897b294b705bdf0cd8a4e070cb467bf8952fb3886d14aaf1d7345ca",
+        "size_bytes": 4982,
+        "triple_count": 101
+      }
+    ],
+    "linkml": [
+      {
+        "path": "linkml/consolidated-reference.yaml",
+        "sha256": "5ed54a961f88b51ff28a4f09f16c4fe80a7c3b67c8424ab551937a6df0a5d803",
+        "size_bytes": 295726
+      },
+      {
+        "path": "linkml/derived-fdp.yaml",
+        "sha256": "dcde972ad9f69a3aaf42bdbe6b00a9d3e4783e2fcc24705514f57fab66ea1994",
+        "size_bytes": 302362
+      }
+    ],
+    "pieces": [
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-activity.ttl",
+        "sha256": "c4638662d2e566de7bdcbbc0a313419d6784005bc4119cd46f69f9f829778fdb",
+        "size_bytes": 734,
+        "triple_count": 10
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-adms_identifier.ttl",
+        "sha256": "d7ad4f63c7057c38e83c498d6dbfc505f849d0bf7389694cb5d1052805196ebe",
+        "size_bytes": 1351,
+        "triple_count": 20
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-agent.ttl",
+        "sha256": "34bdaacf31e6c47e03192ef60e609644be799ee316578fb7c6d9f9aa960abeb8",
+        "size_bytes": 3823,
+        "triple_count": 71
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-attribution.ttl",
+        "sha256": "a2b6ce8ea076d89235ca99898798ef4d016effa90d75b9f35ddf94d426753ca0",
+        "size_bytes": 1291,
+        "triple_count": 19
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-catalogue.ttl",
+        "sha256": "0e81519bec1866df6cad7a58c533665e2a3d0a716fa7d49e6dcd099dc719d09c",
+        "size_bytes": 7962,
+        "triple_count": 153
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-checksum.ttl",
+        "sha256": "f23609f3c865de125e8eca25f25df53fb3c6f6956080e5cd5dc273f9a4a61b53",
+        "size_bytes": 1358,
+        "triple_count": 22
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-column.ttl",
+        "sha256": "505ef81d2c22b78f215dccfbef9935c1b00b9834ec7c26cbc01a240a76b98f84",
+        "size_bytes": 2509,
+        "triple_count": 47
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-dataservice.ttl",
+        "sha256": "06a40ae060968bfdd413f8f11449dd05ff194b2fd6e1562e7efea58635d2a81f",
+        "size_bytes": 9750,
+        "triple_count": 180
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-dataset.ttl",
+        "sha256": "ad4ac03800cf03eb02d342ff7104e6984fdb52e5d269dc79ab8338e99bb56970",
+        "size_bytes": 24540,
+        "triple_count": 437
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-datasetseries.ttl",
+        "sha256": "8e1af5c640587dc111302dc6e109bc51d49f137621a54a5c526fccc30b7c757e",
+        "size_bytes": 4788,
+        "triple_count": 85
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-distribution.ttl",
+        "sha256": "d84e8d016a464b64efa29f9b0800887b10438921116e76001f6c44eecd0def3c",
+        "size_bytes": 11533,
+        "triple_count": 211
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-kind.ttl",
+        "sha256": "53777049d2868e2e70e50a50a981d561e7115a0576cd678c04338351762582bf",
+        "size_bytes": 1642,
+        "triple_count": 29
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-periodoftime.ttl",
+        "sha256": "be74f5f35621cb2ebbf24fa1da0bcf8658de5a88172b6de66ef859c00f65b675",
+        "size_bytes": 1475,
+        "triple_count": 23
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-provenancestatement.ttl",
+        "sha256": "8eb86d40018bc82a92568b9712201af7639a909e91a7e0d091f08a8c6dcf48f1",
+        "size_bytes": 1045,
+        "triple_count": 12
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-qualitycertificate.ttl",
+        "sha256": "c9716f0749995c0cec310be5b7df6a236be05b70442cb3b3cc8e21e2bfc2123c",
+        "size_bytes": 1291,
+        "triple_count": 19
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-relationship.ttl",
+        "sha256": "0e662a394829cdcba6dec9f9cae113833d13f799ac2065e45dc39e919baab9c8",
+        "size_bytes": 1233,
+        "triple_count": 19
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-resource.ttl",
+        "sha256": "3c5d775fa0f1196fca634f9acfe8185f671edb285db6ada9329d7cd93ec1d12f",
+        "size_bytes": 311,
+        "triple_count": 3
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-table.ttl",
+        "sha256": "ad898dff9f49e89bbc0e1b8d63b72d50f4d6203b087630107c41a547b5191472",
+        "size_bytes": 1953,
+        "triple_count": 35
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/PiecesShape/hrishapes-tablegroup.ttl",
+        "sha256": "fb4ac0065630d3c1211b73966f84c8b841bf9ea9bd57f3dd6b3ff1cc7b7893e5",
+        "size_bytes": 1206,
+        "triple_count": 19
+      }
+    ],
+    "validation": [
+      {
+        "meta_shacl_conforms": true,
+        "path": "Core/ValidationShape/HRI-Datamodel-shapes.ttl",
+        "sha256": "307a29ad495103a30243823f2cb5f855af495adf2175107d63624a9aeb01bff8",
+        "size_bytes": 73517,
+        "triple_count": 1414
+      }
+    ]
+  },
+  "manifest_schema_version": "1.0.0",
+  "model_version": "2.1.0",
+  "toolchain": {
+    "PyYAML": "6.0.5",
+    "jsonschema": "4.26.0",
+    "linkml": "1.12.1",
+    "linkml-runtime": "1.12.1",
+    "pyshacl": "0.40.2",
+    "python": "3.12.16",
+    "rdflib": "7.6.0"
+  }
+}
