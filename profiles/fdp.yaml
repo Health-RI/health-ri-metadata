@@ -1,0 +1,1268 @@
+schema_version: 1.0.0
+profile_name: fdp
+target_namespace: http://data.health-ri.nl/core/p2/
+shape_suffix: Shape
+base_reference_schema: schema/health-ri-core.yaml
+scope: full
+classes:
+  Resource:
+    sheet_name: Resource
+    piece_filename: hrishapes-resource.ttl
+    node_shape_name: ResourceShape
+    independent_fdp_class: true
+    fdp_bundle_filename: Resource.ttl
+  Dataset:
+    sheet_name: Dataset
+    piece_filename: hrishapes-dataset.ttl
+    node_shape_name: DatasetShape
+    independent_fdp_class: true
+    fdp_bundle_filename: Dataset.ttl
+  Catalog:
+    sheet_name: Catalogue
+    piece_filename: hrishapes-catalogue.ttl
+    node_shape_name: CatalogShape
+    independent_fdp_class: true
+    fdp_bundle_filename: Catalog.ttl
+  Agent:
+    sheet_name: Agent
+    piece_filename: hrishapes-agent.ttl
+    node_shape_name: AgentShape
+    independent_fdp_class: false
+  Kind:
+    sheet_name: Kind
+    piece_filename: hrishapes-kind.ttl
+    node_shape_name: KindShape
+    independent_fdp_class: false
+  Distribution:
+    sheet_name: Distribution
+    piece_filename: hrishapes-distribution.ttl
+    node_shape_name: DistributionShape
+    independent_fdp_class: true
+    fdp_bundle_filename: Distribution.ttl
+  DatasetSeries:
+    sheet_name: DatasetSeries
+    piece_filename: hrishapes-datasetseries.ttl
+    node_shape_name: DatasetSeriesShape
+    independent_fdp_class: true
+    fdp_bundle_filename: DatasetSeries.ttl
+  DataService:
+    sheet_name: DataService
+    piece_filename: hrishapes-dataservice.ttl
+    node_shape_name: DataServiceShape
+    independent_fdp_class: true
+    fdp_bundle_filename: DataService.ttl
+  Identifier:
+    sheet_name: adms_Identifier
+    piece_filename: hrishapes-adms_identifier.ttl
+    node_shape_name: IdentifierShape
+    independent_fdp_class: false
+  PeriodOfTime:
+    sheet_name: PeriodOfTime
+    piece_filename: hrishapes-periodoftime.ttl
+    node_shape_name: PeriodOfTimeShape
+    independent_fdp_class: false
+  Attribution:
+    sheet_name: Attribution
+    piece_filename: hrishapes-attribution.ttl
+    node_shape_name: AttributionShape
+    independent_fdp_class: false
+  Relationship:
+    sheet_name: Relationship
+    piece_filename: hrishapes-relationship.ttl
+    node_shape_name: RelationshipShape
+    independent_fdp_class: false
+  QualityCertificate:
+    sheet_name: QualityCertificate
+    piece_filename: hrishapes-qualitycertificate.ttl
+    node_shape_name: QualityCertificateShape
+    independent_fdp_class: false
+  Checksum:
+    sheet_name: Checksum
+    piece_filename: hrishapes-checksum.ttl
+    node_shape_name: ChecksumShape
+    independent_fdp_class: false
+  TableGroup:
+    sheet_name: TableGroup
+    piece_filename: hrishapes-tablegroup.ttl
+    node_shape_name: TableGroupShape
+    independent_fdp_class: true
+    fdp_bundle_filename: TableGroup.ttl
+  Table:
+    sheet_name: Table
+    piece_filename: hrishapes-table.ttl
+    node_shape_name: TableShape
+    independent_fdp_class: false
+  Column:
+    sheet_name: Column
+    piece_filename: hrishapes-column.ttl
+    node_shape_name: ColumnShape
+    independent_fdp_class: false
+  Activity:
+    sheet_name: Activity
+    piece_filename: hrishapes-activity.ttl
+    node_shape_name: ActivityShape
+    independent_fdp_class: false
+  ProvenanceStatement:
+    sheet_name: ProvenanceStatement
+    piece_filename: hrishapes-provenancestatement.ttl
+    node_shape_name: ProvenanceStatementShape
+    independent_fdp_class: false
+properties:
+  Resource: {}
+  Dataset:
+    dct:accessRights:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:EnumSelectEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:alternative:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+    healthdcatap:analytics:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      range_override: uri
+    hri:anatomicalLocationCovered:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcatap:applicableLegislation:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      sh:defaultValue: http://data.europa.eu/eli/reg/2025/327/oj
+    healthdcatap:hasCodeValues:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    healthdcatap:hasCodingSystem:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:conformsTo:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcat:contactPoint:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:KindShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:creator:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:AgentShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:description:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextAreaEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+    dcat:distribution:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      range_override: uri
+    foaf:page:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    edam:has_topic:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:accrualPeriodicity:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:spatial:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcat:hasVersion:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      range_override: uri
+    hri:healthConditionOfInterest:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    healthdcatap:healthTheme:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:identifier:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+    dcat:inSeries:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      range_override: uri
+    dct:isReferencedBy:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcat:keyword:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+    dcat:landingPage:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:language:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dpv:hasLegalBasis:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    healthdcatap:maxTypicalAge:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:nonNegativeInteger
+    healthdcatap:minTypicalAge:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:nonNegativeInteger
+    schema:measurementTechnique:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:modified:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:DateTimePickerEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:dateTime
+      sh:pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$
+    healthdcatap:numberOfRecords:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:nonNegativeInteger
+    healthdcatap:numberOfUniqueIndividuals:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:nonNegativeInteger
+    adms:identifier:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:IdentifierShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dpv:hasPersonalData:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    healthdcatap:populationCoverage:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+    dct:provenance:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:ProvenanceStatementShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:publisher:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:AgentShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dpv:hasPurpose:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    prov:qualifiedAttribution:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:AttributionShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dcat:qualifiedRelation:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:RelationshipShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dqv:hasQualityAnnotation:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:QualityCertificateShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:issued:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:DateTimePickerEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:dateTime
+      sh:pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$
+    healthdcatap:retentionPeriod:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:PeriodOfTimeShape
+      sh:nodeKind: null
+      sh:datatype: null
+    adms:sample:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      range_override: uri
+    dct:source:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      range_override: uri
+    adms:status:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:temporal:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:PeriodOfTimeShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dcat:temporalResolution:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:duration
+    dcat:theme:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      sh:defaultValue: http://publications.europa.eu/resource/authority/data-theme/HEAL
+    dct:title:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+    dct:type:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    healthdcatap:hasVariables:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      range_override: uri
+    dcat:version:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+    adms:versionNotes:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+    prov:wasGeneratedBy:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:ActivityShape
+      sh:nodeKind: sh:BlankNodeOrIRI
+      sh:datatype: null
+  Catalog:
+    dcatap:applicableLegislation:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcat:catalog:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      range_override: uri
+    dcat:contactPoint:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:KindShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:creator:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:AgentShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dcat:dataset:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      cardinality_override:
+        required: false
+        recommended: true
+        multivalued: true
+        minimum_cardinality: 0
+        maximum_cardinality: null
+      range_override: uri
+    dct:description:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextAreaEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+    dct:spatial:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:hasPart:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      range_override: uri
+    foaf:homepage:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:language:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:license:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:modified:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:DateTimePickerEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:dateTime
+      sh:pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$
+    dct:publisher:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:AgentShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:issued:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:DateTimePickerEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:dateTime
+      sh:pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$
+    dct:rights:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcat:service:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      range_override: uri
+    dct:temporal:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:PeriodOfTimeShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dcat:themeTaxonomy:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:title:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+  Agent:
+    dct:spatial:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    foaf:mbox:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      sh:pattern: ^mailto:.+@.+\..+$
+    dct:identifier:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+    foaf:name:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+    healthdcatap:publishernote:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextAreaEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+    healthdcatap:publishertype:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:type:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    foaf:homepage:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+  Kind:
+    vcard:hasURL:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    vcard:hasEmail:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      sh:pattern: ^mailto:.+@.+\..+$
+    vcard:fn:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:string
+  Distribution:
+    dcat:accessService:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      range_override: uri
+    dcat:accessURL:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcatap:applicableLegislation:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcatap:availability:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcat:byteSize:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:nonNegativeInteger
+    spdx:checksum:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:ChecksumShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dcat:compressFormat:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:description:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextAreaEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+    foaf:page:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcat:downloadURL:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:format:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:language:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:license:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:conformsTo:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcat:mediaType:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:modified:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:DateTimePickerEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:dateTime
+      sh:pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$
+    dcat:packageFormat:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:issued:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:DateTimePickerEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:dateTime
+      sh:pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$
+    healthdcatap:retentionPeriod:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:PeriodOfTimeShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:rights:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    adms:status:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:EnumSelectEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcat:temporalResolution:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:duration
+    dct:title:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+      cardinality_override:
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        maximum_cardinality: null
+  DatasetSeries:
+    dcatap:applicableLegislation:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcat:contactPoint:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:KindShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:description:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextAreaEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+    dct:accrualPeriodicity:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:spatial:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:modified:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:DateTimePickerEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:dateTime
+      sh:pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$
+    dct:publisher:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:AgentShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:issued:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:DateTimePickerEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:dateTime
+      sh:pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$
+    dct:temporal:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:PeriodOfTimeShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:title:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+  DataService:
+    dct:accessRights:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcatap:applicableLegislation:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:conformsTo:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcat:contactPoint:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:KindShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:creator:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:AgentShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:rights:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:description:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextAreaEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+    dcat:endpointDescription:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcat:endpointURL:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:format:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dcatap:hvdCategory:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:identifier:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+    dcat:keyword:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+    dcat:landingPage:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:language:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:license:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:modified:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:DateTimePickerEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:dateTime
+      sh:pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$
+    adms:identifier:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:IdentifierShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:publisher:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:AgentShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dcat:servesDataset:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      range_override: uri
+    dcat:theme:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+      sh:defaultValue: http://publications.europa.eu/resource/authority/data-theme/HEAL
+    dct:title:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+  Identifier:
+    skos:notation:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+    adms:schemaAgency:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+  PeriodOfTime:
+    dcat:endDate:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:DateTimePickerEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:dateTime
+      sh:pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$
+    dcat:startDate:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:DateTimePickerEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:dateTime
+      sh:pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$
+  Attribution:
+    prov:agent:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:AgentShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dcat:hadRole:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+  Relationship:
+    dcat:hadRole:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:relation:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+  QualityCertificate:
+    oa:hasTarget:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    oa:hasBody:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+  Checksum:
+    spdx:algorithm:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    spdx:checksumValue:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextAreaEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: xsd:hexBinary
+  TableGroup:
+    csvw:table:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:TableShape
+      sh:nodeKind: null
+      sh:datatype: null
+    dct:title:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+  Table:
+    csvw:url:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+    dct:title:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+    dcat:keyword:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+    csvw:column:
+      dash:viewer: dash:DetailsViewer
+      dash:editor: dash:BlankNodeEditor
+      sh:node: hrishapes:ColumnShape
+      sh:nodeKind: null
+      sh:datatype: null
+  Column:
+    csvw:name:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+    csvw:title:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+    dct:description:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+    csvw:datatype:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+    csvw:propertyUrl:
+      dash:viewer: dash:URIViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+  Activity:
+    dct:type:
+      dash:viewer: dash:LabelViewer
+      dash:editor: dash:URIEditor
+      sh:node: null
+      sh:nodeKind: sh:IRI
+      sh:datatype: null
+  ProvenanceStatement:
+    rdfs:label:
+      dash:viewer: dash:LiteralViewer
+      dash:editor: dash:TextFieldEditor
+      sh:node: null
+      sh:nodeKind: sh:Literal
+      sh:datatype: null
+      sh:uniqueLang: true
+packaging:
+  bundles:
+    Resource:
+      publication_name: Resource
+      pieces:
+      - hrishapes-resource.ttl
+    Dataset:
+      publication_name: Dataset
+      pieces:
+      - hrishapes-dataset.ttl
+      - hrishapes-kind.ttl
+      - hrishapes-agent.ttl
+      - hrishapes-adms_identifier.ttl
+      - hrishapes-provenancestatement.ttl
+      - hrishapes-attribution.ttl
+      - hrishapes-relationship.ttl
+      - hrishapes-qualitycertificate.ttl
+      - hrishapes-periodoftime.ttl
+      - hrishapes-activity.ttl
+    Catalog:
+      publication_name: Catalog
+      pieces:
+      - hrishapes-catalogue.ttl
+      - hrishapes-kind.ttl
+      - hrishapes-agent.ttl
+      - hrishapes-periodoftime.ttl
+    Distribution:
+      publication_name: Distribution
+      pieces:
+      - hrishapes-distribution.ttl
+      - hrishapes-checksum.ttl
+      - hrishapes-periodoftime.ttl
+    DatasetSeries:
+      publication_name: Dataset Series
+      pieces:
+      - hrishapes-datasetseries.ttl
+      - hrishapes-kind.ttl
+      - hrishapes-agent.ttl
+      - hrishapes-periodoftime.ttl
+    DataService:
+      publication_name: Data Service
+      pieces:
+      - hrishapes-dataservice.ttl
+      - hrishapes-kind.ttl
+      - hrishapes-agent.ttl
+      - hrishapes-adms_identifier.ttl
+    TableGroup:
+      publication_name: Table Group
+      pieces:
+      - hrishapes-tablegroup.ttl
+      - hrishapes-table.ttl
+      - hrishapes-column.ttl
+  parent_child:
+    Resource:
+    - Dataset
+    - Catalog
+    - DataService
+  resources:
+    Analytics Distribution:
+      parent_class: Dataset
+      property_curie: healthdcatap:analytics
+      schema_class: Distribution
+    Dataset Series:
+      parent_class: Dataset
+      property_curie: dcat:inSeries
+      schema_class: DatasetSeries
+    Sample Distribution:
+      parent_class: Dataset
+      property_curie: adms:sample
+      schema_class: Distribution
+    Variable:
+      parent_class: Dataset
+      property_curie: healthdcatap:hasVariables
+      schema_class: TableGroup
+    Data Service:
+      parent_class: Distribution
+      property_curie: dcat:accessService
+      schema_class: DataService
+  schemas_to_publish:
+  - Resource
+  - Dataset
+  - Catalog
+  - Distribution
+  - DatasetSeries
+  - DataService
+  - TableGroup
+  schema_version: 2.1.0
+  input_dir: https://raw.githubusercontent.com/Health-RI/health-ri-metadata/refs/tags/v2.1.0/Formalisation(shacl)/Core/PiecesShape/
+  pieces_dir: PiecesShape
+  fair_data_point_dir: FairDataPointShape
+  validation_dir: ValidationShape

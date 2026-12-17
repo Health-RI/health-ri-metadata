@@ -1,0 +1,678 @@
+id: https://w3id.org/health-ri/linkml/supporting-entities
+name: supporting-entities
+version: 2.1.0
+prefixes:
+  adms: http://www.w3.org/ns/adms#
+  csvw: http://www.w3.org/ns/csvw#
+  dash: http://datashapes.org/dash#
+  dcat: http://www.w3.org/ns/dcat#
+  dcatap: http://data.europa.eu/r5r/
+  dct: http://purl.org/dc/terms/
+  dpv: https://w3id.org/dpv#
+  dqv: http://www.w3.org/ns/dqv#
+  eli: http://data.europa.eu/eli/ontology#
+  foaf: http://xmlns.com/foaf/0.1/
+  healthdcatap: http://healthdataportal.eu/ns/health#
+  hri: https://w3id.org/health-ri/metadata-vocabulary#
+  owl: http://www.w3.org/2002/07/owl#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  sh: http://www.w3.org/ns/shacl#
+  skos: http://www.w3.org/2004/02/skos/core#
+  spdx: http://spdx.org/rdf/terms#
+  vcard: http://www.w3.org/2006/vcard/ns#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  edam: http://edamontology.org/
+  oa: http://www.w3.org/ns/oa#
+  prov: http://www.w3.org/ns/prov#
+  schema: https://schema.org/
+  hrishapes: http://data.health-ri.nl/core/p2/
+  linkml: https://w3id.org/linkml/
+default_prefix: hrishapes
+default_range: string
+imports:
+- common
+classes:
+  Agent:
+    class_uri: foaf:Agent
+    title: Agent
+    annotations:
+      sheet_name: Agent
+      source_class_uri: hrishapes:Agent
+    slots:
+    - dct_spatial
+    - dct_identifier
+    - dct_type
+    - foaf_homepage
+    slot_usage:
+      dct_spatial:
+        title: country
+        description: Spatial characteristics of the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:spatial
+          source_sheet: Agent
+          source_row: '2'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:Location (IRI)
+          conceptual_range_curie: dct:Location
+          usage_note: 'Note: This property will be deprecated in the next major release.
+
+            Use the appropriate term from the EU authority table. Example for the Netherlands: http://publications.europa.eu/resource/authority/country/NLD'
+          modelling_history: new
+      dct_identifier:
+        title: identifier
+        description: An unambiguous reference to the resource within a given context.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:identifier
+          source_sheet: Agent
+          source_row: '4'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: Specify the entity (person or organisation) by providing an identifier. We recommend using
+            an ORCID identifier for a person or a ROR identifier for an organisation. Dutch government organisations
+            are listed in TOOI. If these are not available, you can use ISNI, Wikidata or any other identifier you
+            may have. If you have multiple identifiers, you should provide them all.
+          modelling_history: Identical to v1
+          constraint_source: HRI v1
+          ckan_field: _id
+      dct_type:
+        title: type
+        description: The nature or genre of the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:type
+          source_sheet: Agent
+          source_row: '8'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: This property should be filled using ADMS vocabulary (http://purl.org/adms/publishertype/1.0).
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: _type
+      foaf_homepage:
+        title: URL
+        description: A homepage for some thing.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: foaf:homepage
+          source_sheet: Agent
+          source_row: '9'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: Provide the URL of the page containing contact information, such as a contact form or details
+            for reaching out. If a specific contact page is unavailable, the main website of the Agent is sufficient.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: _url
+    attributes:
+      foaf_mbox:
+        title: email
+        description: 'An email address via which contact can be made. This property SHOULD be used to provide the
+          email address of the Agent, specified using the fully qualified mailto: URI scheme defined in RFC 6068.
+          The email SHOULD be used to establish a communication channel to the agent.'
+        range: uri
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: foaf:mbox
+          source_sheet: Agent
+          source_row: '3'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: 'It is preferred to provide a general email address of the appropriate institution or department
+            instead of a personal email address, even if an individual is described with this instance of foaf:Agent.
+
+            This protects their privacy and enables contact about the resource even after the individual has left
+            the institution.
+
+
+            The email address must start with the mailto: prefix.
+
+            For example: mailto:info@example.com'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: _mail
+        slot_uri: http://xmlns.com/foaf/0.1/mbox
+      foaf_name:
+        title: name
+        description: A name for some thing.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: foaf:name
+          source_sheet: Agent
+          source_row: '5'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'This property refers to the given name of the entity. Example: Jane Doe (for a person) and
+            Radboudumc (for an organisation). This property can be repeated for different versions of the name (e.g.
+            the name in different languages).'
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+          ckan_field: _name
+        slot_uri: http://xmlns.com/foaf/0.1/name
+      healthdcatap_publishernote:
+        title: publisher note
+        description: A description of the publisher's activities.
+        range: rdf_literal
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: healthdcatap:publishernote
+          source_sheet: Agent
+          source_row: '6'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'Note: This property will be deprecated in the next major release.
+
+            At most one publisher note can be provided per Agent. Example: "Sciensano is a research institute and
+            the national public health institute of Belgium. It is a so-called federal scientific institution that
+            operates under the authority of the federal minister of Public Health and the federal minister of Agriculture
+            of Belgium."'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        slot_uri: http://healthdataportal.eu/ns/health#publishernote
+      healthdcatap_publishertype:
+        title: publisher type
+        description: A type of organisation that makes the Dataset available.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: healthdcatap:publishertype
+          source_sheet: Agent
+          source_row: '7'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: 'Note: This property will be deprecated in the next major release.
+
+            Choose a term from the controlled vocabulary, which includes the following types: Academia-ScientificOrganisation,
+            Company, IndustryConsortium, LocalAuthority, NationalAuthority, NonGovernmentalOrganisation, NonProfitOrganisation,
+            PrivateIndividual, RegionalAuthority, StandardisationBody and SupraNationalAuthority. These should use
+            URLs of the following form: http://purl.org/adms/publishertype/[type].'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        slot_uri: http://healthdataportal.eu/ns/health#publishertype
+  Kind:
+    class_uri: vcard:Kind
+    title: Kind
+    annotations:
+      sheet_name: Kind
+      source_class_uri: hrishapes:Kind
+    attributes:
+      vcard_has_url:
+        title: contact page
+        description: To specify a uniform resource locator associated with the object.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: vcard:hasURL
+          source_sheet: Kind
+          source_row: '2'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: A webpage that either allows contact (i.e. a web form) or contains information on how to make
+            contact.
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:{property}_url
+        slot_uri: http://www.w3.org/2006/vcard/ns#hasURL
+      vcard_has_email:
+        title: has email
+        description: To specify the electronic mail address for communication with the object.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: vcard:hasEmail
+          source_sheet: Kind
+          source_row: '3'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: 'It is preferred to provide a general email address of the appropriate institution or department
+            instead of a personal email address, even if an individual is described with this instance of vcard:Kind.
+
+            This protects their privacy and enables contact about the resource even after the individual has left
+            the institution.
+
+
+            The email address must start with the mailto: prefix.
+
+            For example: mailto:info@example.com'
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:{property}_email
+        slot_uri: http://www.w3.org/2006/vcard/ns#hasEmail
+      vcard_fn:
+        title: formatted name
+        description: The formatted text corresponding to the name of the object.
+        range: string
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: vcard:fn
+          source_sheet: Kind
+          source_row: '4'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:string
+          conceptual_range_curie: xsd:string
+          usage_note: Provide the full name of the contact point, such as the name of a person or department responsible
+            for communication.
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:{property}_name
+        slot_uri: http://www.w3.org/2006/vcard/ns#fn
+  Identifier:
+    class_uri: adms:Identifier
+    title: Identifier
+    annotations:
+      sheet_name: adms_Identifier
+      source_class_uri: hrishapes:Identifier
+    attributes:
+      skos_notation:
+        title: notation
+        description: A string that is an identifier in the context of the identifier scheme referenced by its datatype.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: skos:notation
+          source_sheet: adms_Identifier
+          source_row: '2'
+          source_cardinality: 1..1
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: The value of this property is the alternative identifier of the dataset, next to the one indicated
+            in the dct:identifier property.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+        slot_uri: http://www.w3.org/2004/02/skos/core#notation
+      adms_schema_agency:
+        title: schema agency
+        description: The name of the agency that issued the identifier.
+        range: rdf_literal
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: adms:schemaAgency
+          source_sheet: adms_Identifier
+          source_row: '3'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+        slot_uri: http://www.w3.org/ns/adms#schemaAgency
+  PeriodOfTime:
+    class_uri: dct:PeriodOfTime
+    title: PeriodOfTime
+    annotations:
+      sheet_name: PeriodOfTime
+      source_class_uri: hrishapes:PeriodOfTime
+    attributes:
+      dcat_end_date:
+        title: end date
+        description: The end of the period.
+        range: datetime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:endDate
+          source_sheet: PeriodOfTime
+          source_row: '2'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:dateTime
+          conceptual_range_curie: xsd:dateTime
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+        slot_uri: http://www.w3.org/ns/dcat#endDate
+      dcat_start_date:
+        title: start date
+        description: The start of the period.
+        range: datetime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:startDate
+          source_sheet: PeriodOfTime
+          source_row: '3'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:dateTime
+          conceptual_range_curie: xsd:dateTime
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+        slot_uri: http://www.w3.org/ns/dcat#startDate
+  ProvenanceStatement:
+    class_uri: dct:ProvenanceStatement
+    title: ProvenanceStatement
+    annotations:
+      sheet_name: ProvenanceStatement
+      source_class_uri: hrishapes:ProvenanceStatement
+    attributes:
+      rdfs_label:
+        title: label
+        description: 'In this context, the definition should be considered as: A textual statement describing the
+          provenance of the Dataset, including information about its origin, history, or activities involved in
+          its creation or modification.'
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: rdfs:label
+          source_sheet: ProvenanceStatement
+          source_row: '2'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: Provide a short textual statement describing the provenance of the Dataset, such as its origin,
+            how it was created or collected, or any relevant processing or transformations it has undergone. This
+            statement should describe the provenance of the Dataset as a whole and be provided as free text. You
+            can repeat this property in multiple languages.
+          modelling_history: new
+        slot_uri: http://www.w3.org/2000/01/rdf-schema#label
+  Attribution:
+    class_uri: prov:Attribution
+    title: Attribution
+    annotations:
+      sheet_name: Attribution
+      source_class_uri: hrishapes:Attribution
+    attributes:
+      prov_agent:
+        title: agent
+        description: The prov:agent property references a prov:Agent that influenced a resource.
+        range: Agent
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: prov:agent
+          source_sheet: Attribution
+          source_row: '2'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: foaf:Agent
+          conceptual_range_curie: foaf:Agent
+          usage_note: This property points to another instance of class foaf:Agent.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+        inlined: true
+        slot_uri: http://www.w3.org/ns/prov#agent
+    slots:
+    - dcat_had_role
+    slot_usage:
+      dcat_had_role:
+        title: role
+        description: The function of an entity or agent with respect to another entity or resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:hadRole
+          source_sheet: Attribution
+          source_row: '3'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: 'Choose one of the roles as listed in the controlled vocabulary. Note that for HealthDCAT-AP,
+            the list of roles might be extended in the future.
+
+            Example: https://standards.iso.org/iso/19115/resources/Codelists/gml/CI_RoleCode.xml#processor
+
+
+            In addition to CI_RoleCode, we also propose to use the CRediT Taxonomy to specify roles of contributors.'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+  Relationship:
+    class_uri: dcat:Relationship
+    title: Relationship
+    annotations:
+      sheet_name: Relationship
+      source_class_uri: hrishapes:Relationship
+    slots:
+    - dcat_had_role
+    slot_usage:
+      dcat_had_role:
+        title: had role
+        description: The function of an entity or agent with respect to another entity or resource.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dcat:hadRole
+          source_sheet: Relationship
+          source_row: '2'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: 'Specify the nature of the relationship between the linked resources. The value SHOULD be
+            selected from one of the linked controlled vocabularies.
+
+            Example: http://www.iana.org/assignments/relation/related'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+    attributes:
+      dct_relation:
+        title: relation
+        description: A related resource.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:relation
+          source_sheet: Relationship
+          source_row: '3'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: This property establishes the link between the described and the related resources. The value
+            of this property is the IRI of the related resource.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+        slot_uri: http://purl.org/dc/terms/relation
+  QualityCertificate:
+    class_uri: dqv:QualityCertificate
+    title: QualityCertificate
+    annotations:
+      sheet_name: QualityCertificate
+      source_class_uri: hrishapes:QualityCertificate
+    attributes:
+      oa_has_target:
+        title: target
+        description: The relationship between an Annotation and its Target.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: oa:hasTarget
+          source_sheet: QualityCertificate
+          source_row: '2'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: 'This property has to be filled with the same value as the dct:identifier of the dataset described,
+            in order to link the quality certificate to that dataset.
+
+            See also the example in HealthDCAT-AP: https://healthdcat-ap.github.io/#dqvhasqualityannotation'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+        slot_uri: http://www.w3.org/ns/oa#hasTarget
+      oa_has_body:
+        title: body
+        description: The object of the relationship is a resource that is a body of the Annotation.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: oa:hasBody
+          source_sheet: QualityCertificate
+          source_row: '3'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: IRI pointing to the location where the quality certificate can be found.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+        slot_uri: http://www.w3.org/ns/oa#hasBody
+  Activity:
+    class_uri: prov:Activity
+    title: Activity
+    annotations:
+      sheet_name: Activity
+      source_class_uri: hrishapes:Activity
+    slots:
+    - dct_type
+    slot_usage:
+      dct_type:
+        title: type
+        description: The nature or genre of the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:type
+          source_sheet: Activity
+          source_row: '2'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: Choose the type of Activity that was used to generate the Dataset from the Health Activity
+            controlled vocabulary.
+  Checksum:
+    class_uri: spdx:Checksum
+    title: Checksum
+    annotations:
+      sheet_name: Checksum
+      source_class_uri: hrishapes:Checksum
+    attributes:
+      spdx_algorithm:
+        title: algorithm
+        description: Identifies the algorithm used to produce the subject Checksum.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: spdx:algorithm
+          source_sheet: Checksum
+          source_row: '2'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: spdx:ChecksumAlgorithm (IRI)
+          conceptual_range_curie: spdx:ChecksumAlgorithm
+          usage_note: Choose one of the checksum algorithms as indicated on the webpage linked in the Controlled
+            Vocabulary column.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+        slot_uri: http://spdx.org/rdf/terms#algorithm
+      spdx_checksum_value:
+        title: checksum value
+        description: The checksumValue property provides a lowercase hexadecimal-encoded digest value produced using
+          a specific algorithm.
+        range: hex_binary
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: spdx:checksumValue
+          source_sheet: Checksum
+          source_row: '3'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: xsd:hexBinary
+          conceptual_range_curie: xsd:hexBinary
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+        slot_uri: http://spdx.org/rdf/terms#checksumValue

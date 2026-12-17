@@ -3,8 +3,12 @@ from __future__ import annotations
 
 import argparse
 import copy
+import csv
+import hashlib
+import io
 import json
 import re
+from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -92,6 +96,8 @@ def load_config(root: Path, profile_path: Path, vocabulary_path: Path, schema_di
     validate_document(profile, schema_dir / "fdp-profile.schema.json")
     vocab_schema = validate_document(vocab, schema_dir / "vocabularies.schema.json")
     require(profile["scope"] == vocab["scope"], "Profile/vocabulary scope mismatch")
+    if profile["scope"] == "full":
+        validate_full_config(root, profile, vocab)
     return profile, vocab, vocab_schema
 
 
@@ -164,6 +170,89 @@ def flattened(mapping: dict) -> dict:
     return {(c, p): record for c, props in mapping.items() for p, record in props.items()}
 
 
+def verify_tsv(root: Path, declaration: dict) -> None:
+    """Verify both frozen content digests and tabular structure, without Git/network."""
+    path = (root / declaration["path"]).resolve()
+    require(path.is_relative_to(root.resolve()) and path.is_file(),
+            f"Missing or out-of-root TSV: {declaration['path']}")
+    data = path.read_bytes()
+    blob_sha = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+    require(blob_sha == declaration["git_blob_sha"], f"{path}: Git blob SHA mismatch")
+    require(hashlib.sha256(data).hexdigest() == declaration["sha256"],
+            f"{path}: SHA-256 mismatch")
+    rows = list(csv.reader(io.StringIO(data.decode("utf-8"), newline=""), delimiter="\t"))
+    require(rows and rows[0] == declaration["columns"], f"{path}: TSV header mismatch")
+    require(len(rows) - 1 == declaration["data_rows"] and
+            all(len(row) == len(rows[0]) for row in rows[1:]), f"{path}: TSV row/column mismatch")
+
+
+def validate_full_config(root: Path, profile: dict, vocab: dict) -> None:
+    """Enforce frozen full-scope counts, exceptions, packaging and local TSVs."""
+    classes = profile["classes"]
+    rules = flattened(profile["properties"])
+    entries = flattened(vocab["entries"])
+    independent = {c for c, rule in classes.items() if rule["independent_fdp_class"]}
+    require(len(classes) == 19 and len(independent) == 7 and len(rules) == 165,
+            "Full baseline requires 19 classes, 7 independent classes and 165 pairs")
+    require(profile["properties"]["Resource"] == {}, "Resource must have zero properties")
+    overrides = {key: r["cardinality_override"] for key, r in rules.items()
+                 if "cardinality_override" in r}
+    expected_overrides = {
+        ("Catalog", "dcat:dataset"): dict(zip(CARDINALITY_FIELDS, (False, True, True, 0, None))),
+        ("Distribution", "dct:title"): dict(zip(CARDINALITY_FIELDS, (True, False, True, 1, None))),
+    }
+    require(overrides == expected_overrides, "Full baseline cardinality override mismatch")
+    range_keys = {key for key, r in rules.items() if "range_override" in r}
+    expected_ranges = {
+        ("Dataset", p) for p in ("healthdcatap:analytics", "dcat:distribution",
+                                 "dcat:hasVersion", "dcat:inSeries", "adms:sample",
+                                 "dct:source", "healthdcatap:hasVariables")
+    } | {("Catalog", p) for p in ("dcat:catalog", "dcat:dataset", "dct:hasPart", "dcat:service")} | {
+        ("Distribution", "dcat:accessService"), ("DataService", "dcat:servesDataset")}
+    require(range_keys == expected_ranges, "Full baseline range override mismatch")
+    expected = {"dash:viewer": 165, "dash:editor": 165, "sh:node": 27,
+                "sh:nodeKind": 139, "sh:datatype": 20, "sh:uniqueLang": 17,
+                "sh:pattern": 13, "sh:defaultValue": 3}
+    for field, count in expected.items():
+        require(sum(r.get(field) is not None for r in rules.values()) == count,
+                f"Full baseline requires {count} {field} entries")
+    r03 = ("Dataset", "prov:wasGeneratedBy")
+    require(rules[r03]["sh:node"] == "hrishapes:ActivityShape" and
+            rules[r03]["sh:nodeKind"] == "sh:BlankNodeOrIRI", "R03 realization mismatch")
+    require(all(r["sh:nodeKind"] is None for key, r in rules.items()
+                if r["sh:node"] is not None and key != r03)
+            and all(r["sh:node"] is not None for r in rules.values() if r["sh:nodeKind"] is None),
+            "Only R03 may have nodeKind on a nested shape")
+    mode_counts = Counter(e["mode"] for e in entries.values())
+    require(len(entries) == 49 and mode_counts == {
+        "enforced_sh_in": 2, "enforced_uri_pattern": 2,
+        "value_list_tsv": 2, "recommended_external": 43},
+        "Full baseline vocabulary mode counts mismatch")
+    rows = []
+    aliases = {"Dataset Series": "DatasetSeries", "Data Service": "DataService"}
+    for (c, p), entry in entries.items():
+        for inst in entry["instructions"]:
+            require(aliases.get(inst["class_label"], inst["class_label"]) == c and
+                    inst["property_curie"] == p, f"{c}/{p}: instruction pair mismatch")
+            rows.append(inst["row"])
+        if entry["mode"] == "value_list_tsv":
+            verify_tsv(root, entry["tsv"])
+    require(sorted(rows) == list(range(2, 39)), "Full baseline requires instruction rows 2–38 exactly once")
+    packaging = profile["packaging"]
+    pieces = {r["piece_filename"] for r in classes.values()}
+    require(len(pieces) == 19 and set(packaging["bundles"]) == independent
+            and set(packaging["schemas_to_publish"]) == independent,
+            "Full packaging registry mismatch")
+    for c, bundle in packaging["bundles"].items():
+        require(classes[c]["piece_filename"] in bundle["pieces"] and
+                set(bundle["pieces"]) <= pieces, f"{c}: unknown bundle piece")
+    for c, children in packaging["parent_child"].items():
+        require(c in classes and set(children) <= set(classes), f"{c}: unknown parent/child")
+    for name, resource in packaging["resources"].items():
+        require((resource["parent_class"], resource["property_curie"]) in rules
+                and resource["schema_class"] in classes, f"{name}: unresolved FDP resource")
+
+
 def validate_semantics(view: SchemaView, profile: dict, vocab: dict,
                        vocab_schema: dict, *, derived=False) -> dict:
     """Check cross-file identity, cardinality, range and constraint ownership."""
@@ -181,9 +270,16 @@ def validate_semantics(view: SchemaView, profile: dict, vocab: dict,
     require(set(entries) == expected and set(vocab["entries"]) <= classes,
             f"Vocabulary pair mismatch: missing {expected-set(entries)}, extra {set(entries)-expected}")
     if profile["scope"] == "full":
-        require(sum("cardinality_override" in r for r in rules.values()) == 2 and
-                sum("range_override" in r for r in rules.values()) == 13,
-                "Full baseline requires exactly two cardinality and thirteen range overrides")
+        require(len(classes) == 19 and len(slots) == 165 and
+                not view.class_induced_slots("Resource"),
+                "Full Reference/FDP requires 19 classes, 165 pairs and empty Resource")
+        resource = view.get_class("Resource")
+        require(resource.class_uri == "dcat:Resource" and resource.title == "Resource",
+                "Resource identity mismatch")
+        if not derived:
+            for name, record in profile["packaging"]["resources"].items():
+                slot = slots[record["parent_class"], record["property_curie"]]
+                require(slot.range == record["schema_class"], f"{name}: FDP resource range mismatch")
     for c, class_rule in profile["classes"].items():
         cls = view.get_class(c)
         expand(cls.class_uri)
@@ -198,8 +294,15 @@ def validate_semantics(view: SchemaView, profile: dict, vocab: dict,
         label = "/".join(key)
         expand(annotation(slot, "conceptual_range_curie"))
         card = cardinality(slot)
-        if "cardinality_override" in rule and derived:
-            require(card == rule["cardinality_override"], f"{label}: override lost")
+        if "cardinality_override" in rule:
+            if derived:
+                require(card == rule["cardinality_override"], f"{label}: override lost")
+            elif profile["scope"] == "full":
+                override = rule["cardinality_override"]
+                expected_reference = {**override, "required": not override["required"],
+                                      "recommended": not override["recommended"],
+                                      "minimum_cardinality": 1 - override["minimum_cardinality"]}
+                require(card == expected_reference, f"{label}: Reference cardinality mismatch")
         range_name = slot.range
         if "range_override" in rule:
             require(range_name == "uri" if derived else range_name in classes,
@@ -298,6 +401,8 @@ def compose(root: Path, profile_path: Path, vocabulary_path: Path,
     ref_file, fdp_file = (output_dir / n for n in ("consolidated-reference.yaml", "derived-fdp.yaml"))
     ref_file.write_text(reference_yaml, encoding="utf-8")
     fdp_file.write_text(derived_yaml, encoding="utf-8")
+    if profile["scope"] == "full":
+        print("Full scope: 49 vocabulary entries / 37 instruction rows / 2 TSV checksums verified / packaging verified")
     print(f"Validated {len(profile['classes'])} classes / {len(original)} pairs; wrote {ref_file} and {fdp_file}")
     return ref_file, fdp_file
 

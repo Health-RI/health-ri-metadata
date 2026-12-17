@@ -1,0 +1,3098 @@
+id: https://w3id.org/health-ri/linkml/catalogue-model
+name: catalogue-model
+version: 2.1.0
+prefixes:
+  adms: http://www.w3.org/ns/adms#
+  csvw: http://www.w3.org/ns/csvw#
+  dash: http://datashapes.org/dash#
+  dcat: http://www.w3.org/ns/dcat#
+  dcatap: http://data.europa.eu/r5r/
+  dct: http://purl.org/dc/terms/
+  dpv: https://w3id.org/dpv#
+  dqv: http://www.w3.org/ns/dqv#
+  eli: http://data.europa.eu/eli/ontology#
+  foaf: http://xmlns.com/foaf/0.1/
+  healthdcatap: http://healthdataportal.eu/ns/health#
+  hri: https://w3id.org/health-ri/metadata-vocabulary#
+  owl: http://www.w3.org/2002/07/owl#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  sh: http://www.w3.org/ns/shacl#
+  skos: http://www.w3.org/2004/02/skos/core#
+  spdx: http://spdx.org/rdf/terms#
+  vcard: http://www.w3.org/2006/vcard/ns#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  edam: http://edamontology.org/
+  oa: http://www.w3.org/ns/oa#
+  prov: http://www.w3.org/ns/prov#
+  schema: https://schema.org/
+  hrishapes: http://data.health-ri.nl/core/p2/
+  linkml: https://w3id.org/linkml/
+default_prefix: hrishapes
+default_range: string
+imports:
+- supporting-entities
+- tabular-model
+- common
+classes:
+  Resource:
+    class_uri: dcat:Resource
+    title: Resource
+    annotations:
+      sheet_name: Resource
+      source_class_uri: hrishapes:Resource
+  Catalog:
+    class_uri: dcat:Catalog
+    title: Catalog
+    annotations:
+      sheet_name: Catalogue
+      source_class_uri: hrishapes:Catalog
+    slots:
+    - dcatap_applicable_legislation
+    - dcat_contact_point
+    - dct_creator
+    - dct_description
+    - dct_spatial
+    - foaf_homepage
+    - dct_language
+    - dct_license
+    - dct_modified
+    - dct_publisher
+    - dct_issued
+    - dct_rights
+    - dct_temporal
+    - dct_title
+    slot_usage:
+      dcatap_applicable_legislation:
+        title: applicable legislation
+        description: The legislation that is applicable to this resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcatap:applicableLegislation
+          source_sheet: Catalogue
+          source_row: '2'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: eli:LegalResource (IRI)
+          conceptual_range_curie: eli:LegalResource
+          modelling_history: new
+          constraint_source: Health and NL
+          ckan_field: custom:applicable_legislation
+      dcat_contact_point:
+        title: contact point
+        description: Relevant contact information for the catalogued resource.
+        range: Kind
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:contactPoint
+          source_sheet: Catalogue
+          source_row: '4'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: vcard:Kind
+          conceptual_range_curie: vcard:Kind
+          usage_note: 'This property points to a contact point that can answer questions about the dataset. Details
+            on how to describe these are provided under the vcard:Kind class.
+
+            Whenever possible, use general contact information (for example, from a department) instead of the contact
+            information of an individual.'
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+          ckan_field: custom:contact
+        inlined: true
+      dct_creator:
+        title: creator
+        description: An entity responsible for making the resource.
+        range: Agent
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:creator
+          source_sheet: Catalogue
+          source_row: '5'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: foaf:Agent
+          conceptual_range_curie: foaf:Agent
+          usage_note: 'The creator is the entity responsible for making the resource. According to Dutch databank
+            and copyright law, this is in most cases the organisation/employer bearing investment risk, instead
+            of an individual (e.g. an individual researcher). Therefore, in many cases, this might be the same Agent
+            as the dct:publisher: the organisation (not a department or subdivision of the organisation) where the
+            catalogue was created.
+
+            If there are multiple (collaborating) organisations involved in data creation, all of them can be stated
+            as dct:creator, as the model allows more than one creator.
+
+            Note that the Health-RI model diverges from DCAT-AP NL here, which reduces the maximum number of creators
+            to 1. The Health-RI model allows the specification of multiple creators of a catalogue.'
+          modelling_history: new
+          ckan_field: custom:creator
+        inlined: true
+        inlined_as_list: true
+      dct_description:
+        title: description
+        description: An account of the resource.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:description
+          source_sheet: Catalogue
+          source_row: '7'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: Briefly describe the catalogue and what it contains. You can repeat this in multiple languages.
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+          ckan_field: notes
+      dct_spatial:
+        title: geographical coverage
+        description: Spatial characteristics of the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:spatial
+          source_sheet: Catalogue
+          source_row: '8'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:Location (IRI)
+          conceptual_range_curie: dct:Location
+          usage_note: The EU Vocabularies Named Authority Lists MAY be used for continents, countries and places
+            that are in those lists. If a particular location is not in any of those lists, GeoNames URIs MAY be
+            used. For districts or neighbourhoods in NL, the Dutch vocabulary can be used.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+      foaf_homepage:
+        title: home page
+        description: A homepage for some thing.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: foaf:homepage
+          source_sheet: Catalogue
+          source_row: '14'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: foaf:Document (IRI)
+          conceptual_range_curie: foaf:Document
+          usage_note: The home page of the catalogue, if available.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+      dct_language:
+        title: language
+        description: A language of the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:language
+          source_sheet: Catalogue
+          source_row: '15'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:LinguisticSystem (IRI)
+          conceptual_range_curie: dct:LinguisticSystem
+          usage_note: 'The value of this property must be an IRI from the provided controlled vocabulary.
+
+            For example: http://publications.europa.eu/resource/authority/language/NLD'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:language
+      dct_license:
+        title: licence
+        description: A legal document giving official permission to do something with the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:license
+          source_sheet: Catalogue
+          source_row: '16'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: dct:LicenseDocument (IRI)
+          conceptual_range_curie: dct:LicenseDocument
+          usage_note: 'The licence under which the catalogue (with its resource description) is made available.
+
+
+            The licences for Distributions and Data Services are not specified here. They are specified in the licence
+            properties of their respective classes.'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:licence
+      dct_modified:
+        title: modification date
+        description: Date on which the resource was changed.
+        range: datetime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:modified
+          source_sheet: Catalogue
+          source_row: '17'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:dateTime
+          conceptual_range_curie: xsd:dateTime
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:modified
+      dct_publisher:
+        title: publisher
+        description: An entity responsible for making the resource available.
+        range: Agent
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:publisher
+          source_sheet: Catalogue
+          source_row: '18'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: foaf:Agent
+          conceptual_range_curie: foaf:Agent
+          usage_note: 'The organisation or individual that is the holder of the intellectual property rights of
+            a dataset. For more details about the publisher, see the class Agent. Example: Radboudumc.'
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:publisher
+          source_links: '{"Property URI": {"location": "terms-publisher", "target": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/",
+            "text": "dct:publisher"}}'
+        inlined: true
+      dct_issued:
+        title: release date
+        description: Date of formal issuance of the resource.
+        range: datetime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:issued
+          source_sheet: Catalogue
+          source_row: '19'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:dateTime
+          conceptual_range_curie: xsd:dateTime
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:issued
+      dct_rights:
+        title: rights
+        description: Information about rights held in and over the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:rights
+          source_sheet: Catalogue
+          source_row: '20'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: dct:RightsStatement (IRI)
+          conceptual_range_curie: dct:RightsStatement
+          usage_note: The rights statement should be a free-text statement placed at a web-accessible location such
+            that the value of this property is the IRI pointing to that statement.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+      dct_temporal:
+        title: temporal coverage
+        description: Temporal characteristics of the resource.
+        range: PeriodOfTime
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:temporal
+          source_sheet: Catalogue
+          source_row: '22'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:PeriodOfTime
+          conceptual_range_curie: dct:PeriodOfTime
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:temporal_coverage
+        inlined: true
+        inlined_as_list: true
+      dct_title:
+        title: title
+        description: A name given to the resource.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:title
+          source_sheet: Catalogue
+          source_row: '24'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'Provide a unique title for your catalogue, which can be repeated in multiple languages. Example:
+            Healthy Brain Study.'
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+          ckan_field: title
+          source_links: '{"Property URI": {"location": "terms-title", "target": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/",
+            "text": "dct:title"}}'
+    attributes:
+      dcat_catalog:
+        title: catalogue
+        description: A catalogue that is listed in the catalogue.
+        range: Catalog
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:catalog
+          source_sheet: Catalogue
+          source_row: '3'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dcat:Catalog
+          conceptual_range_curie: dcat:Catalog
+          usage_note: For certain research projects, multiple catalogues may need to be organised in a nested manner.
+            This property serves to connect the different catalogues with each other.
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/dcat#catalog
+      dcat_dataset:
+        title: dataset
+        description: A dataset that is listed in the catalogue.
+        range: Dataset
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dcat:dataset
+          source_sheet: Catalogue
+          source_row: '6'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: dcat:Dataset
+          conceptual_range_curie: dcat:Dataset
+          usage_note: Each catalogue contains one or more datasets. This property serves to link datasets to a catalogue.
+            Therefore, a dataset is always contained inside a catalogue.
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/dcat#dataset
+      dct_has_part:
+        title: has part
+        description: A related resource that is included either physically or logically in the described resource.
+        range: Catalog
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:hasPart
+          source_sheet: Catalogue
+          source_row: '13'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dcat:Catalog
+          conceptual_range_curie: dcat:Catalog
+          usage_note: 'Use this property to establish another catalogue in this catalogue.
+
+            Note that deeply nested structures should be avoided, and cannot currently be displayed in the National
+            Health Data Catalogue.'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://purl.org/dc/terms/hasPart
+      dcat_service:
+        title: service
+        description: A service that is listed in the catalogue.
+        range: DataService
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:service
+          source_sheet: Catalogue
+          source_row: '21'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dcat:DataService
+          conceptual_range_curie: dcat:DataService
+          usage_note: Some datasets may have real-time Data Services (e.g., Beacon API counting individuals). IT
+            teams should define the relationship between the catalogue and the Data Service via this property. While
+            crucial for interoperability, this property is not relevant for end users to collect.
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/dcat#service
+      dcat_theme_taxonomy:
+        title: themes
+        description: A main category of the resource. A resource can have multiple themes.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:themeTaxonomy
+          source_sheet: Catalogue
+          source_row: '23'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: skos:ConceptScheme (IRI)
+          conceptual_range_curie: skos:ConceptScheme
+          usage_note: This property refers to a knowledge organisation system used to classify the Catalogue's Datasets.
+            It must include at least the value NAL:data-theme as this is the mandatory controlled vocabulary for
+            dcat:theme.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+        slot_uri: http://www.w3.org/ns/dcat#themeTaxonomy
+  Dataset:
+    class_uri: dcat:Dataset
+    title: Dataset
+    annotations:
+      sheet_name: Dataset
+      source_class_uri: hrishapes:Dataset
+    slots:
+    - dct_access_rights
+    - dcatap_applicable_legislation
+    - dct_conforms_to
+    - dcat_contact_point
+    - dct_creator
+    - dct_description
+    - foaf_page
+    - dct_accrual_periodicity
+    - dct_spatial
+    - dct_identifier
+    - dcat_keyword
+    - dcat_landing_page
+    - dct_language
+    - dct_modified
+    - adms_identifier
+    - dct_publisher
+    - dct_issued
+    - healthdcatap_retention_period
+    - adms_status
+    - dct_temporal
+    - dcat_temporal_resolution
+    - dcat_theme
+    - dct_title
+    - dct_type
+    slot_usage:
+      dct_access_rights:
+        title: access rights
+        description: Information about who can access the resource or an indication of its security status.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:accessRights
+          source_sheet: Dataset
+          source_row: '2'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: dct:RightsStatement (IRI)
+          conceptual_range_curie: dct:RightsStatement
+          usage_note: "Information that indicates whether the Dataset is publicly accessible, has access restrictions\
+            \ or is not public. One of the three options must be used: public, restricted, non-public.\n    Open\
+            \ Data (Public): The dataset is available under general open data rules, such as those covered by the\
+            \ High Value Datasets Implementing Regulation.\n    Protected Data (Restricted): The dataset contains\
+            \ protected data and is accessible only under specific conditions, as outlined in regulations like the\
+            \ Data Governance Act.\n    Sensitive Data (Non-public): The dataset includes resources that may contain\
+            \ sensitive or personal information, falling under regulations such as the EHDS Regulation.\n\nSince\
+            \ most data contain personal information, these datasets will need to take the value 'non-public' for\
+            \ the access rights property."
+          modelling_history: new
+          constraint_source: Health and NL
+          ckan_field: custom:access_rights
+      dcatap_applicable_legislation:
+        title: applicable legislation
+        description: The legislation that is applicable to this resource.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dcatap:applicableLegislation
+          source_sheet: Dataset
+          source_row: '6'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: eli:LegalResource (IRI)
+          conceptual_range_curie: eli:LegalResource
+          usage_note: 'The ELI of the EHDS was published in March 2025 and can now be included as the applicable
+            legislation mandating that the dataset has to be made public.
+
+            For health datasets, the value must include the ELI of the EHDS Regulation (http://data.europa.eu/eli/reg/2025/327/oj).
+
+            As multiple pieces of legislation may apply to the resource, the maximum cardinality is not limited.
+            Note that the relationship with other legislation is complex and is being looked into by legal experts.
+
+
+            While the applicable legislation indicates which legislation mandates the publication of the dataset,
+            the legal basis property (also in Datasets) describes the legal basis for initial collection and processing
+            of (personal) data.'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:applicable_legislation
+      dct_conforms_to:
+        title: conforms to
+        description: An established standard to which the described resource conforms.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:conformsTo
+          source_sheet: Dataset
+          source_row: '9'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:Standard (IRI)
+          conceptual_range_curie: dct:Standard
+          usage_note: 'Note: The use of Wikidata URIs will be replaced with the terms from a controlled vocabulary
+            in the next major release.
+
+            If your data conforms to an established standard or specification, use this property to indicate which
+            one. The Wikidata URI of the specification must be used. Example: https://www.wikidata.org/wiki/Q19597236
+            for FHIR.'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:conforms_to
+      dcat_contact_point:
+        title: contact point
+        description: Relevant contact information for the catalogued resource.
+        range: Kind
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:contactPoint
+          source_sheet: Dataset
+          source_row: '10'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: vcard:Kind
+          conceptual_range_curie: vcard:Kind
+          usage_note: 'This property points to a contact point that can answer questions about the dataset. Details
+            on how to describe these are provided under the vcard:Kind class.
+
+            Whenever possible, use general contact information (for example, from a department) instead of the contact
+            information of an individual.'
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP NL
+          ckan_field: custom:contact_
+        inlined: true
+      dct_creator:
+        title: creator
+        description: An entity responsible for making the resource.
+        range: Agent
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:creator
+          source_sheet: Dataset
+          source_row: '11'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: foaf:Agent
+          conceptual_range_curie: foaf:Agent
+          usage_note: 'The creator (of the dataset) is the entity responsible for making the resource. According
+            to Dutch databank and copyright law, this is in most cases the organisation/employer bearing investment
+            risk, instead of an individual (e.g. an individual researcher). Therefore, in many cases, this might
+            be the same Agent as the dct:publisher: the organisation (not a department or subdivision of the organisation)
+            where the dataset was created.
+
+            If there are multiple (collaborating) organisations involved in data creation, all of them can be stated
+            as dct:creator, as the model allows more than one creator.
+
+            In case you wish to credit other contributors to the dataset, you can use the prov:qualifiedAttribution
+            property. This could be useful if you wish to indicate, for example, the funding organisation(s), collaborating
+            organisation(s) or name specific individuals (e.g., principal investigator) involved in creating or
+            managing the dataset.'
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP NL
+          ckan_field: custom:creator_
+        inlined: true
+        inlined_as_list: true
+      dct_description:
+        title: description
+        description: An account of the resource.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:description
+          source_sheet: Dataset
+          source_row: '12'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'Brief description of the dataset. You can repeat this property in multiple languages. Example:
+            ‘Collection of physiological data of Healthy Brain Study participants. This collection includes measurements
+            via biowearables for heart rate, oxygenation, systolic and diastolic measures and stress levels.’'
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+          ckan_field: notes
+      foaf_page:
+        title: documentation
+        description: A page or document about this thing.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: foaf:page
+          source_sheet: Dataset
+          source_row: '14'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: foaf:Document (IRI)
+          conceptual_range_curie: foaf:Document
+          usage_note: The value of this property is the IRI pointing to the web page or document about the dataset.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:documentation
+      dct_accrual_periodicity:
+        title: frequency
+        description: The frequency with which items are added to a collection.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:accrualPeriodicity
+          source_sheet: Dataset
+          source_row: '16'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: 'The value of this property should be the IRI from the listed controlled vocabulary indicating
+            the frequency at which the dataset is updated.
+
+            For example: http://publications.europa.eu/resource/authority/frequency/WEEKLY'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:frequency
+      dct_spatial:
+        title: geographical coverage
+        description: Spatial characteristics of the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:spatial
+          source_sheet: Dataset
+          source_row: '17'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:Location (IRI)
+          conceptual_range_curie: dct:Location
+          usage_note: The EU Vocabularies Named Authority Lists MAY be used for continents, countries and places
+            that are in those lists. If a particular location is not in any of those lists, GeoNames URIs MAY be
+            used. For districts or neighbourhoods in NL, the Dutch vocabulary can be used. However, it might in
+            many cases be desirable to keep the geographical coverage broader (e.g. indicating that NL is covered),
+            to avoid exposing detailed information about subjects' locations.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+      dct_identifier:
+        title: identifier
+        description: An unambiguous reference to the resource within a given context.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:identifier
+          source_sheet: Dataset
+          source_row: '25'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'Current status: Health-RI is currently working on a strategy for persistent identifiers for,
+            among other things, datasets. Until a solid solution has been found, we propose the following temporary
+            solution:
+
+            If your data is published in a repository, enter the provided DOI (Example: https://doi.org/10.34894/ZLOYOJ).
+            If not, use the identifier of the dataset as generated in the FAIR data point (FDP). Ensure that metadata
+            is updated if your situation changes.'
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP NL
+          ckan_field: custom:alternate_identifier
+      dcat_keyword:
+        title: keyword
+        description: A keyword or tag describing the resource.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dcat:keyword
+          source_sheet: Dataset
+          source_row: '28'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'Add keywords to increase dataset discoverability. You can include keywords in different languages,
+            submitting each keyword as a separate entry. Example: Physiological measures, Heart Rate, Stress Measures.'
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP v3
+          ckan_field: tags
+      dcat_landing_page:
+        title: landing page
+        description: A web page that provides access to the Dataset, its Distributions and/or additional information.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:landingPage
+          source_sheet: Dataset
+          source_row: '29'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: foaf:Document (IRI)
+          conceptual_range_curie: foaf:Document
+          usage_note: 'Use this property for the main human-readable web page for the Dataset at the original data
+            provider. Use dct:identifier or adms:identifier for identifiers of the Dataset, such as a DOI; use dcat:accessURL
+            for access to a specific Distribution; and use relationship properties for links to related resources.
+            foaf:page is a general property for pages about a resource, while dcat:landingPage specifically identifies
+            the Dataset’s main web entry point.
+
+
+            Example: For an EGA Dataset, dcat:landingPage points to the corresponding human-readable EGA Dataset
+            page, like https://ega-archive.org/datasets/EGAD00001005083.'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+      dct_language:
+        title: language
+        description: A language of the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:language
+          source_sheet: Dataset
+          source_row: '30'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:LinguisticSystem (IRI)
+          conceptual_range_curie: dct:LinguisticSystem
+          usage_note: 'The language of the Dataset. For this property, the values from the EU Vocabularies Languages
+            Named Authority List must be used. If your Dataset contains multiple languages, this property can be
+            repeated. '
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:language
+      dct_modified:
+        title: modification date
+        description: Date on which the resource was changed.
+        range: datetime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:modified
+          source_sheet: Dataset
+          source_row: '35'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:dateTime
+          conceptual_range_curie: xsd:dateTime
+          usage_note: This property indicates changes to the dataset, not the metadata record. An absent value may
+            mean the resource hasn't changed since publication, the modification date is unknown, or the resource
+            is continuously updated.
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:modified
+      adms_identifier:
+        title: other identifier
+        description: Links a resource to an adms:Identifier class.
+        range: Identifier
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: adms:identifier
+          source_sheet: Dataset
+          source_row: '38'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: adms:Identifier
+          conceptual_range_curie: adms:Identifier
+          usage_note: 'Examples of secondary identifiers include MAST/ADS, DataCite, DOI, EZID or W3ID (if not used
+            for the original identifier). This property makes use of another small class: adms:Identifier, where
+            you provide the identifier and the name of the identifier schema (e.g. DOI).'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: '?'
+        inlined: true
+        inlined_as_list: true
+      dct_publisher:
+        title: publisher
+        description: An entity responsible for making the resource available.
+        range: Agent
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:publisher
+          source_sheet: Dataset
+          source_row: '42'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: foaf:Agent
+          conceptual_range_curie: foaf:Agent
+          usage_note: This property identifies the organisation or individual responsible for making the dataset
+            available. For datasets, this is typically the employer of the data creators. In simple cases, the dataset
+            publisher may be the same as the catalogue publisher. In more complex settings, such as when datasets
+            come from multiple institutions within a consortium, the consortium should be listed as the publisher
+            where possible. If no formal consortium can be specified, provide information about the contributing
+            organisations or individuals under dct:creator instead. For more details, refer to the Agent class.
+          modelling_history: Adapted from v1
+          constraint_source: Health and NL
+          ckan_field: custom:publisher
+        inlined: true
+      dct_issued:
+        title: release date
+        description: Date of formal issuance of the resource.
+        range: datetime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:issued
+          source_sheet: Dataset
+          source_row: '47'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:dateTime
+          conceptual_range_curie: xsd:dateTime
+          usage_note: 'This property should point to the first known date of issuance, such as the publication date
+            in a data repository. Example: 2023-12-10T13:16:10.246Z.'
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:issued
+      healthdcatap_retention_period:
+        title: retention period
+        description: A temporal period during which the dataset is available for secondary use.
+        range: PeriodOfTime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: healthdcatap:retentionPeriod
+          source_sheet: Dataset
+          source_row: '48'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: dct:PeriodOfTime
+          conceptual_range_curie: dct:PeriodOfTime
+          usage_note: 'Use this property if the Dataset is only available for secondary use for a specific period
+            of time (e.g. due to data protection, contractual, or project constraints).
+
+            This property makes use of the class dct:PeriodOfTime, in which a start and end date can be provided.
+
+
+            If the Dataset is available indefinitely, leave the property empty (cardinality is 0..1; it is only
+            meaningful when a retention limit applies).
+
+            If only a start is known, provide dcat:startDate only (open-ended interval, as allowed by dct:PeriodOfTime).
+
+            If a limit is known, provide both dcat:startDate and dcat:endDate.'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:retention_period
+        inlined: true
+      adms_status:
+        title: status
+        description: The status of the Asset in the context of a particular workflow process.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: adms:status
+          source_sheet: Dataset
+          source_row: '51'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: 'This property makes use of a controlled vocabulary to indicate the status of the described
+            dataset.
+
+            For example: http://publications.europa.eu/resource/authority/dataset-status/COMPLETED'
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+          ckan_field: custom:status
+      dct_temporal:
+        title: temporal coverage
+        description: Temporal characteristics of the resource.
+        range: PeriodOfTime
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:temporal
+          source_sheet: Dataset
+          source_row: '52'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:PeriodOfTime
+          conceptual_range_curie: dct:PeriodOfTime
+          usage_note: 'The start and end date of the period that the dataset covers. This property makes use of
+            a small class: Period of Time, in which a start and end date can be given.'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:temporal_coverage
+        inlined: true
+        inlined_as_list: true
+      dcat_temporal_resolution:
+        title: temporal resolution
+        description: Minimum time period resolvable in the dataset.
+        range: xml_duration
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:temporalResolution
+          source_sheet: Dataset
+          source_row: '53'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:duration
+          conceptual_range_curie: xsd:duration
+          usage_note: If the dataset is a time-series, this should correspond to the spacing of items in the series.
+            For other kinds of datasets, this property will usually indicate the smallest time difference between
+            items in the dataset. The time period has to be provided in the xsd:duration format.
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+          ckan_field: custom:temporal_resolution
+      dcat_theme:
+        title: theme
+        description: A main category of the resource. A resource can have multiple themes.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dcat:theme
+          source_sheet: Dataset
+          source_row: '54'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: This property should use a controlled vocabulary. In the Health Data Catalogue, all datasets
+            will use the theme 'HEAL' (http://publications.europa.eu/resource/authority/data-theme/HEAL), but additional
+            values from the same vocabulary are allowed.
+          modelling_history: Identical to v1
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:theme
+      dct_title:
+        title: title
+        description: A name given to the resource.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:title
+          source_sheet: Dataset
+          source_row: '55'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'Provide a unique title for your Dataset, which can be repeated in multiple languages. Example:
+            Healthy Brain Study - Physiological Data'
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+          ckan_field: title
+      dct_type:
+        title: type
+        description: The nature or genre of the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:type
+          source_sheet: Dataset
+          source_row: '56'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: 'A Dataset may be associated with multiple types.
+
+            The EU Dataset-type controlled vocabulary SHOULD be used.'
+          modelling_history: Adapted from v1
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:dcat_type
+    attributes:
+      dct_alternative:
+        title: alternative
+        description: An alternative name for the dataset.
+        range: rdf_literal
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:alternative
+          source_sheet: Dataset
+          source_row: '3'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: This property contains an alternative name for the Dataset. This property can be repeated
+            for parallel language versions of the alternative name.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        slot_uri: http://purl.org/dc/terms/alternative
+      healthdcatap_analytics:
+        title: analytics
+        description: An analytics distribution of the dataset.
+        range: Distribution
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: healthdcatap:analytics
+          source_sheet: Dataset
+          source_row: '4'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dcat:Distribution
+          conceptual_range_curie: dcat:Distribution
+          usage_note: Publishers are encouraged to provide URLs pointing to document repositories where users can
+            access or request associated resources such as technical reports of the dataset, quality measurements,
+            usability indicators, etc. Note that HealthDCAT-AP also mentions API endpoints or analytics services,
+            but these would be Data Services rather than Distributions.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:analytics
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://healthdataportal.eu/ns/health#analytics
+      hri_anatomical_location_covered:
+        title: anatomical location covered
+        description: Relates a dataset to an anatomical class that is Anatomical structure (SNOMED CT 91723000)
+          or one of its subclasses, describing anatomical coverage of the dataset as a whole at metadata or catalogue
+          level.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: hri:anatomicalLocationCovered
+          source_sheet: Dataset
+          source_row: '5'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: 'Use this property to indicate which anatomical parts of the body are covered by the Dataset.
+            Select the relevant anatomical structure from SNOMED CT. Multiple anatomical locations can be provided.
+
+            Example: A dataset containing lung imaging data can use Lung structure (http://snomed.info/id/39607008).'
+        slot_uri: https://w3id.org/health-ri/metadata-vocabulary#anatomicalLocationCovered
+      healthdcatap_has_code_values:
+        title: code values
+        description: Health classifications and their codes associated with the dataset
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: healthdcatap:hasCodeValues
+          source_sheet: Dataset
+          source_row: '7'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: 'Note: The use of Wikidata URIs will be replaced with free text in the next major release.
+
+            Inside this property, you can provide the coding system of the dataset in the form of a Wikidata URI
+            (example: https://www.wikidata.org/entity/P494 for ICD-10 ID) and the URI of the value that describes
+            the dataset (example: https://icd.who.int/browse10/2019/en#/Y59.0 for viral vaccines).'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:code_values
+        slot_uri: http://healthdataportal.eu/ns/health#hasCodeValues
+      healthdcatap_has_coding_system:
+        title: coding system
+        description: Coding systems in use (e.g. ICD-10-CM, DGRs, SNOMED CT, ...)
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: healthdcatap:hasCodingSystem
+          source_sheet: Dataset
+          source_row: '8'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:Standard (IRI)
+          conceptual_range_curie: dct:Standard
+          usage_note: 'Note: The use of Wikidata URIs will be replaced with the terms from a controlled vocabulary
+            in the next major release.
+
+            This property provides information on which coding systems are in use in your dataset. For this, Wikidata
+            URIs must be used.'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:coding_system
+        slot_uri: http://healthdataportal.eu/ns/health#hasCodingSystem
+      dcat_distribution:
+        title: distribution
+        description: An available Distribution for the Dataset.
+        range: Distribution
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:distribution
+          source_sheet: Dataset
+          source_row: '13'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dcat:Distribution
+          conceptual_range_curie: dcat:Distribution
+          usage_note: Metadata element used as a key link to the class Distribution.
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/dcat#distribution
+      edam_has_topic:
+        title: domain of the data
+        description: 'In this context, the definition should be considered as: The data domain(s) present in the
+          Dataset.'
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: edam:has_topic
+          source_sheet: Dataset
+          source_row: '15'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: 'Select data domain(s) from the predefined value list, available at this link: https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation(shacl)/Core/ValueLists/edam-has-topic.tsv
+
+            A data domain refers to the broader scientific or health-related area covered by the Dataset. Select
+            the domain that best represents the Dataset as a whole, rather than a specific data element within it.
+            If the dataset contains data from more than one domain, you can select multiple.
+
+            See the property "measurement technique" for more information about the technique(s) used to generate
+            the data in the Dataset.'
+          modelling_history: new
+        slot_uri: http://edamontology.org/has_topic
+      dcat_has_version:
+        title: has version
+        description: This resource has a more specific, versioned resource.
+        range: Dataset
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:hasVersion
+          source_sheet: Dataset
+          source_row: '22'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dcat:Dataset
+          conceptual_range_curie: dcat:Dataset
+          usage_note: Indicate the dataset that is another version of the current dataset.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:has_version
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/dcat#hasVersion
+      hri_health_condition_of_interest:
+        title: health condition of interest
+        description: Relates a dataset to a SNOMED CT, ICD-10, ICD-11, or ORPHAcode concept representing a disease,
+          disorder, or other clinical condition that the dataset concerns as a whole.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: hri:healthConditionOfInterest
+          source_sheet: Dataset
+          source_row: '23'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: "\t\nUse this property to describe health conditions of interest in dataset-level metadata.\
+            \ Multiple values may be provided. Select only SNOMED CT, ICD-10, ICD-11, or ORPHAcode concepts that\
+            \ represent diseases, disorders, or other clinical conditions. The relation does not assert that any\
+            \ individual participant has been diagnosed with a condition and is not intended to enumerate diagnoses\
+            \ in individual records.\nExample: A Dataset concerning myocardial infarction can use http://snomed.info/id/22298006."
+          modelling_history: new
+        slot_uri: https://w3id.org/health-ri/metadata-vocabulary#healthConditionOfInterest
+      healthdcatap_health_theme:
+        title: health theme
+        description: A category of the Dataset or tag describing the Dataset.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: healthdcatap:healthTheme
+          source_sheet: Dataset
+          source_row: '24'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: 'Note: The use of Wikidata URIs will be replaced with the terms from a controlled vocabulary
+            in the next major release.
+
+            This property is a structured way to tag the dataset with different health themes. This could include,
+            for example, the specific disease the dataset is about. More details can be provided, if desirable,
+            in the keywords property.  The Wikidata URI of the health theme must be used here.'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:health_theme
+        slot_uri: http://healthdataportal.eu/ns/health#healthTheme
+      dcat_in_series:
+        title: in series
+        description: A dataset series of which the dataset is part.
+        range: DatasetSeries
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:inSeries
+          source_sheet: Dataset
+          source_row: '26'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dcat:DatasetSeries
+          conceptual_range_curie: dcat:DatasetSeries
+          usage_note: 'This property points to the Dataset Series of which the Dataset is part. '
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/dcat#inSeries
+      dct_is_referenced_by:
+        title: is referenced by
+        description: A related resource that references, cites, or otherwise points to the described resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:isReferencedBy
+          source_sheet: Dataset
+          source_row: '27'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: 'The value of this property is the IRI of the DOI for the publication or other related resource.
+
+            For example: https://doi.org/10.1186/s13690-021-00709-x'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:is_referenced_by
+        slot_uri: http://purl.org/dc/terms/isReferencedBy
+      dpv_has_legal_basis:
+        title: legal basis
+        description: Indicates use or applicability of a Legal Basis.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dpv:hasLegalBasis
+          source_sheet: Dataset
+          source_row: '31'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dpv:LegalBasis (IRI)
+          conceptual_range_curie: dpv:LegalBasis
+          usage_note: 'The legal basis can be provided as a value from the DPV taxonomy (see the Controlled vocabulary
+            column).
+
+
+            While the applicable legislation indicates which legislation mandates the publication of the dataset,
+            the legal basis property describes the legal basis for initial collection and processing of (personal)
+            data.
+
+            This property should always be filled if the dataset contains personal data and the applicable legislation
+            is GDPR.
+
+
+            An example value for this property could be dpv:Consent.'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:legal_basis
+        slot_uri: https://w3id.org/dpv#hasLegalBasis
+      healthdcatap_max_typical_age:
+        title: maximum typical age
+        description: Maximum typical age of the population within the dataset
+        range: nonnegative_integer
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: healthdcatap:maxTypicalAge
+          source_sheet: Dataset
+          source_row: '32'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:nonNegativeInteger
+          conceptual_range_curie: xsd:nonNegativeInteger
+          usage_note: The approximate maximum age of subjects in the dataset, if applicable. Approximate age is
+            given to protect potentially sensitive information of subjects in the dataset.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:max_typical_age
+        slot_uri: http://healthdataportal.eu/ns/health#maxTypicalAge
+      healthdcatap_min_typical_age:
+        title: minimum typical age
+        description: Minimum typical age of the population within the dataset
+        range: nonnegative_integer
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: healthdcatap:minTypicalAge
+          source_sheet: Dataset
+          source_row: '33'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:nonNegativeInteger
+          conceptual_range_curie: xsd:nonNegativeInteger
+          usage_note: The approximate minimum age of subjects in the dataset, if applicable. Approximate age is
+            given to protect potentially sensitive information of subjects in the dataset.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:min_typical_age
+        slot_uri: http://healthdataportal.eu/ns/health#minTypicalAge
+      schema_measurement_technique:
+        title: measurement technique
+        description: A technique, method or technology used in a Dataset.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: schema:measurementTechnique
+          source_sheet: Dataset
+          source_row: '34'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: 'Select one or more suitable values from the value list to indicate the technique(s) used
+            to generate data in the dataset.
+
+            The value list is available at this link: https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation(shacl)/Core/ValueLists/schema-measurement-technique.tsv'
+        slot_uri: https://schema.org/measurementTechnique
+      healthdcatap_number_of_records:
+        title: number of records
+        description: Size of the dataset in terms of the number of records
+        range: nonnegative_integer
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: healthdcatap:numberOfRecords
+          source_sheet: Dataset
+          source_row: '36'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:nonNegativeInteger
+          conceptual_range_curie: xsd:nonNegativeInteger
+          usage_note: Number of records inside a Dataset.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:number_of_records
+        slot_uri: http://healthdataportal.eu/ns/health#numberOfRecords
+      healthdcatap_number_of_unique_individuals:
+        title: number of unique individuals
+        description: Number of records for unique individuals.
+        range: nonnegative_integer
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: healthdcatap:numberOfUniqueIndividuals
+          source_sheet: Dataset
+          source_row: '37'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:nonNegativeInteger
+          conceptual_range_curie: xsd:nonNegativeInteger
+          usage_note: This property is not mandatory, since not all datasets might include data from individuals.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:number_of_unique_individuals
+        slot_uri: http://healthdataportal.eu/ns/health#numberOfUniqueIndividuals
+      dpv_has_personal_data:
+        title: personal data
+        description: Indicates association with Personal Data.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dpv:hasPersonalData
+          source_sheet: Dataset
+          source_row: '39'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dpv:PersonalData (IRI)
+          conceptual_range_curie: dpv:PersonalData
+          usage_note: 'The different types of personal information that are collected in the dataset can be indicated
+            with this property. Values can be picked from the DPV taxonomy (see the Controlled vocabulary column).
+
+            For example: dpv-pd:Gender'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:personal_data
+        slot_uri: https://w3id.org/dpv#hasPersonalData
+      healthdcatap_population_coverage:
+        title: population coverage
+        description: A definition of the population within the dataset
+        range: rdf_literal
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: healthdcatap:populationCoverage
+          source_sheet: Dataset
+          source_row: '40'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: This field is a free-text description of the population covered in the dataset. For example,
+            "Adults aged 18–65 diagnosed with type 2 diabetes in the Netherlands between 2015 and 2020".
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:populatiion_coverage
+        slot_uri: http://healthdataportal.eu/ns/health#populationCoverage
+      dct_provenance:
+        title: provenance
+        description: A statement about the lineage of a Dataset.
+        range: ProvenanceStatement
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:provenance
+          source_sheet: Dataset
+          source_row: '41'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:ProvenanceStatement
+          conceptual_range_curie: dct:ProvenanceStatement
+          usage_note: 'Information about how the data was collected, including methodologies, tools, and protocols
+            used. This property can be repeated for different versions of the provenance (e.g. in different languages).
+
+            This is where the collection-method statements not captured by dedicated properties can be listed.'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://purl.org/dc/terms/provenance
+      dpv_has_purpose:
+        title: purpose
+        description: Indicates association with Purpose.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dpv:hasPurpose
+          source_sheet: Dataset
+          source_row: '43'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dpv:Purpose (IRI)
+          conceptual_range_curie: dpv:Purpose
+          usage_note: 'One or more categories or sub-categories of purposes can be chosen from the taxonomy provided
+            by dpv (see the Controlled vocabulary column). Try to be as specific as possible.
+
+            An example value could be dpv:ResearchAndDevelopment.'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:purpose
+        slot_uri: https://w3id.org/dpv#hasPurpose
+      prov_qualified_attribution:
+        title: qualified attribution
+        description: Attribution is the ascribing of an entity to an agent.
+        range: Attribution
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: prov:qualifiedAttribution
+          source_sheet: Dataset
+          source_row: '44'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: prov:Attribution
+          conceptual_range_curie: prov:Attribution
+          usage_note: 'This property makes use of another small class (prov:Attribution). There, you can choose
+            one of the roles as listed in the controlled vocabulary and link that to a specific Agent (expressed
+            with foaf:Agent).
+
+            Repeat this property if you wish to specify multiple roles for the same agent.
+
+            Refer to the Attribution class for more information on how to fill this in.
+
+
+            Use this property if you would like to indicate the funder of the dataset (or of the research project
+            that resulted in its creation).
+
+            The value for role in the Attribution class then becomes: https://standards.iso.org/iso/19115/resources/Codelists/gml/CI_RoleCode.xml#funder'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/prov#qualifiedAttribution
+      dcat_qualified_relation:
+        title: qualified relation
+        description: Link to a description of a relationship with another resource.
+        range: Relationship
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:qualifiedRelation
+          source_sheet: Dataset
+          source_row: '45'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dcat:Relationship
+          conceptual_range_curie: dcat:Relationship
+          usage_note: This property makes use of another small class (dcat:Relationship), in which you can indicate
+            the related resource (via its identifier) and the nature of the relation (based on a controlled vocabulary,
+            which is described in the information of the class).
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:qualified_relation
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/dcat#qualifiedRelation
+      dqv_has_quality_annotation:
+        title: quality annotation
+        description: Refers to a quality annotation.
+        range: QualityCertificate
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dqv:hasQualityAnnotation
+          source_sheet: Dataset
+          source_row: '46'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dqv:QualityCertificate
+          conceptual_range_curie: dqv:QualityCertificate
+          usage_note: This property makes use of another small class (dqv:QualityCertificate), in which you indicate
+            the IRI of the quality certificate, linked to the described resource (via the identifier of the dataset).
+            See that class for more information.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/dqv#hasQualityAnnotation
+      adms_sample:
+        title: sample
+        description: Links to a sample of an Asset (which is itself an Asset).
+        range: Distribution
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: adms:sample
+          source_sheet: Dataset
+          source_row: '49'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dcat:Distribution
+          conceptual_range_curie: dcat:Distribution
+          usage_note: 'This property makes use of the dcat:Distribution class to describe a sample distribution
+            of the dataset, which can consist of anonymised or synthetic data, or a data dictionary provided in
+            CSVW format. This is currently being further developed by the TEHDAS2 programme. More information can
+            be found here: https://healthdcat-ap.github.io/#sample-distribution'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: (issue on GitHub)
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/adms#sample
+      dct_source:
+        title: source
+        description: A related resource from which the described resource is derived.
+        range: Dataset
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:source
+          source_sheet: Dataset
+          source_row: '50'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dcat:Dataset
+          conceptual_range_curie: dcat:Dataset
+          usage_note: Indicate the dataset on which this described dataset is based.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: issue on CKAN GitHub
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://purl.org/dc/terms/source
+      healthdcatap_has_variables:
+        title: variables
+        description: Links the Dataset to a CSVW TableGroup that provides a machine-readable description of the
+          data variables.
+        range: TableGroup
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: healthdcatap:hasVariables
+          source_sheet: Dataset
+          source_row: '57'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: csvw:TableGroup
+          conceptual_range_curie: csvw:TableGroup
+          usage_note: 'Note: The variables have been added to the Health-RI metadata schema version 2.1 for testing
+            purposes. For now, their inclusion in the National Health Data Catalogue''s front end is not yet planned.
+
+
+            Use this property to link a structured dataset to a CSVW TableGroup that documents its data variables,
+            columns, or fields in a machine-readable way.'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://healthdataportal.eu/ns/health#hasVariables
+      dcat_version:
+        title: version
+        description: The version indicator (name or identifier) of a resource.
+        range: rdf_literal
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:version
+          source_sheet: Dataset
+          source_row: '58'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'Suggested practice: track major_version.minor_version. Register a new identifier for major
+            changes (e.g., 1.0.0 for an unchanged dataset).'
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP NL
+          ckan_field: custom:version
+        slot_uri: http://www.w3.org/ns/dcat#version
+      adms_version_notes:
+        title: version notes
+        description: A description of changes between this version and the previous version of the Asset.
+        range: rdf_literal
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: adms:versionNotes
+          source_sheet: Dataset
+          source_row: '59'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: Provide a short description of changes made to the dataset since the previous version.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: custom:version_notes
+        slot_uri: http://www.w3.org/ns/adms#versionNotes
+      prov_was_generated_by:
+        title: was generated by
+        description: Generation is the completion of production of a new entity by an activity. This entity did
+          not exist before generation and becomes available for usage after this generation.
+        range: Activity
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: prov:wasGeneratedBy
+          source_sheet: Dataset
+          source_row: '60'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: prov:Activity
+          conceptual_range_curie: prov:Activity
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/prov#wasGeneratedBy
+  DatasetSeries:
+    class_uri: dcat:DatasetSeries
+    title: DatasetSeries
+    annotations:
+      sheet_name: DatasetSeries
+      source_class_uri: hrishapes:DatasetSeries
+    slots:
+    - dcatap_applicable_legislation
+    - dcat_contact_point
+    - dct_description
+    - dct_accrual_periodicity
+    - dct_spatial
+    - dct_modified
+    - dct_publisher
+    - dct_issued
+    - dct_temporal
+    - dct_title
+    slot_usage:
+      dcatap_applicable_legislation:
+        title: applicable legislation
+        description: The legislation that is applicable to this resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcatap:applicableLegislation
+          source_sheet: DatasetSeries
+          source_row: '2'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: eli:LegalResource (IRI)
+          conceptual_range_curie: eli:LegalResource
+          usage_note: The legislation that mandates the creation or management of the Dataset Series.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: data_series:applicable_legislation
+      dcat_contact_point:
+        title: contact point
+        description: Relevant contact information for the catalogued resource.
+        range: Kind
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:contactPoint
+          source_sheet: DatasetSeries
+          source_row: '3'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: vcard:Kind
+          conceptual_range_curie: vcard:Kind
+          usage_note: 'This property points to a contact point that can answer questions about the dataset. Details
+            on how to describe these are provided under the vcard:Kind class.
+
+            Whenever possible, use general contact information (for example, from a department) instead of the contact
+            information of an individual.'
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP v3
+          ckan_field: data_series::contact
+        inlined: true
+        inlined_as_list: true
+      dct_description:
+        title: description
+        description: An account of the resource.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:description
+          source_sheet: DatasetSeries
+          source_row: '4'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'Briefly describe the dataset series in the catalogue. You can repeat this in multiple languages. '
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+          ckan_field: data_series::modified
+      dct_accrual_periodicity:
+        title: frequency
+        description: The frequency with which items are added to a collection.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:accrualPeriodicity
+          source_sheet: DatasetSeries
+          source_row: '5'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: The frequency of a dataset series is not equal to the frequency of the dataset in the collection.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+      dct_spatial:
+        title: geographical coverage
+        description: Spatial characteristics of the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:spatial
+          source_sheet: DatasetSeries
+          source_row: '6'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:Location (IRI)
+          conceptual_range_curie: dct:Location
+          usage_note: The EU Vocabularies Named Authority Lists MAY be used for continents, countries and places
+            that are in those lists. If a particular location is not in any of those lists, GeoNames URIs MAY be
+            used. For districts or neighbourhoods in NL, the Dutch vocabulary can be used. However, it might in
+            many cases be desirable to keep the geographical coverage broader (e.g. indicating that NL is covered),
+            to avoid exposing detailed information about subjects' locations.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: data_series::coverage
+      dct_modified:
+        title: modification date
+        description: Date on which the resource was changed.
+        range: datetime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:modified
+          source_sheet: DatasetSeries
+          source_row: '11'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:dateTime
+          conceptual_range_curie: xsd:dateTime
+          usage_note: This is not equal to the most recently modified dataset in the collection of the dataset series.
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP v3
+          ckan_field: data_series::modified
+      dct_publisher:
+        title: publisher
+        description: An entity responsible for making the resource available.
+        range: Agent
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:publisher
+          source_sheet: DatasetSeries
+          source_row: '12'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: foaf:Agent
+          conceptual_range_curie: foaf:Agent
+          usage_note: 'The publisher of the dataset series may not be the publisher of all datasets. For example,
+            a digital archive could take over the publishing of older datasets in the series. '
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP v3
+          ckan_field: data_series::publisher
+        inlined: true
+      dct_issued:
+        title: release date
+        description: Date of formal issuance of the resource.
+        range: datetime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:issued
+          source_sheet: DatasetSeries
+          source_row: '13'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:dateTime
+          conceptual_range_curie: xsd:dateTime
+          usage_note: The moment when the dataset series was established as a managed resource. This is not equal
+            to the release date of the oldest dataset in the collection of the dataset series.
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP v3
+          ckan_field: data_series:issued
+      dct_temporal:
+        title: temporal coverage
+        description: Temporal characteristics of the resource.
+        range: PeriodOfTime
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:temporal
+          source_sheet: DatasetSeries
+          source_row: '14'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:PeriodOfTime
+          conceptual_range_curie: dct:PeriodOfTime
+          usage_note: When temporal coverage is a dimension in the dataset series, the temporal coverage of each
+            dataset in the collection should be part of the series' temporal coverage. In that case, an open-ended
+            value is recommended, e.g. after 2012.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: data_series::temporal
+        inlined: true
+        inlined_as_list: true
+      dct_title:
+        title: title
+        description: A name given to the resource.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:title
+          source_sheet: DatasetSeries
+          source_row: '15'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'Provide a unique title for your Dataset Series, which can be repeated in multiple languages. '
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+          ckan_field: title
+  Distribution:
+    class_uri: dcat:Distribution
+    title: Distribution
+    annotations:
+      sheet_name: Distribution
+      source_class_uri: hrishapes:Distribution
+    attributes:
+      dcat_access_service:
+        title: access service
+        description: A data service that gives access to the distribution of the dataset.
+        range: DataService
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:accessService
+          source_sheet: Distribution
+          source_row: '2'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: dcat:DataService
+          conceptual_range_curie: dcat:DataService
+          usage_note: This property links the distribution class to the corresponding data service(s).
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP NL
+          ckan_field: resource:access_services
+          source_links: '{"Property URI": {"location": "Property:distribution_access_service", "target": "https://www.w3.org/TR/vocab-dcat/",
+            "text": "dcat:accessService"}}'
+        inlined: true
+        slot_uri: http://www.w3.org/ns/dcat#accessService
+      dcat_access_url:
+        title: access URL
+        description: A URL of the resource that gives access to a distribution of the dataset. E.g., landing page,
+          feed, SPARQL endpoint.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:accessURL
+          source_sheet: Distribution
+          source_row: '3'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: Add a link that points to where the dataset can be found. If it’s hosted in a Data Repository,
+            include the link to its entry. For datasets not in a repository (like registries), but still available
+            for secondary use, provide a link to an access request form or a webpage with instructions for accessing
+            the data.
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP NL
+          ckan_field: resource:access_url
+          source_links: '{"Property URI": {"location": "Property:distribution_accessurl", "target": "https://www.w3.org/TR/vocab-dcat/",
+            "text": "dcat:accessURL"}}'
+        slot_uri: http://www.w3.org/ns/dcat#accessURL
+      dcatap_availability:
+        title: availability
+        description: An indication of how long it is planned to keep the Distribution of the Dataset available.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcatap:availability
+          source_sheet: Distribution
+          source_row: '5'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: To indicate the planned availability of the Distribution, the EU planned-availability controlled
+            vocabulary MUST be used.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        slot_uri: http://data.europa.eu/r5r/availability
+      dcat_byte_size:
+        title: byte size
+        description: The size of a distribution in bytes.
+        range: nonnegative_integer
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:byteSize
+          source_sheet: Distribution
+          source_row: '6'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:nonNegativeInteger
+          conceptual_range_curie: xsd:nonNegativeInteger
+          usage_note: Describes the size of the distribution (the actual file) in bytes, and is therefore expressed
+            as a non-negative integer. If the actual size is not known, it can be estimated.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:size
+        slot_uri: http://www.w3.org/ns/dcat#byteSize
+      spdx_checksum:
+        title: checksum
+        description: The checksum property provides a mechanism that can be used to verify that the contents of
+          a file or package have not changed.
+        range: Checksum
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: spdx:checksum
+          source_sheet: Distribution
+          source_row: '7'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: spdx:Checksum
+          conceptual_range_curie: spdx:Checksum
+          usage_note: The checksum is related to the downloadURL. This property makes use of the spdx:Checksum class,
+            which itself has two properties to indicate the checksum algorithm and checksum value (see Checksum
+            class for further details).
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:hash_algorithm/resource:hash_algorithm
+        inlined: true
+        slot_uri: http://spdx.org/rdf/terms#checksum
+      dcat_compress_format:
+        title: compression format
+        description: The compression format of the distribution in which the data is compressed, e.g., to reduce
+          the size of the downloadable file.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:compressFormat
+          source_sheet: Distribution
+          source_row: '8'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: dct:MediaType (IRI)
+          conceptual_range_curie: dct:MediaType
+          usage_note: It MUST be expressed using a media type as defined in the official register of media types
+            managed by IANA.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:compress_format
+        slot_uri: http://www.w3.org/ns/dcat#compressFormat
+      dcat_download_url:
+        title: download URL
+        description: The URL of the downloadable file in a given format. E.g., CSV file or RDF file. The format
+          is indicated by the distribution's dcterms:format and/or dcat:mediaType.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:downloadURL
+          source_sheet: Distribution
+          source_row: '11'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: If the dataset is openly accessible and available in a repository, you can directly include
+            a link to the downloadable file here.
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP NL
+          ckan_field: resource:download_url
+        slot_uri: http://www.w3.org/ns/dcat#downloadURL
+      dcat_media_type:
+        title: media type
+        description: The media type of the distribution as defined by IANA.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:mediaType
+          source_sheet: Distribution
+          source_row: '16'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: dct:MediaType (IRI)
+          conceptual_range_curie: dct:MediaType
+          usage_note: 'Use the specified vocabularies, prioritising IANA media types whenever possible. If unavailable,
+            consider other ontologies, such as ZonMw generic terms, to describe the format.
+
+            Example: https://www.iana.org/assignments/media-types/text/csv (for csv)
+
+            If IANA media types do not sufficiently describe the format, use "format" to describe it in more detail.'
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:mimetype
+          source_links: '{"Usage note": {"display": "These should follow the specific vocabularies allowed. Use
+            IANA media types where possible._x000a_https://www.iana.org/assignments/media-types/text/csv _x000a__x000a_If
+            you can''t find it we reccomend using other ontologies like the ZonMw generic terms._x000a_(for example,
+            use this to describe a CSV file)  ", "target": "https://www.iana.org/assignments/media-types/text/csv%20%20(for%20example,%20use%20this%20to%20describe%20a%20CSV%20file)",
+            "text": "Use the specified vocabularies, prioritising IANA media types whenever possible. If unavailable,
+            consider other ontologies, such as ZonMw generic terms, to describe the format.\nExample: https://www.iana.org/assignments/media-types/text/csv
+            (for csv)\nIf IANA media types do not sufficiently describe the format, use \"format\" to describe it
+            in more detail."}}'
+        slot_uri: http://www.w3.org/ns/dcat#mediaType
+      dcat_package_format:
+        title: packaging format
+        description: The package format of the distribution in which one or more data files are grouped together,
+          e.g., to enable a set of related files to be downloaded together.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:packageFormat
+          source_sheet: Distribution
+          source_row: '18'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: dct:MediaType (IRI)
+          conceptual_range_curie: dct:MediaType
+          usage_note: 'It SHOULD be expressed using a media type as defined in the official register of media types
+            managed by IANA. '
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:package_format
+        slot_uri: http://www.w3.org/ns/dcat#packageFormat
+    slots:
+    - dcatap_applicable_legislation
+    - dct_description
+    - foaf_page
+    - dct_format
+    - dct_language
+    - dct_license
+    - dct_conforms_to
+    - dct_modified
+    - dct_issued
+    - healthdcatap_retention_period
+    - dct_rights
+    - adms_status
+    - dcat_temporal_resolution
+    - dct_title
+    slot_usage:
+      dcatap_applicable_legislation:
+        title: applicable legislation
+        description: The legislation that is applicable to this resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcatap:applicableLegislation
+          source_sheet: Distribution
+          source_row: '4'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: eli:LegalResource (IRI)
+          conceptual_range_curie: eli:LegalResource
+          usage_note: The legislation that mandates the creation or management of the Distribution.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+          ckan_field: custom:applicable_legislation
+      dct_description:
+        title: description
+        description: An account of the resource.
+        range: rdf_literal
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:description
+          source_sheet: Distribution
+          source_row: '9'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: Provide specific details about the distribution here, complementing the description of the
+            related Dataset. This field can be repeated for different language versions of the description.
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:description
+      foaf_page:
+        title: documentation
+        description: A homepage for some thing.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: foaf:page
+          source_sheet: Distribution
+          source_row: '10'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: foaf:Document (IRI)
+          conceptual_range_curie: foaf:Document
+          usage_note: This page can contain additional information about the distribution.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:documentation
+      dct_format:
+        title: format
+        description: The file format, physical medium, or dimensions of the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:format
+          source_sheet: Distribution
+          source_row: '12'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: dct:MediaTypeOrExtent (IRI)
+          conceptual_range_curie: dct:MediaTypeOrExtent
+          usage_note: This property can be used to describe a media format in more detail than "media type" (using
+            IANA media type) when needed. Instances of this property should use a URL from the File Type vocabulary.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:format
+      dct_language:
+        title: language
+        description: A language of the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:language
+          source_sheet: Distribution
+          source_row: '13'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:LinguisticSystem (IRI)
+          conceptual_range_curie: dct:LinguisticSystem
+          usage_note: 'Indicates the natural language used in the Distribution, using a value from the EU controlled
+            vocabulary. Not all distributions necessarily have a language; for example, those containing imaging
+            data may not.
+
+            Note that here the Health-RI model diverges from DCAT-AP NL, which allows a maximum of 1 language per
+            Distribution. The Health-RI model allows multiple languages in the same Distribution.'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:language
+      dct_license:
+        title: licence
+        description: A legal document giving official permission to do something with the resource.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:license
+          source_sheet: Distribution
+          source_row: '14'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: dct:LicenseDocument (IRI)
+          conceptual_range_curie: dct:LicenseDocument
+          usage_note: For public data, use a Creative Commons (CC) licence (see Geonovum options in the Controlled
+            Vocabulary column). For most National Health Data Catalogue distributions, where data is not public,
+            use the 'not open' licence from Geonovum and specify data reuse agreements in the dct:rights property.
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP NL
+          ckan_field: resource:license
+          source_links: '{"Property URI": {"location": "terms-license", "target": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/",
+            "text": "dct:license"}}'
+      dct_conforms_to:
+        title: linked schemas
+        description: An established standard to which the described resource conforms.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:conformsTo
+          source_sheet: Distribution
+          source_row: '15'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:Standard (IRI)
+          conceptual_range_curie: dct:Standard
+          usage_note: 'This property SHOULD be used to indicate the model, schema, ontology, view or profile that
+            this representation of a dataset conforms to, in a machine-readable form. This is (generally) a complementary
+            concern to the media-type or format. Use a reference to the official publication of the respective schema. '
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:conforms_to
+      dct_modified:
+        title: modification date
+        description: Date on which the resource was changed.
+        range: datetime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:modified
+          source_sheet: Distribution
+          source_row: '17'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:dateTime
+          conceptual_range_curie: xsd:dateTime
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:modified
+      dct_issued:
+        title: release date
+        description: Date of formal issuance of the resource.
+        range: datetime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:issued
+          source_sheet: Distribution
+          source_row: '19'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:dateTime
+          conceptual_range_curie: xsd:dateTime
+          usage_note: The date the dataset distribution was issued.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:issued
+          source_links: '{"Property URI": {"location": "terms-issued", "target": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/",
+            "text": "dct:issued"}}'
+      healthdcatap_retention_period:
+        title: retention period
+        description: A temporal period during which the dataset is available for secondary use.
+        range: PeriodOfTime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: healthdcatap:retentionPeriod
+          source_sheet: Distribution
+          source_row: '20'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: dct:PeriodOfTime
+          conceptual_range_curie: dct:PeriodOfTime
+          usage_note: "Note: This property will be deprecated in the upcoming major release. It is recommended to\
+            \ indicate the planned availability of the distribution with the newly added Distribution.availability\
+            \ property. \n\nUse this property if the Distribution is only available for secondary use for a specific\
+            \ period of time (e.g. due to data protection, contractual, or project constraints).\nThis property\
+            \ makes use of the class dct:PeriodOfTime, in which a start and end date can be provided.\n\nIf the\
+            \ Distribution is available indefinitely, leave the property empty (cardinality is 0..1; it is only\
+            \ meaningful when a retention limit applies).\nIf only a start is known, provide dcat:startDate only\
+            \ (open-ended interval, as allowed by dct:PeriodOfTime).\nIf a limit is known, provide both dcat:startDate\
+            \ and dcat:endDate."
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        inlined: true
+      dct_rights:
+        title: rights
+        description: Information about rights held in and over the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:rights
+          source_sheet: Distribution
+          source_row: '21'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: dct:RightsStatement (IRI)
+          conceptual_range_curie: dct:RightsStatement
+          usage_note: 'A statement that concerns all rights not addressed in the Licence or Access rights fields.
+            For data that is not open (as specified in the dct:license property), further agreements regarding data
+            reuse (e.g. Data Transfer Agreement, DTA) should be stated in this property.
+
+            The rights statement should be a free-text statement placed at a web-accessible location such that the
+            value of this property is the IRI pointing to that statement.'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:rights
+          source_links: '{"Property URI": {"location": "terms-rights", "target": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/",
+            "text": "dct:rights"}}'
+      adms_status:
+        title: status
+        description: The status of the Asset in the context of a particular workflow process.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: adms:status
+          source_sheet: Distribution
+          source_row: '22'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: 'It MUST take one of the following values from the provided controlled vocabulary: Completed,
+            Deprecated, Under Development or Withdrawn.'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:status
+      dcat_temporal_resolution:
+        title: temporal resolution
+        description: Minimum time period resolvable in the dataset.
+        range: xml_duration
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:temporalResolution
+          source_sheet: Distribution
+          source_row: '23'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:duration
+          conceptual_range_curie: xsd:duration
+          usage_note: 'If applicable, this property indicates the minimum time period resolvable in the dataset
+            distribution, expressed in xsd:duration format (for more information, see: https://www.w3schools.com/xml/schema_dtypes_date.asp).'
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          source_links: '{"Property URI": {"location": "Property:dataset_temporal_resolution", "target": "https://www.w3.org/TR/vocab-dcat/",
+            "text": "dcat:temporalResolution"}}'
+      dct_title:
+        title: title
+        description: A name given to the resource.
+        range: rdf_literal
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:title
+          source_sheet: Distribution
+          source_row: '24'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: A title given to the distribution, e.g. Data Access Request for the Healthy Brain Study
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP v3
+          ckan_field: resource:name
+  DataService:
+    class_uri: dcat:DataService
+    title: DataService
+    annotations:
+      sheet_name: DataService
+      source_class_uri: hrishapes:DataService
+    slots:
+    - dct_access_rights
+    - dcatap_applicable_legislation
+    - dct_conforms_to
+    - dcat_contact_point
+    - dct_creator
+    - dct_rights
+    - dct_description
+    - dct_format
+    - dct_identifier
+    - dcat_keyword
+    - dcat_landing_page
+    - dct_language
+    - dct_license
+    - dct_modified
+    - adms_identifier
+    - dct_publisher
+    - dcat_theme
+    - dct_title
+    slot_usage:
+      dct_access_rights:
+        title: access rights
+        description: Information about who can access the resource or an indication of its security status.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:accessRights
+          source_sheet: DataService
+          source_row: '2'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: dct:RightsStatement (IRI)
+          conceptual_range_curie: dct:RightsStatement
+          usage_note: Information that indicates whether the Data Service is publicly accessible, has access restrictions
+            or is not public. This property must take one of the predefined values listed in the Access Rights Named
+            Authority List provided by the Publications Office.
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+          ckan_field: access_service:access_rights
+      dcatap_applicable_legislation:
+        title: applicable legislation
+        description: The legislation that is applicable to this resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcatap:applicableLegislation
+          source_sheet: DataService
+          source_row: '3'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: eli:LegalResource (IRI)
+          conceptual_range_curie: eli:LegalResource
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+      dct_conforms_to:
+        title: application profile
+        description: An established standard to which the described resource conforms.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:conformsTo
+          source_sheet: DataService
+          source_row: '4'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:Standard (IRI)
+          conceptual_range_curie: dct:Standard
+          usage_note: The standards referred to here SHOULD describe the Data Service and not the data it serves.
+            The latter is provided by the dataset with which this Data Service is connected. For instance, the data
+            service adheres to the OGC WFS API standard, while the associated dataset adheres to the INSPIRE Address
+            data model.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+          source_links: '{"Usage note": {"display": "The standards referred here SHOULD describe the Data Service
+            and not the data it serves. The latter is provided by the dataset with which this Data Service is connected.
+            For instance the data service adheres to the OGC WFS API standard, while the associated dataset adheres
+            to the INSPIRE Address data model.", "target": "https://knowledge-base.inspire.ec.europa.eu/index_en",
+            "text": "The standards referred to here SHOULD describe the Data Service and not the data it serves.
+            The latter is provided by the dataset with which this Data Service is connected. For instance, the data
+            service adheres to the OGC WFS API standard, while the associated dataset adheres to the INSPIRE Address
+            data model."}}'
+      dcat_contact_point:
+        title: contact point
+        description: Relevant contact information for the catalogued resource.
+        range: Kind
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:contactPoint
+          source_sheet: DataService
+          source_row: '5'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: vcard:Kind
+          conceptual_range_curie: vcard:Kind
+          usage_note: 'This property points to a contact point that can answer questions about the dataset. Details
+            on how to describe these are provided under the vcard:Kind class.
+
+            Whenever possible, use general contact information (for example, from a department) instead of the contact
+            information of an individual.'
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+        inlined: true
+      dct_creator:
+        title: creator
+        description: An entity responsible for making the resource.
+        range: Agent
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:creator
+          source_sheet: DataService
+          source_row: '6'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: foaf:Agent
+          conceptual_range_curie: foaf:Agent
+          usage_note: 'Note: This property will be deprecated in the next major release.
+
+            The creator is the entity responsible for making the resource. According to Dutch databank and copyright
+            law, this is in most cases the organisation/employer bearing investment risk, instead of an individual
+            (e.g. an individual researcher). Therefore, in many cases, this might be the same Agent as the dct:publisher.'
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+        inlined: true
+        inlined_as_list: true
+      dct_rights:
+        title: rights
+        description: Information about rights held in and over the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:rights
+          source_sheet: DataService
+          source_row: '7'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:RightsStatement (IRI)
+          conceptual_range_curie: dct:RightsStatement
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+      dct_description:
+        title: description
+        description: An account of the resource.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:description
+          source_sheet: DataService
+          source_row: '8'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'Briefly describe the data service provided. You can repeat this description in multiple languages.
+            Example: A data service that provides API access to real-time electrocardiogram (ECG) monitoring data
+            for clinical research applications.'
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+          ckan_field: access_service:description
+      dct_format:
+        title: format
+        description: The file format, physical medium, or dimensions of the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:format
+          source_sheet: DataService
+          source_row: '11'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:MediaTypeOrExtent (IRI)
+          conceptual_range_curie: dct:MediaTypeOrExtent
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+      dct_identifier:
+        title: identifier
+        description: An unambiguous reference to the resource within a given context.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:identifier
+          source_sheet: DataService
+          source_row: '13'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: Provide a unique identifier for the data service. This could be a globally unique and persistent
+            identifier, such as a DOI, URN, or UUID. If no persistent identifier is available, you may use the accessURL
+            or endpointURL as the identifier, provided it is stable and unique to the service.
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+      dcat_keyword:
+        title: keyword
+        description: A keyword or tag describing the resource.
+        range: rdf_literal
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:keyword
+          source_sheet: DataService
+          source_row: '14'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+      dcat_landing_page:
+        title: landing page
+        description: A Web page that can be navigated to in a Web browser to gain access to the catalogue, a dataset,
+          its distributions and/or additional information.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:landingPage
+          source_sheet: DataService
+          source_row: '15'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: foaf:Document (IRI)
+          conceptual_range_curie: foaf:Document
+          usage_note: It is intended to point to a landing page at the original data service provider, not to a
+            page on a third-party site, such as an aggregator.
+          modelling_history: new
+          constraint_source: DCAT-AP v3
+      dct_language:
+        title: language
+        description: A language of the resource.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dct:language
+          source_sheet: DataService
+          source_row: '16'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dct:LinguisticSystem (IRI)
+          conceptual_range_curie: dct:LinguisticSystem
+          usage_note: Indicates the natural language used in the data service, indicated with a value from the EU
+            controlled vocabulary.
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+      dct_license:
+        title: licence
+        description: A legal document giving official permission to do something with the resource.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:license
+          source_sheet: DataService
+          source_row: '17'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: dct:LicenseDocument (IRI)
+          conceptual_range_curie: dct:LicenseDocument
+          usage_note: For public data, use a Creative Commons (CC) licence (see Geonovum options in the Controlled
+            Vocabulary column). For most National Health Data Catalogue data services, where data is not public,
+            use the 'not open' licence from Geonovum and specify data reuse agreements in the dct:rights property.
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+          ckan_field: access_service:license
+      dct_modified:
+        title: modification date
+        description: Date on which the resource was changed.
+        range: datetime
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:modified
+          source_sheet: DataService
+          source_row: '18'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: xsd:dateTime
+          conceptual_range_curie: xsd:dateTime
+          usage_note: This property indicates the date of the last changes to the Data Service, not the metadata
+            record. An absent value may mean the resource hasn't changed since publication, the modification date
+            is unknown, or the resource is continuously updated.
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+      adms_identifier:
+        title: other identifier
+        description: Links a resource to an adms:Identifier class.
+        range: Identifier
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: adms:identifier
+          source_sheet: DataService
+          source_row: '19'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: adms:Identifier
+          conceptual_range_curie: adms:Identifier
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+        inlined: true
+        inlined_as_list: true
+      dct_publisher:
+        title: publisher
+        description: An entity responsible for making the resource available.
+        range: Agent
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dct:publisher
+          source_sheet: DataService
+          source_row: '20'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: foaf:Agent
+          conceptual_range_curie: foaf:Agent
+          usage_note: The organisation or individual responsible for making the data service available. In the context
+            of data services, the publisher is typically the organisation that manages or provides access to the
+            service. For details, see the class Agent.
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+        inlined: true
+      dcat_theme:
+        title: theme
+        description: A main category of the resource. A resource can have multiple themes.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dcat:theme
+          source_sheet: DataService
+          source_row: '22'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          usage_note: This property should use a controlled vocabulary. In the Health Data Catalogue, most data
+            services will use NAL:data-theme 'HEAL', but additional values from the same vocabulary are allowed.
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+          source_links: '{"SHACL_default_value": {"target": "http://publications.europa.eu/resource/authority/data-theme/HEAL",
+            "text": "http://publications.europa.eu/resource/authority/data-theme/HEAL"}}'
+      dct_title:
+        title: title
+        description: A name given to the resource.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:title
+          source_sheet: DataService
+          source_row: '23'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'Provide a unique title for your data service, which can be repeated in multiple languages.
+            Example: Patient counts per available diagnosis.'
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+          ckan_field: access_service:title
+    attributes:
+      dcat_endpoint_description:
+        title: endpoint description
+        description: A description of the services available via the endpoints, including their operations, parameters,
+          etc.
+        range: uri
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:endpointDescription
+          source_sheet: DataService
+          source_row: '9'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: Provides technical documentation that explains how to access and interact with the data service’s
+            endpoint.
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP NL
+          ckan_field: access_service:endpoint_description
+        slot_uri: http://www.w3.org/ns/dcat#endpointDescription
+      dcat_endpoint_url:
+        title: endpoint URL
+        description: The root location or primary endpoint of the service (a Web-resolvable IRI).
+        range: uri
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: dcat:endpointURL
+          source_sheet: DataService
+          source_row: '10'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: Provide the URL of the endpoint that users can interact with to access the data service. This
+            should be a direct link to the service's endpoint, such as an API URL, SPARQL endpoint, or similar.
+          modelling_history: Adapted from v1
+          constraint_source: DCAT-AP NL
+          ckan_field: access_service:endpoint_url
+        slot_uri: http://www.w3.org/ns/dcat#endpointURL
+      dcatap_hvd_category:
+        title: HVD Category
+        description: A data category defined in the High Value Dataset Implementing Regulation.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcatap:hvdCategory
+          source_sheet: DataService
+          source_row: '12'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: skos:Concept (IRI)
+          conceptual_range_curie: skos:Concept
+          modelling_history: new
+          constraint_source: DCAT-AP NL
+        slot_uri: http://data.europa.eu/r5r/hvdCategory
+      dcat_serves_dataset:
+        title: serves dataset
+        description: A collection of data that this data service can distribute.
+        range: Dataset
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:servesDataset
+          source_sheet: DataService
+          source_row: '21'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: dcat:Dataset
+          conceptual_range_curie: dcat:Dataset
+          usage_note: This property connects the Data Service class to its corresponding dataset(s), ensuring every
+            data service links to at least one dcat:Dataset. While essential for metadata implementation teams on
+            each node, it’s less relevant for researchers to collect.
+          modelling_history: Identical to v1
+          constraint_source: DCAT-AP v3
+          ckan_field: access_service:serves_dataset
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/dcat#servesDataset

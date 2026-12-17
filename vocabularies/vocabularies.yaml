@@ -1,0 +1,1079 @@
+schema_version: 1.0.0
+baseline_commit: a0643906a3f6f234d0fad6f39b44069b6edce91c
+scope: full
+entries:
+  Dataset:
+    dct:accessRights:
+      mode: enforced_sh_in
+      workbook_text: http://publications.europa.eu/resource/authority/access-right
+      sources:
+      - label: http://publications.europa.eu/resource/authority/access-right
+        url: http://publications.europa.eu/resource/authority/access-right
+      instructions:
+      - class_label: Dataset
+        property_label: access rights
+        property_curie: dct:accessRights
+        vocabulary: http://publications.europa.eu/resource/authority/access-right
+        description: 'The EU authority table, containing values for access rights of the Dataset. You can choose
+          between the values PUBLIC, NON_PUBLIC and RESTRICTED, even though in the vocabulary itself more values
+          are included. Depending on the value that is choosed here, one of the three different versions of HealthDCAT-AP
+          will be used. '
+        example: http://publications.europa.eu/resource/authority/access-right/PUBLIC
+        rdf_example: <http://example.healthdata.nl/set/dataset> dct:accessRights                <http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/access-right
+        row: 2
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/access-right
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/access-right
+      guidance_status: listed
+      reconciliation_note: Workbook usage note and instruction row 2 require exactly the three listed alternatives;
+        the main and tag dictionaries and committed sh:in agree on PUBLIC, RESTRICTED, NON_PUBLIC. Excel URIEditor
+        is overridden by EnumSelectEditor.
+      values:
+      - http://publications.europa.eu/resource/authority/access-right/PUBLIC
+      - http://publications.europa.eu/resource/authority/access-right/RESTRICTED
+      - http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC
+      editor_override: dash:EnumSelectEditor
+    hri:anatomicalLocationCovered:
+      mode: enforced_uri_pattern
+      workbook_text: NA
+      sources:
+      - label: http://snomed.info/id/91723000
+        url: http://snomed.info/id/91723000
+      instructions:
+      - class_label: Dataset
+        property_label: anatomical location covered
+        property_curie: hri:anatomicalLocationCovered
+        vocabulary: Children of http://snomed.info/id/91723000
+        description: Select the relevant anatomical structure from SNOMED CT. Multiple anatomical locations can
+          be provided.
+        example: http://snomed.info/id/39607008
+        rdf_example: <http://example.healthdata.nl/set/dataset> hri:anatomicalLocationCovered                <http://snomed.info/id/39607008>.
+        alternative_view: null
+        row: 3
+        hyperlinks:
+          vocabulary: http://snomed.info/id/91723000
+          example: http://snomed.info/id/39607008
+      guidance_status: listed
+      reconciliation_note: Instructions require descendants of SNOMED CT 91723000; identifier-format regex cannot
+        enforce descendant membership. Workbook vocabulary cell is NA.
+      pattern: ^http://snomed\.info/id/[0-9]{6,18}$
+    healthdcatap:hasCodeValues:
+      mode: recommended_external
+      workbook_text: NA
+      sources: []
+      instructions: []
+      guidance_status: no_prescribed_vocabulary
+    healthdcatap:hasCodingSystem:
+      mode: recommended_external
+      workbook_text: NA
+      sources: []
+      instructions: []
+      guidance_status: no_prescribed_vocabulary
+    dct:conformsTo:
+      mode: recommended_external
+      workbook_text: NA
+      sources: []
+      instructions: []
+      guidance_status: no_prescribed_vocabulary
+    edam:has_topic:
+      mode: value_list_tsv
+      workbook_text: NA
+      sources: []
+      instructions: []
+      guidance_status: listed
+      reconciliation_note: Usage note directs users to Core/ValueLists/edam-has-topic.tsv; no explicit vocabulary
+        field, instruction row, mapping, enum or regex.
+      tsv:
+        path: Formalisation(shacl)/Core/ValueLists/edam-has-topic.tsv
+        git_blob_sha: 1131b0410a71fc98d140820ea9fdadb16cad9ec9
+        sha256: b240b8b3845a726588c429cb2d625bca636b0e86627a303fa230d64e1a79079b
+        data_rows: 9
+        columns:
+        - iri
+        - label
+        - source_vocabulary
+    dct:accrualPeriodicity:
+      mode: recommended_external
+      workbook_text: http://publications.europa.eu/resource/authority/frequency
+      sources:
+      - label: http://publications.europa.eu/resource/authority/frequency
+        url: http://publications.europa.eu/resource/authority/frequency
+      instructions:
+      - class_label: Dataset
+        property_label: frequency
+        property_curie: dct:accrualPeriodicity
+        vocabulary: http://publications.europa.eu/resource/authority/frequency
+        description: EU authority table, containing possible values to use in order to describe the frequency at
+          which the dataset is updated.
+        example: http://publications.europa.eu/resource/authority/frequency/WEEKLY
+        rdf_example: <http://example.healthdata.nl/set/dataset> dct:accrualPeriodicity              <http://publications.europa.eu/resource/authority/frequency/WEEKLY>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/frequency
+        row: 4
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/frequency
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/frequency
+      guidance_status: listed
+    dct:spatial:
+      mode: recommended_external
+      workbook_text: EU Vocabularies Continents Named Authority List
+      sources:
+      - label: EU Vocabularies Continents Named Authority List
+        url: http://publications.europa.eu/resource/authority/continent
+      - label: EU Vocabularies Countries Named Authority List
+        url: http://publications.europa.eu/resource/authority/country
+      - label: EU Vocabularies Places Named Authority List
+        url: http://publications.europa.eu/resource/authority/place
+      - label: GeoNames
+        url: http://sws.geonames.org/
+      - label: https://vocabs.cbs.nl/nl/
+        url: https://vocabs.cbs.nl/nl/
+      instructions:
+      - class_label: Dataset
+        property_label: geographical coverage
+        property_curie: dct:spatial
+        vocabulary: 'http://publications.europa.eu/resource/authority/continent
+
+          http://publications.europa.eu/resource/authority/country
+
+          http://publications.europa.eu/resource/authority/place
+
+          http://sws.geonames.org/
+
+          https://vocabs.cbs.nl/nl/
+
+          '
+        description: 'For this property you can use controlled vocabularies depending on which best represents your
+          dataset. The EU provides three relevant authority tables - for continent, country, and place, with country
+          codes aligned to ISO standards where applicable. Your choice depends on the granularity of the geographical
+          coverage: for example, if your dataset covers the entire Netherlands, you can use http://publications.europa.eu/resource/authority/country/NLD
+          from the Country authority table, while for a specific city you should check the Place authority table.
+          Since the Place table has limited coverage, you can also use Geonames, a widely used geographical database
+          with global coverage, or CBS vocabularies, which focus on places in the Netherlands. In general, prefer
+          EU authority URIs first, then Geonames, and finally national vocabularies for finer-grained locations.'
+        example: 'Example for Dataset covering the Netherlands: http://publications.europa.eu/resource/authority/country/NLD;
+
+          Example for Dataset covering Utrecht:
+
+          https://sws.geonames.org/2745912/'
+        rdf_example: <http://example.healthdata.nl/set/dataset> dct:spatial     <http://publications.europa.eu/resource/authority/country/NLD>.
+        alternative_view: 'https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/continent
+
+
+          https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/country
+
+
+          https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/place'
+        row: 5
+      guidance_status: listed
+    hri:healthConditionOfInterest:
+      mode: enforced_uri_pattern
+      workbook_text: NA
+      sources: []
+      instructions: []
+      guidance_status: listed
+      reconciliation_note: Usage note limits to disease/disorder/clinical condition concepts in the specified terminologies;
+        regex validates URI format, not concept membership or semantic category; instructions missing.
+      pattern: ^(http://snomed[.]info/id/[0-9]+|http://id[.]who[.]int/icd/entity/[0-9]+|http://id[.]who[.]int/icd/release/10/([0-9]{4}/)?[A-Za-z0-9][A-Za-z0-9.-]*|http://id[.]who[.]int/icd/release/11/.+|http://www[.]orpha[.]net/ORDO/Orphanet_[0-9]+)$
+    healthdcatap:healthTheme:
+      mode: recommended_external
+      workbook_text: NA
+      sources: []
+      instructions: []
+      guidance_status: no_prescribed_vocabulary
+    dct:language:
+      mode: recommended_external
+      workbook_text: http://publications.europa.eu/resource/authority/language
+      sources:
+      - label: http://publications.europa.eu/resource/authority/language
+        url: http://publications.europa.eu/resource/authority/language
+      instructions:
+      - class_label: Dataset
+        property_label: language
+        property_curie: dct:language
+        vocabulary: http://publications.europa.eu/resource/authority/language
+        description: Choose the language of the dataset in the EU authority table.
+        example: http://publications.europa.eu/resource/authority/language/NDL
+        rdf_example: <http://example.healthdata.nl/set/dataset> dct:language <http://publications.europa.eu/resource/authority/language/NDL>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/language
+        row: 6
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/language
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/language
+      guidance_status: listed
+    dpv:hasLegalBasis:
+      mode: recommended_external
+      workbook_text: https://w3c.github.io/dpv/2.0/dpv/modules/legal_basis.html#vocab-legal-basis
+      sources:
+      - label: https://w3c.github.io/dpv/2.0/dpv/modules/legal_basis.html#vocab-legal-basis
+        url: https://w3c.github.io/dpv/2.0/dpv/modules/legal_basis.html
+      - label: https://w3c.github.io/dpv/2.0/dpv/modules/legal_basis.html#vocab-legal-basis
+        url: https://w3c.github.io/dpv/2.0/dpv/modules/legal_basis.html#vocab-legal-basis
+      instructions:
+      - class_label: Dataset
+        property_label: legal basis
+        property_curie: dpv:hasLegalBasis
+        vocabulary: https://w3c.github.io/dpv/2.0/dpv/modules/legal_basis.html#vocab-legal-basis
+        description: You can select one of the subclasses of dpv:LegalBasis to describe the legal basis for processing
+          your dataset. All possible options are defined in the DPV ontology, including Consent, Contract, LegalObligation,
+          LegitimateInterest, VitalInterest, etc. Some of these have further subclasses for more precise specification;
+          for example, Consent can be specialized as InformedConsent → ExpressedConsent → ExplicitlyExpressedConsent.
+          Choose the term that best reflects the legal basis applicable to your dataset.
+        example: https://w3id.org/dpv#DataTransferLegalBasis
+        rdf_example: <http://example.healthdata.nl/set/dataset> dpv:hasLegalBasis            <https://w3id.org/dpv#DataTransferLegalBasis>.
+        alternative_view: null
+        row: 7
+        hyperlinks:
+          vocabulary: https://w3c.github.io/dpv/2.0/dpv/modules/legal_basis.html
+      guidance_status: listed
+    schema:measurementTechnique:
+      mode: value_list_tsv
+      workbook_text: NA
+      sources: []
+      instructions: []
+      guidance_status: listed
+      reconciliation_note: Usage note directs users to Core/ValueLists/schema-measurement-technique.tsv; no explicit
+        vocabulary field, instruction row, mapping, enum or regex.
+      tsv:
+        path: Formalisation(shacl)/Core/ValueLists/schema-measurement-technique.tsv
+        git_blob_sha: dbce3c52bc3a2043e6573c1943a014bef1d6a6e4
+        sha256: f7b82a1f2b83e2f0491d5723d24d9a52d8ef4c3cffab7fc3335cbcdf6c216c31
+        data_rows: 27
+        columns:
+        - iri
+        - label
+        - source_vocabulary
+    dpv:hasPersonalData:
+      mode: recommended_external
+      workbook_text: https://w3c.github.io/dpv/2.0/pd/
+      sources:
+      - label: https://w3c.github.io/dpv/2.0/pd/
+        url: https://w3c.github.io/dpv/2.0/pd/
+      instructions:
+      - class_label: Dataset
+        property_label: personal data
+        property_curie: dpv:hasPersonalData
+        vocabulary: https://w3c.github.io/dpv/2.0/pd/
+        description: For this propery, you should specify the type(s) of personal data that your dataset contains
+          or processes. These types are defined in the DPV ontology and include classes such as dpv:Age, dpv:BirthDate
+          and dpv:Gender. Choose the classes that describe personal data inside your Dataset.
+        example: https://w3id.org/dpv/pd#Age
+        rdf_example: <http://example.healthdata.nl/set/dataset> dpv:hasPersonalData      <https://w3id.org/dpv/pd#Age>,
+          <https://w3c.github.io/dpv/2.0/pd/#BirthDate>, <https://w3c.github.io/dpv/2.0/pd/#Gender>.
+        alternative_view: null
+        row: 8
+        hyperlinks:
+          vocabulary: https://w3c.github.io/dpv/2.0/pd/
+      guidance_status: listed
+    dpv:hasPurpose:
+      mode: recommended_external
+      workbook_text: https://w3c.github.io/dpv/2.1/dpv/#vocab-purposes
+      sources:
+      - label: https://w3c.github.io/dpv/2.1/dpv/#vocab-purposes
+        url: https://w3c.github.io/dpv/2.1/dpv/
+      - label: https://w3c.github.io/dpv/2.1/dpv/#vocab-purposes
+        url: https://w3c.github.io/dpv/2.1/dpv/#vocab-purposes
+      instructions:
+      - class_label: Dataset
+        property_label: purpose
+        property_curie: dpv:hasPurpose
+        vocabulary: https://w3c.github.io/dpv/2.1/dpv/#vocab-purposes
+        description: 'Choose the purposes that describe your Dataset from the DPV Purposes, which include classes
+          such as dpv:PublicBenefit, dpv:CommercialPurpose, dpv:Marketing, and dpv:NonCommercialPurpose. '
+        example: https://w3id.org/dpv#NonCommercialPurpose
+        rdf_example: <http://example.healthdata.nl/set/dataset> dpv:hasPurpose <https://w3id.org/dpv#NonCommercialPurpose>.
+        alternative_view: null
+        row: 9
+        hyperlinks:
+          vocabulary: https://w3c.github.io/dpv/2.1/dpv/
+      guidance_status: listed
+    prov:qualifiedAttribution:
+      mode: recommended_external
+      workbook_text: NA
+      sources: []
+      instructions: []
+      guidance_status: no_prescribed_vocabulary
+      reconciliation_note: Indirect controlled vocabulary reference belongs to Attribution/dcat:hadRole, not a direct
+        enum on this property.
+    dcat:qualifiedRelation:
+      mode: recommended_external
+      workbook_text: NA
+      sources: []
+      instructions: []
+      guidance_status: no_prescribed_vocabulary
+      reconciliation_note: Indirect vocabulary reference belongs to Relationship/dcat:hadRole, not a direct enum
+        on this property.
+    adms:status:
+      mode: recommended_external
+      workbook_text: https://publications.europa.eu/resource/authority/dataset-status
+      sources:
+      - label: https://publications.europa.eu/resource/authority/dataset-status
+        url: https://publications.europa.eu/resource/authority/dataset-status
+      instructions:
+      - class_label: Dataset
+        property_label: status
+        property_curie: adms:status
+        vocabulary: https://publications.europa.eu/resource/authority/dataset-status
+        description: Choose the status of the dataset in the EU authority table.
+        example: http://publications.europa.eu/resource/authority/dataset-status/COMPLETED
+        rdf_example: <http://example.healthdata.nl/set/dataset> adms:status <http://publications.europa.eu/resource/authority/dataset-status/COMPLETED>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/dataset-status
+        row: 10
+        hyperlinks:
+          vocabulary: https://publications.europa.eu/resource/authority/dataset-status
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/dataset-status
+      guidance_status: listed
+    dcat:theme:
+      mode: recommended_external
+      workbook_text: Dataset Theme Vocabulary
+      sources:
+      - label: Dataset Theme Vocabulary
+        url: http://publications.europa.eu/resource/authority/data-theme
+      instructions:
+      - class_label: Dataset
+        property_label: theme
+        property_curie: dcat:theme
+        vocabulary: http://publications.europa.eu/resource/authority/data-theme
+        description: Choose the theme(s) of the dataset in the EU authority table. In the Health Data Catalogue,
+          all datasets will use the theme 'HEAL' (http://publications.europa.eu/resource/authority/data-theme/HEAL),
+          but additional values from the same vocabulary are allowed.
+        example: http://publications.europa.eu/resource/authority/data-theme/HEAL
+        rdf_example: <http://example.healthdata.nl/set/dataset> dcat:theme <http://publications.europa.eu/resource/authority/data-theme/HEAL>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/data-theme
+        row: 11
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/data-theme
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/data-theme
+      guidance_status: listed
+      reconciliation_note: Usage note and instructions say HEAL is required in the Health Data Catalogue; sh:defaultValue
+        HEAL is not sh:hasValue and does not enforce inclusion. Other themes allowed.
+      default_value_from_profile: true
+    dct:type:
+      mode: recommended_external
+      workbook_text: Dataset-type authority table
+      sources:
+      - label: Dataset-type authority table
+        url: http://publications.europa.eu/resource/authority/dataset-type
+      instructions:
+      - class_label: Dataset
+        property_label: type
+        property_curie: dct:type
+        vocabulary: http://publications.europa.eu/resource/authority/dataset-type
+        description: Choose the type of the dataset in the EU authority table.
+        example: http://publications.europa.eu/resource/authority/dataset-type/SYNTHETIC_DATA
+        rdf_example: <http://example.healthdata.nl/set/dataset> dct:type <http://publications.europa.eu/resource/authority/dataset-type/SYNTHETIC_DATA>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/dataset-type
+        row: 12
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/dataset-type
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/dataset-type
+      guidance_status: listed
+  Catalog:
+    dct:spatial:
+      mode: recommended_external
+      workbook_text: EU Vocabularies Continents Named Authority List
+      sources:
+      - label: EU Vocabularies Continents Named Authority List
+        url: http://publications.europa.eu/resource/authority/continent
+      - label: EU Vocabularies Countries Named Authority List
+        url: http://publications.europa.eu/resource/authority/country
+      - label: EU Vocabularies Places Named Authority List
+        url: http://publications.europa.eu/resource/authority/place
+      - label: GeoNames
+        url: http://sws.geonames.org/
+      - label: https://vocabs.cbs.nl/nl/
+        url: https://vocabs.cbs.nl/nl/
+      instructions:
+      - class_label: Catalog
+        property_label: geographical coverage
+        property_curie: dct:spatial
+        vocabulary: 'http://publications.europa.eu/resource/authority/continent
+
+          http://publications.europa.eu/resource/authority/country
+
+          http://publications.europa.eu/resource/authority/place
+
+          http://sws.geonames.org/
+
+          https://vocabs.cbs.nl/nl/
+
+          '
+        description: 'For this property you can use controlled vocabularies depending on which best represents your
+          catalogue. The EU provides three relevant authority tables - for continent, country, and place, with country
+          codes aligned to ISO standards where applicable. Your choice depends on the granularity of the geographical
+          coverage: for example, if your catalogue covers the entire Netherlands, you can use http://publications.europa.eu/resource/authority/country/NLD
+          from the Country authority table, while for a specific city you should check the Place authority table.
+          Since the Place table has limited coverage, you can also use Geonames, a widely used geographical database
+          with global coverage, or CBS vocabularies, which focus on places in the Netherlands. In general, prefer
+          EU authority URIs first, then Geonames, and finally national vocabularies for finer-grained locations.'
+        example: 'Example for Catalog covering the Netherlands: http://publications.europa.eu/resource/authority/country/NLD;
+
+          Example for Catalog covering Utrecht:
+
+          https://sws.geonames.org/2745912/'
+        rdf_example: <http://example.healthdata.nl/set/catalog> dct:spatial     <http://publications.europa.eu/resource/authority/country/NLD>.
+        alternative_view: 'https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/continent
+
+
+          https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/country
+
+
+          https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/place'
+        row: 13
+      guidance_status: listed
+    dct:language:
+      mode: recommended_external
+      workbook_text: http://publications.europa.eu/resource/authority/language
+      sources:
+      - label: http://publications.europa.eu/resource/authority/language
+        url: http://publications.europa.eu/resource/authority/language
+      instructions:
+      - class_label: Catalog
+        property_label: language
+        property_curie: dct:language
+        vocabulary: http://publications.europa.eu/resource/authority/language
+        description: Choose the language of the catalog in the EU authority table.
+        example: http://publications.europa.eu/resource/authority/language/NDL
+        rdf_example: <http://example.healthdata.nl/set/catalog> dct:language <http://publications.europa.eu/resource/authority/language/NDL>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/language
+        row: 14
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/language
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/language
+      guidance_status: listed
+    dct:license:
+      mode: recommended_external
+      workbook_text: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+      sources:
+      - label: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+        url: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+      instructions:
+      - class_label: Catalog
+        property_label: licence
+        property_curie: dct:license
+        vocabulary: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+        description: Choose a license that is applicable to your Catalog. You can choose one from the DCAT-AP NL
+          provided list, which uses Creative Commons licenses. If you need help choosing one, it is recommended
+          to use the chooser tool from Creative Commons (https://creativecommons.org/chooser/).
+        example: https://creativecommons.org/licenses/by/4.0/
+        rdf_example: <http://example.healthdata.nl/set/dataset> dct:license <https://creativecommons.org/licenses/by/4.0/>.
+        alternative_view: null
+        row: 15
+        hyperlinks:
+          vocabulary: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+      guidance_status: listed
+    dcat:themeTaxonomy:
+      mode: recommended_external
+      workbook_text: NA
+      sources: []
+      instructions: []
+      guidance_status: no_prescribed_vocabulary
+      reconciliation_note: Usage note requires at least NAL:data-theme; no sh:hasValue or other membership constraint.
+        Vocabulary cell NA and instruction row absent.
+  Agent:
+    dct:spatial:
+      mode: recommended_external
+      workbook_text: https://publications.europa.eu/resource/authority/country
+      sources:
+      - label: https://publications.europa.eu/resource/authority/country
+        url: https://publications.europa.eu/resource/authority/country
+      instructions:
+      - class_label: Agent
+        property_label: country
+        property_curie: dct:spatial
+        vocabulary: https://publications.europa.eu/resource/authority/country
+        description: Choose country of the Catalogue from the EU authority table.
+        example: http://publications.europa.eu/resource/authority/country/NLD
+        rdf_example: <http://example.healthdata.nl/set/agent> dct:spatial <http://publications.europa.eu/resource/authority/country/NLD>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/country
+        row: 16
+        hyperlinks:
+          vocabulary: https://publications.europa.eu/resource/authority/country
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/country
+      guidance_status: listed
+      reconciliation_note: Instruction row 16 says country of Catalogue despite the Agent class/property; workbook
+        note says this property will be deprecated.
+    dct:identifier:
+      mode: recommended_external
+      workbook_text: 'ORCID: https://orcid.org/
+
+        ROR: https://ror.org/
+
+        ISNI: https://isni.org/page/search-database/
+
+        TOOI: https://standaarden.overheid.nl/tooi/waardelijsten/
+
+        Wikidata: https://www.wikidata.org/wiki/Wikidata:Main_Page'
+      sources:
+      - label: https://orcid.org/
+        url: https://orcid.org/
+      - label: https://ror.org/
+        url: https://ror.org/
+      - label: https://isni.org/page/search-database/
+        url: https://isni.org/page/search-database/
+      - label: https://standaarden.overheid.nl/tooi/waardelijsten/
+        url: https://standaarden.overheid.nl/tooi/waardelijsten/
+      - label: https://www.wikidata.org/wiki/Wikidata:Main_Page
+        url: https://www.wikidata.org/wiki/Wikidata:Main_Page
+      instructions:
+      - class_label: Agent
+        property_label: identifier
+        property_curie: dct:identifier
+        vocabulary: 'ORCID: https://orcid.org/
+
+          ROR: https://ror.org/
+
+          ISNI: https://isni.org/page/search-database/
+
+          TOOI: https://standaarden.overheid.nl/tooi/waardelijsten/
+
+          Wikidata: https://www.wikidata.org/wiki/Wikidata:Main_Page'
+        description: Provide an ORCID identifier for person, ROR for organization. If these are not available, it
+          is also allowed to use ISNI, TOOI or Wikidata.
+        example: "ORCID: https://orcid.org/0000-0002-1825-0097\nROR: https://ror.org/04dkp9463\nISNI: https://isni.org/isni/0000000084992262\n\
+          TOOI: \nhttps://identifier.overheid.nl/tooi/id/gemeente/gm0363\nWikidata: https://www.wikidata.org/wiki/Q214341"
+        rdf_example: <http://example.healthdata.nl/set/agent> dct:identifier <https://ror.org/04dkp9463>.
+        alternative_view: null
+        row: 17
+      guidance_status: listed
+      reconciliation_note: Workbook recommends ORCID/ROR and allows other identifiers, instructions mention ORCID/ROR/ISNI/TOOI/Wikidata;
+        workbook and committed shape use a literal/text-field editor, not enforceable URI membership. Not a schema
+        error by itself.
+    healthdcatap:publishertype:
+      mode: recommended_external
+      workbook_text: https://raw.githubusercontent.com/SEMICeu/ADMS-AP/master/purl.org/ADMS_SKOS_v1.00.rdf
+      sources:
+      - label: https://raw.githubusercontent.com/SEMICeu/ADMS-AP/master/purl.org/ADMS_SKOS_v1.00.rdf
+        url: https://raw.githubusercontent.com/SEMICeu/ADMS-AP/master/purl.org/ADMS_SKOS_v1.00.rdf
+      instructions:
+      - class_label: Agent
+        property_label: publisher type
+        property_curie: healthdcatap:publishertype
+        vocabulary: https://raw.githubusercontent.com/SEMICeu/ADMS-AP/master/purl.org/ADMS_SKOS_v1.00.rdf
+        description: Choose the publisher type from the ADMS publishertype list.
+        example: http://purl.org/adms/publishertype/Academia-ScientificOrganisation
+        rdf_example: <http://example.healthdata.nl/set/agent> healthdcatap:publishertype <http://purl.org/adms/publishertype/Academia-ScientificOrganisation>.
+        alternative_view: null
+        row: 18
+        hyperlinks:
+          vocabulary: https://raw.githubusercontent.com/SEMICeu/ADMS-AP/master/purl.org/ADMS_SKOS_v1.00.rdf
+      guidance_status: listed
+      reconciliation_note: Usage note lists eleven ADMS publisher types and indicates deprecation in next major
+        release; no sh:in or pattern in committed shape; instructions refer to the ADMS list.
+    dct:type:
+      mode: recommended_external
+      workbook_text: https://raw.githubusercontent.com/SEMICeu/ADMS-AP/master/purl.org/ADMS_SKOS_v1.00.rdf
+      sources:
+      - label: https://raw.githubusercontent.com/SEMICeu/ADMS-AP/master/purl.org/ADMS_SKOS_v1.00.rdf
+        url: https://raw.githubusercontent.com/SEMICeu/ADMS-AP/master/purl.org/ADMS_SKOS_v1.00.rdf
+      instructions:
+      - class_label: Agent
+        property_label: type
+        property_curie: dct:type
+        vocabulary: https://raw.githubusercontent.com/SEMICeu/ADMS-AP/master/purl.org/ADMS_SKOS_v1.00.rdf
+        description: Choose the type of Agent from the ADMS publishertype list.
+        example: http://purl.org/adms/publishertype/Academia-ScientificOrganisation
+        rdf_example: <http://example.healthdata.nl/set/agent> dct:type <http://purl.org/adms/publishertype/Academia-ScientificOrganisation>.
+        alternative_view: null
+        row: 19
+        hyperlinks:
+          vocabulary: https://raw.githubusercontent.com/SEMICeu/ADMS-AP/master/purl.org/ADMS_SKOS_v1.00.rdf
+      guidance_status: listed
+  Distribution:
+    dcatap:availability:
+      mode: recommended_external
+      workbook_text: http://publications.europa.eu/resource/authority/planned-availability
+      sources:
+      - label: http://publications.europa.eu/resource/authority/planned-availability
+        url: http://publications.europa.eu/resource/authority/planned-availability
+      instructions:
+      - class_label: Distribution
+        property_label: availability
+        property_curie: dcatap:availability
+        vocabulary: http://publications.europa.eu/resource/authority/planned-availability
+        description: Choose the availability of the Distribution from the EU Authority table.
+        example: http://publications.europa.eu/resource/authority/planned-availability/AVAILABLE
+        rdf_example: <http://example.healthdata.nl/set/distribution> dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/AVAILABLE>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/planned-availability
+        row: 20
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/planned-availability
+          example: http://publications.europa.eu/resource/authority/planned-availability/AVAILABLE
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/planned-availability
+      guidance_status: listed
+    dcat:compressFormat:
+      mode: recommended_external
+      workbook_text: IANA Media Types
+      sources:
+      - label: IANA Media Types
+        url: http://www.iana.org/assignments/media-types/media-types.xhtml
+      instructions:
+      - class_label: Distribution
+        property_label: compression format
+        property_curie: dcat:compressFormat
+        vocabulary: http://www.iana.org/assignments/media-types/media-types.xhtml
+        description: Choose the compression format of the Distribution from the IANA media type list.
+        example: https://www.iana.org/assignments/media-types/application/gzip
+        rdf_example: <http://example.healthdata.nl/set/distribution> dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip>.
+        alternative_view: null
+        row: 21
+        hyperlinks:
+          vocabulary: http://www.iana.org/assignments/media-types/media-types.xhtml
+      guidance_status: listed
+    dct:format:
+      mode: recommended_external
+      workbook_text: http://publications.europa.eu/resource/authority/file-type
+      sources:
+      - label: http://publications.europa.eu/resource/authority/file-type
+        url: http://publications.europa.eu/resource/authority/file-type
+      instructions:
+      - class_label: Distribution
+        property_label: format
+        property_curie: dct:format
+        vocabulary: http://publications.europa.eu/resource/authority/file-type
+        description: Choose the format of the Distribution from the EU Authority table.
+        example: http://publications.europa.eu/resource/authority/file-type/CSV
+        rdf_example: <http://example.healthdata.nl/set/distribution> dct:format <http://publications.europa.eu/resource/authority/file-type/CSV>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/file-type
+        row: 22
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/file-type
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/file-type
+      guidance_status: listed
+    dct:language:
+      mode: recommended_external
+      workbook_text: http://publications.europa.eu/resource/authority/language
+      sources:
+      - label: http://publications.europa.eu/resource/authority/language
+        url: http://publications.europa.eu/resource/authority/language
+      instructions:
+      - class_label: Distribution
+        property_label: language
+        property_curie: dct:language
+        vocabulary: http://publications.europa.eu/resource/authority/language
+        description: Choose the language of the distribution in the EU authority table.
+        example: http://publications.europa.eu/resource/authority/language/NDL
+        rdf_example: <http://example.healthdata.nl/set/catalog> dct:language <http://publications.europa.eu/resource/authority/language/NDL>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/language
+        row: 23
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/language
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/language
+      guidance_status: listed
+    dct:license:
+      mode: recommended_external
+      workbook_text: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+      sources:
+      - label: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+        url: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+      instructions:
+      - class_label: Distribution
+        property_label: licence
+        property_curie: dct:license
+        vocabulary: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+        description: For license of Distribution, please choose between "not-open" licence for non-public data or
+          "CC0" for public data.
+        example: "Non-public data: https://definities.geostandaarden.nl/dcat-ap-nl/id/waardelijst/licenties/niet_open\
+          \ \nPublic data: http://creativecommons.org/publicdomain/zero/1.0/deed.nl"
+        rdf_example: <http://example.healthdata.nl/set/distribution> dct:license <https://creativecommons.org/publicdomain/zero/1.0/deed.nl>.
+        alternative_view: null
+        row: 24
+        hyperlinks:
+          vocabulary: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+      guidance_status: listed
+      reconciliation_note: Instruction row 24 says not-open or CC0; workbook says Creative Commons for public and
+        not-open for most non-public distributions. Committed shape has neither enum nor pattern. Clarify narrower
+        instruction vs workbook guidance.
+    dcat:mediaType:
+      mode: recommended_external
+      workbook_text: IANA Media Types
+      sources:
+      - label: IANA Media Types
+        url: http://www.iana.org/assignments/media-types/media-types.xhtml
+      instructions:
+      - class_label: Distribution
+        property_label: media type
+        property_curie: dcat:mediaType
+        vocabulary: http://www.iana.org/assignments/media-types/media-types.xhtml
+        description: Choose the media type of the Distribution from the IANA media type list.
+        example: https://www.iana.org/assignments/media-types/text/csv
+        rdf_example: <http://example.healthdata.nl/set/distribution> dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv>.
+        alternative_view: null
+        row: 25
+        hyperlinks:
+          vocabulary: http://www.iana.org/assignments/media-types/media-types.xhtml
+      guidance_status: listed
+      reconciliation_note: Workbook prioritizes IANA but permits other ontologies such as ZonMw when unavailable;
+        instructions row 25 only mentions IANA. No SHACL vocabulary membership restriction.
+    dcat:packageFormat:
+      mode: recommended_external
+      workbook_text: IANA Media Types
+      sources:
+      - label: IANA Media Types
+        url: http://www.iana.org/assignments/media-types/media-types.xhtml
+      instructions:
+      - class_label: Distribution
+        property_label: packaging format
+        property_curie: dcat:packageFormat
+        vocabulary: http://www.iana.org/assignments/media-types/media-types.xhtml
+        description: Choose the package format of the Distribution from the IANA media type list.
+        example: https://www.iana.org/assignments/media-types/application/vnd.microsoft.portable-executable
+        rdf_example: <http://example.healthdata.nl/set/distribution> dcat:packageFormat <https://www.iana.org/assignments/media-types/application/vnd.microsoft.portable-executable>.
+        alternative_view: null
+        row: 26
+        hyperlinks:
+          vocabulary: http://www.iana.org/assignments/media-types/media-types.xhtml
+      guidance_status: listed
+    adms:status:
+      mode: enforced_sh_in
+      workbook_text: '
+
+        EU Vocabularies Distribution Status'
+      sources:
+      - label: '
+
+          EU Vocabularies Distribution Status'
+        url: http://publications.europa.eu/resource/authority/distribution-status
+      instructions:
+      - class_label: Distribution
+        property_label: status
+        property_curie: adms:status
+        vocabulary: http://publications.europa.eu/resource/authority/distribution-status
+        description: Choose the status of the distribution from the EU authority table.
+        example: http://publications.europa.eu/resource/authority/distribution-status/COMPLETED
+        rdf_example: <http://example.healthdata.nl/set/distribution> adms:status <http://publications.europa.eu/resource/authority/distribution-status/COMPLETED>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/distribution-status
+        row: 27
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/distribution-status
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/distribution-status
+      guidance_status: listed
+      reconciliation_note: 'R01: Excel usage note says Completed, Deprecated, Under Development or Withdrawn; preserve
+        nine committed IRIs in exact order. No narrowing.'
+      values:
+      - http://publications.europa.eu/resource/authority/distribution-status/COMPLETED
+      - http://publications.europa.eu/resource/authority/distribution-status/DEVELOP
+      - http://publications.europa.eu/resource/authority/distribution-status/WITHDRAWN
+      - http://publications.europa.eu/resource/authority/distribution-status/PLANNED
+      - http://publications.europa.eu/resource/authority/distribution-status/ARCHIVE
+      - http://publications.europa.eu/resource/authority/distribution-status/ONGOING
+      - http://publications.europa.eu/resource/authority/distribution-status/REQUIRED
+      - http://publications.europa.eu/resource/authority/distribution-status/OP_DATPRO
+      - http://publications.europa.eu/resource/authority/distribution-status/DEPRECATED
+      editor_override: dash:EnumSelectEditor
+  DatasetSeries:
+    dct:accrualPeriodicity:
+      mode: recommended_external
+      workbook_text: http://publications.europa.eu/resource/authority/frequency
+      sources:
+      - label: http://publications.europa.eu/resource/authority/frequency
+        url: http://publications.europa.eu/resource/authority/frequency
+      instructions:
+      - class_label: Dataset Series
+        property_label: frequency
+        property_curie: dct:accrualPeriodicity
+        vocabulary: http://publications.europa.eu/resource/authority/frequency
+        description: Choose the frequency with which items are added to a collectio from the EU authority table.
+        example: http://publications.europa.eu/resource/authority/frequency/ANNUAL
+        rdf_example: <http://example.healthdata.nl/set/dataset-series> dct:accrualPeriodicity <http://publications.europa.eu/resource/authority/frequency/ANNUAL>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/frequency
+        row: 28
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/frequency
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/frequency
+      guidance_status: listed
+    dct:spatial:
+      mode: recommended_external
+      workbook_text: EU Vocabularies Continents Named Authority List
+      sources:
+      - label: EU Vocabularies Continents Named Authority List
+        url: http://publications.europa.eu/resource/authority/continent
+      - label: EU Vocabularies Countries Named Authority List
+        url: http://publications.europa.eu/resource/authority/country
+      - label: EU Vocabularies Places Named Authority List
+        url: http://publications.europa.eu/resource/authority/place
+      - label: GeoNames
+        url: http://sws.geonames.org/
+      - label: https://vocabs.cbs.nl/nl/
+        url: https://vocabs.cbs.nl/nl/
+      instructions:
+      - class_label: Dataset Series
+        property_label: geographical coverage
+        property_curie: dct:spatial
+        vocabulary: 'http://publications.europa.eu/resource/authority/continent
+
+          http://publications.europa.eu/resource/authority/country
+
+          http://publications.europa.eu/resource/authority/place
+
+          http://sws.geonames.org/
+
+          https://vocabs.cbs.nl/nl/
+
+          '
+        description: 'For this property you can use controlled vocabularies depending on which best represents your
+          dataset series. The EU provides three relevant authority tables - for continent, country, and place, with
+          country codes aligned to ISO standards where applicable. Your choice depends on the granularity of the
+          geographical coverage: for example, if your dataset series covers the entire Netherlands, you can use
+          http://publications.europa.eu/resource/authority/country/NLD from the Country authority table, while for
+          a specific city you should check the Place authority table. Since the Place table has limited coverage,
+          you can also use Geonames, a widely used geographical database with global coverage, or CBS vocabularies,
+          which focus on places in the Netherlands. In general, prefer EU authority URIs first, then Geonames, and
+          finally national vocabularies for finer-grained locations.'
+        example: 'Example for Dataset Seriescovering the Netherlands: http://publications.europa.eu/resource/authority/country/NLD;
+
+          Example for Dataset Series covering Utrecht:
+
+          https://sws.geonames.org/2745912/'
+        rdf_example: <http://example.healthdata.nl/set/dataset-series> dct:spatial     <http://publications.europa.eu/resource/authority/country/NLD>.
+        alternative_view: '"https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/continent
+
+
+          https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/country
+
+
+          https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/place"'
+        row: 29
+      guidance_status: listed
+  DataService:
+    dct:accessRights:
+      mode: recommended_external
+      workbook_text: http://publications.europa.eu/resource/authority/access-right
+      sources:
+      - label: http://publications.europa.eu/resource/authority/access-right
+        url: http://publications.europa.eu/resource/authority/access-right
+      instructions:
+      - class_label: Data Service
+        property_label: access rights
+        property_curie: dct:accessRights
+        vocabulary: http://publications.europa.eu/resource/authority/access-right
+        description: Choose the term for the access rights of the data service from the EU authority table.
+        example: http://publications.europa.eu/resource/authority/access-right/RESTRICTED
+        rdf_example: <http://example.healthdata.nl/set/data-service> dct:accessRights <http://publications.europa.eu/resource/authority/access-right/RESTRICTED>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/access-right
+        row: 30
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/access-right
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/access-right
+      guidance_status: listed
+      reconciliation_note: 'R02: recommended/open external guidance only, no sh:in; dash:URIEditor. metadata-automation#48.'
+    dct:format:
+      mode: recommended_external
+      workbook_text: http://publications.europa.eu/resource/authority/file-type
+      sources:
+      - label: http://publications.europa.eu/resource/authority/file-type
+        url: http://publications.europa.eu/resource/authority/file-type
+      instructions:
+      - class_label: Data Service
+        property_label: format
+        property_curie: dct:format
+        vocabulary: http://publications.europa.eu/resource/authority/file-type
+        description: Choose the format of the data service from the EU athority table.
+        example: http://publications.europa.eu/resource/authority/file-type/HTML
+        rdf_example: <http://example.healthdata.nl/set/data-service> dct:format <http://publications.europa.eu/resource/authority/file-type/HTML>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/file-type
+        row: 31
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/file-type
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/file-type
+      guidance_status: listed
+    dct:language:
+      mode: recommended_external
+      workbook_text: http://publications.europa.eu/resource/authority/language
+      sources:
+      - label: http://publications.europa.eu/resource/authority/language
+        url: http://publications.europa.eu/resource/authority/language
+      instructions:
+      - class_label: Data Service
+        property_label: language
+        property_curie: dct:language
+        vocabulary: http://publications.europa.eu/resource/authority/language
+        description: Choose the language of the data service in the EU authority table.
+        example: http://publications.europa.eu/resource/authority/language/NDL
+        rdf_example: <http://example.healthdata.nl/set/data-service> dct:language <http://publications.europa.eu/resource/authority/language/NDL>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/language
+        row: 32
+        hyperlinks:
+          vocabulary: http://publications.europa.eu/resource/authority/language
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/language
+      guidance_status: listed
+    dct:license:
+      mode: recommended_external
+      workbook_text: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+      sources:
+      - label: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+        url: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+      instructions:
+      - class_label: Data Service
+        property_label: licence
+        property_curie: dct:license
+        vocabulary: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+        description: Choose a license that is applicable to your data service. You can choose one from the DCAT-AP
+          NL provided list, which uses Creative Commons licenses. If you need help choosing one, it is recommended
+          to use the chooser tool from Creative Commons (https://creativecommons.org/chooser/).
+        example: https://creativecommons.org/licenses/by/4.0/
+        rdf_example: <http://example.healthdata.nl/set/data-service> dct:license <https://creativecommons.org/licenses/by/4.0/>.
+        alternative_view: null
+        row: 33
+        hyperlinks:
+          vocabulary: https://definities.geostandaarden.nl/dcat-ap-nl/nl/
+      guidance_status: listed
+    dcat:theme:
+      mode: recommended_external
+      workbook_text: Dataset Theme Vocabulary
+      sources:
+      - label: Dataset Theme Vocabulary
+        url: https://publications.europa.eu/resource/authority/data-theme
+      instructions:
+      - class_label: Data Service
+        property_label: theme
+        property_curie: dcat:theme
+        vocabulary: https://publications.europa.eu/resource/authority/data-theme
+        description: Choose the theme of the data service from the EU authority table.
+        example: http://publications.europa.eu/resource/authority/data-theme/HEAL
+        rdf_example: <http://example.healthdata.nl/set/data-service> dcat:theme <http://publications.europa.eu/resource/authority/data-theme/HEAL>.
+        alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/data-theme
+        row: 34
+        hyperlinks:
+          vocabulary: https://publications.europa.eu/resource/authority/data-theme
+          alternative_view: https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/data-theme
+      guidance_status: listed
+      reconciliation_note: Usage note says most data services use HEAL; default agrees, not a mandatory value.
+      default_value_from_profile: true
+  Attribution:
+    dcat:hadRole:
+      mode: recommended_external
+      workbook_text: 'https://standards.iso.org/iso/19115/resources/Codelists/gml/CI_RoleCode.xml
+
+        or
+
+        https://jats4r.niso.org/credit-taxonomy/#table-1-credit-terms-and-urls'
+      sources:
+      - label: https://standards.iso.org/iso/19115/resources/Codelists/gml/CI_RoleCode.xml
+        url: https://standards.iso.org/iso/19115/resources/Codelists/gml/CI_RoleCode.xml
+      - label: https://jats4r.niso.org/credit-taxonomy/#table-1-credit-terms-and-urls
+        url: https://jats4r.niso.org/credit-taxonomy/#table-1-credit-terms-and-urls
+      instructions:
+      - class_label: Attribution
+        property_label: role
+        property_curie: dcat:hadRole
+        vocabulary: 'https://standards.iso.org/iso/19115/resources/Codelists/gml/CI_RoleCode.xml
+
+          or
+
+          https://jats4r.niso.org/credit-taxonomy/#table-1-credit-terms-and-urls'
+        description: Choose the role of the attributed agent from either the ISO RoleCode list or from the Credit
+          taxonomy.
+        example: https://standards.iso.org/iso/19115/resources/Codelists/gml/CI_RoleCode.xml#funder OR https://credit.niso.org/contributor-roles/supervision/
+        rdf_example: '<http://example.healthdata.nl/set/attribution> prov:agent [ a foaf:Agent;
+
+          ...];
+
+          dcat:hadRole <https://standards.iso.org/iso/19115/resources/Codelists/gml/CI_RoleCode.xml#funder>.'
+        alternative_view: null
+        row: 35
+        hyperlinks:
+          vocabulary: https://standards.iso.org/iso/19115/resources/Codelists/gml/CI_RoleCode.xmlorhttps:/jats4r.niso.org/credit-taxonomy/
+      guidance_status: listed
+  Relationship:
+    dcat:hadRole:
+      mode: recommended_external
+      workbook_text: 'IANA Link Relations: https://www.iana.org/assignments/link-relations/link-relations.xhtml
+
+        or
+
+        ISO Codelist: https://standards.iso.org/iso/19115/resources/Codelists/gml/DS_AssociationTypeCode.xml'
+      sources:
+      - label: https://www.iana.org/assignments/link-relations/link-relations.xhtml
+        url: https://www.iana.org/assignments/link-relations/link-relations.xhtml
+      - label: https://standards.iso.org/iso/19115/resources/Codelists/gml/DS_AssociationTypeCode.xml
+        url: https://standards.iso.org/iso/19115/resources/Codelists/gml/DS_AssociationTypeCode.xml
+      instructions:
+      - class_label: Relationship
+        property_label: role
+        property_curie: dcat:hadRole
+        vocabulary: 'IANA Link Relations: https://www.iana.org/assignments/link-relations/link-relations.xhtml
+
+          or
+
+          ISO Codelist: https://standards.iso.org/iso/19115/resources/Codelists/gml/DS_AssociationTypeCode.xml'
+        description: Choose the role of the related resource from either the IANA link relations or ISO Association
+          type code list.
+        example: 'IANA Link Relations example: https://www.iana.org/assignments/link-relations/link-relations.xhtml#archives
+
+          ISO Association Type Code example: https://standards.iso.org/iso/19115/resources/Codelists/gml/DS_AssociationTypeCode.xml#isComposedOf '
+        rdf_example: '<http://example.healthdata.nl/set/relationship> a dcat:Relationship;
+
+          dct:relation [ a dcat:Dataset;
+
+          ...];
+
+          dcat:hadRole <https://www.iana.org/assignments/link-relations/link-relations.xhtml#archives>.'
+        alternative_view: null
+        row: 36
+      guidance_status: listed
+  Checksum:
+    spdx:algorithm:
+      mode: recommended_external
+      workbook_text: https://spdx.org/rdf/terms/#d4e2129
+      sources:
+      - label: https://spdx.org/rdf/terms/#d4e2129
+        url: https://spdx.org/rdf/terms/
+      - label: https://spdx.org/rdf/terms/#d4e2129
+        url: https://spdx.org/rdf/terms/#d4e2129
+      instructions:
+      - class_label: Checksum
+        property_label: algorithm
+        property_curie: spdx:algorithm
+        vocabulary: https://spdx.org/rdf/terms/#d4e2129
+        description: Choose one of the subclasses of spdx:ChecksumAlgorithm class to indicate the algorithm used.
+        example: http://spdx.org/rdf/terms#checksumAlgorithm_md5
+        rdf_example: "<http://example.healthdata.nl/set/checksum> a spdx:Checksum ;\n    spdx:algorithm spdx:checksumAlgorithm_md5\
+          \ ;\n    spdx:checksumValue \"5d41402abc4b2a76b9719d911017c592\"^^xsd:hexBinary ."
+        alternative_view: null
+        row: 37
+        hyperlinks:
+          vocabulary: https://spdx.org/rdf/terms/
+      guidance_status: listed
+  Column:
+    csvw:datatype:
+      mode: recommended_external
+      workbook_text: https://w3c.github.io/csvw/metadata/#datatypes
+      sources:
+      - label: https://w3c.github.io/csvw/metadata/#datatypes
+        url: https://w3c.github.io/csvw/metadata/
+      - label: https://w3c.github.io/csvw/metadata/#datatypes
+        url: https://w3c.github.io/csvw/metadata/#datatypes
+      instructions: []
+      guidance_status: listed
+      reconciliation_note: Dedicated CSVW datatype vocabulary and example labels (string/integer/boolean), but absent
+        from instructions and no enum or regex. Literal TextFieldEditor is consistent with workbook.
+    csvw:propertyUrl:
+      mode: recommended_external
+      workbook_text: NA
+      sources: []
+      instructions: []
+      guidance_status: no_prescribed_vocabulary
+      reconciliation_note: Open reference to a semantic property in arbitrary vocabularies, not a specified closed
+        value list.
+  Activity:
+    dct:type:
+      mode: recommended_external
+      workbook_text: Health Activity NAL
+      sources:
+      - label: Health Activity NAL
+        url: https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity
+      instructions:
+      - class_label: Activity
+        property_label: type
+        property_curie: dct:type
+        vocabulary: https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity
+        description: Choose the type of the activity from the Health Activity controlled vocabulary.
+        example: https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/HEALTH_REGISTRIES
+        rdf_example: <http://example.healthdata.nl/set/activity> dct:type <https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/HEALTH_REGISTRIES>.
+        alternative_view: null
+        row: 38
+        hyperlinks:
+          vocabulary: https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity
+          example: https://hdeu-dcat.data.health.europa.eu/resource/authority/health-activity/HEALTH_REGISTRIES
+      guidance_status: listed

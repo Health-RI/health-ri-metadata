@@ -1,0 +1,186 @@
+id: https://w3id.org/health-ri/linkml/common
+name: common
+version: 2.1.0
+prefixes:
+  adms: http://www.w3.org/ns/adms#
+  csvw: http://www.w3.org/ns/csvw#
+  dash: http://datashapes.org/dash#
+  dcat: http://www.w3.org/ns/dcat#
+  dcatap: http://data.europa.eu/r5r/
+  dct: http://purl.org/dc/terms/
+  dpv: https://w3id.org/dpv#
+  dqv: http://www.w3.org/ns/dqv#
+  eli: http://data.europa.eu/eli/ontology#
+  foaf: http://xmlns.com/foaf/0.1/
+  healthdcatap: http://healthdataportal.eu/ns/health#
+  hri: https://w3id.org/health-ri/metadata-vocabulary#
+  owl: http://www.w3.org/2002/07/owl#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  sh: http://www.w3.org/ns/shacl#
+  skos: http://www.w3.org/2004/02/skos/core#
+  spdx: http://spdx.org/rdf/terms#
+  vcard: http://www.w3.org/2006/vcard/ns#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  edam: http://edamontology.org/
+  oa: http://www.w3.org/ns/oa#
+  prov: http://www.w3.org/ns/prov#
+  schema: https://schema.org/
+  hrishapes: http://data.health-ri.nl/core/p2/
+  linkml: https://w3id.org/linkml/
+default_prefix: hrishapes
+default_range: string
+imports:
+- linkml:types
+annotations:
+  prefix_links: '{"adms": {"target": "http://www.w3.org/ns/adms", "text": "http://www.w3.org/ns/adms#"}, "csvw":
+    {"target": "http://www.w3.org/ns/csvw", "text": "http://www.w3.org/ns/csvw#"}, "dash": {"target": "http://datashapes.org/dash",
+    "text": "http://datashapes.org/dash#"}, "dcat": {"target": "http://www.w3.org/ns/dcat", "text": "http://www.w3.org/ns/dcat#"},
+    "dcatap": {"target": "http://data.europa.eu/r5r/", "text": "http://data.europa.eu/r5r/"}, "dct": {"target":
+    "http://purl.org/dc/terms/", "text": "http://purl.org/dc/terms/"}, "dpv": {"target": "https://w3id.org/dpv",
+    "text": "https://w3id.org/dpv#"}, "edam": {"target": "http://edamontology.org/", "text": "http://edamontology.org/",
+    "tooltip": "http://edamontology.org/"}, "foaf": {"target": "http://xmlns.com/foaf/0.1/", "text": "http://xmlns.com/foaf/0.1/"},
+    "healthdcatap": {"target": "http://healthdataportal.eu/ns/health", "text": "http://healthdataportal.eu/ns/health#"},
+    "hri": {"target": "https://w3id.org/health-ri/metadata-vocabulary", "text": "https://w3id.org/health-ri/metadata-vocabulary#"},
+    "hrishapes": {"display": "http://data.health-ri.nl/core/p2/%3e", "target": "http://data.health-ri.nl/core/p2/%3e",
+    "text": "http://data.health-ri.nl/core/p2/", "tooltip": "http://data.health-ri.nl/core/p2/%3e"}, "oa": {"display":
+    "http://www.w3.org/ns/oa", "target": "http://www.w3.org/ns/oa", "text": "http://www.w3.org/ns/oa#", "tooltip":
+    "http://www.w3.org/ns/oa#"}, "owl": {"target": "http://www.w3.org/2002/07/owl", "text": "http://www.w3.org/2002/07/owl#"},
+    "prov": {"display": "http://www.w3.org/ns/prov", "target": "http://www.w3.org/ns/prov", "text": "http://www.w3.org/ns/prov#",
+    "tooltip": "http://www.w3.org/ns/prov#"}, "rdf": {"target": "http://www.w3.org/1999/02/22-rdf-syntax-ns", "text":
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#"}, "rdfs": {"target": "http://www.w3.org/2000/01/rdf-schema", "text":
+    "http://www.w3.org/2000/01/rdf-schema#"}, "schema": {"target": "https://schema.org/", "text": "https://schema.org/"},
+    "sh": {"target": "http://www.w3.org/ns/shacl", "text": "http://www.w3.org/ns/shacl#"}, "skos": {"target": "http://www.w3.org/2004/02/skos/core",
+    "text": "http://www.w3.org/2004/02/skos/core#"}, "spdx": {"target": "http://spdx.org/rdf/terms", "text": "http://spdx.org/rdf/terms#"},
+    "vcard": {"target": "http://www.w3.org/2006/vcard/ns", "text": "http://www.w3.org/2006/vcard/ns#"}, "xsd": {"target":
+    "http://www.w3.org/2001/XMLSchema", "text": "http://www.w3.org/2001/XMLSchema#"}}'
+types:
+  rdf_literal:
+    base: str
+    uri: rdfs:Literal
+  nonnegative_integer:
+    base: int
+    uri: xsd:nonNegativeInteger
+  xml_duration:
+    base: str
+    uri: xsd:duration
+  hex_binary:
+    base: str
+    uri: xsd:hexBinary
+slots:
+  adms_identifier:
+    slot_uri: http://www.w3.org/ns/adms#identifier
+    annotations:
+      property_curie: adms:identifier
+  adms_status:
+    slot_uri: http://www.w3.org/ns/adms#status
+    annotations:
+      property_curie: adms:status
+  dcat_contact_point:
+    slot_uri: http://www.w3.org/ns/dcat#contactPoint
+    annotations:
+      property_curie: dcat:contactPoint
+  dcat_had_role:
+    slot_uri: http://www.w3.org/ns/dcat#hadRole
+    annotations:
+      property_curie: dcat:hadRole
+  dcat_keyword:
+    slot_uri: http://www.w3.org/ns/dcat#keyword
+    annotations:
+      property_curie: dcat:keyword
+  dcat_landing_page:
+    slot_uri: http://www.w3.org/ns/dcat#landingPage
+    annotations:
+      property_curie: dcat:landingPage
+  dcat_temporal_resolution:
+    slot_uri: http://www.w3.org/ns/dcat#temporalResolution
+    annotations:
+      property_curie: dcat:temporalResolution
+  dcat_theme:
+    slot_uri: http://www.w3.org/ns/dcat#theme
+    annotations:
+      property_curie: dcat:theme
+  dcatap_applicable_legislation:
+    slot_uri: http://data.europa.eu/r5r/applicableLegislation
+    annotations:
+      property_curie: dcatap:applicableLegislation
+  dct_access_rights:
+    slot_uri: http://purl.org/dc/terms/accessRights
+    annotations:
+      property_curie: dct:accessRights
+  dct_accrual_periodicity:
+    slot_uri: http://purl.org/dc/terms/accrualPeriodicity
+    annotations:
+      property_curie: dct:accrualPeriodicity
+  dct_conforms_to:
+    slot_uri: http://purl.org/dc/terms/conformsTo
+    annotations:
+      property_curie: dct:conformsTo
+  dct_creator:
+    slot_uri: http://purl.org/dc/terms/creator
+    annotations:
+      property_curie: dct:creator
+  dct_description:
+    slot_uri: http://purl.org/dc/terms/description
+    annotations:
+      property_curie: dct:description
+  dct_format:
+    slot_uri: http://purl.org/dc/terms/format
+    annotations:
+      property_curie: dct:format
+  dct_identifier:
+    slot_uri: http://purl.org/dc/terms/identifier
+    annotations:
+      property_curie: dct:identifier
+  dct_issued:
+    slot_uri: http://purl.org/dc/terms/issued
+    annotations:
+      property_curie: dct:issued
+  dct_language:
+    slot_uri: http://purl.org/dc/terms/language
+    annotations:
+      property_curie: dct:language
+  dct_license:
+    slot_uri: http://purl.org/dc/terms/license
+    annotations:
+      property_curie: dct:license
+  dct_modified:
+    slot_uri: http://purl.org/dc/terms/modified
+    annotations:
+      property_curie: dct:modified
+  dct_publisher:
+    slot_uri: http://purl.org/dc/terms/publisher
+    annotations:
+      property_curie: dct:publisher
+  dct_rights:
+    slot_uri: http://purl.org/dc/terms/rights
+    annotations:
+      property_curie: dct:rights
+  dct_spatial:
+    slot_uri: http://purl.org/dc/terms/spatial
+    annotations:
+      property_curie: dct:spatial
+  dct_temporal:
+    slot_uri: http://purl.org/dc/terms/temporal
+    annotations:
+      property_curie: dct:temporal
+  dct_title:
+    slot_uri: http://purl.org/dc/terms/title
+    annotations:
+      property_curie: dct:title
+  dct_type:
+    slot_uri: http://purl.org/dc/terms/type
+    annotations:
+      property_curie: dct:type
+  foaf_homepage:
+    slot_uri: http://xmlns.com/foaf/0.1/homepage
+    annotations:
+      property_curie: foaf:homepage
+  foaf_page:
+    slot_uri: http://xmlns.com/foaf/0.1/page
+    annotations:
+      property_curie: foaf:page
+  healthdcatap_retention_period:
+    slot_uri: http://healthdataportal.eu/ns/health#retentionPeriod
+    annotations:
+      property_curie: healthdcatap:retentionPeriod

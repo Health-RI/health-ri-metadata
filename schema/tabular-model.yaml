@@ -1,0 +1,299 @@
+id: https://w3id.org/health-ri/linkml/tabular-model
+name: tabular-model
+version: 2.1.0
+prefixes:
+  adms: http://www.w3.org/ns/adms#
+  csvw: http://www.w3.org/ns/csvw#
+  dash: http://datashapes.org/dash#
+  dcat: http://www.w3.org/ns/dcat#
+  dcatap: http://data.europa.eu/r5r/
+  dct: http://purl.org/dc/terms/
+  dpv: https://w3id.org/dpv#
+  dqv: http://www.w3.org/ns/dqv#
+  eli: http://data.europa.eu/eli/ontology#
+  foaf: http://xmlns.com/foaf/0.1/
+  healthdcatap: http://healthdataportal.eu/ns/health#
+  hri: https://w3id.org/health-ri/metadata-vocabulary#
+  owl: http://www.w3.org/2002/07/owl#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  sh: http://www.w3.org/ns/shacl#
+  skos: http://www.w3.org/2004/02/skos/core#
+  spdx: http://spdx.org/rdf/terms#
+  vcard: http://www.w3.org/2006/vcard/ns#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  edam: http://edamontology.org/
+  oa: http://www.w3.org/ns/oa#
+  prov: http://www.w3.org/ns/prov#
+  schema: https://schema.org/
+  hrishapes: http://data.health-ri.nl/core/p2/
+  linkml: https://w3id.org/linkml/
+default_prefix: hrishapes
+default_range: string
+imports:
+- common
+classes:
+  TableGroup:
+    class_uri: csvw:TableGroup
+    title: TableGroup
+    annotations:
+      sheet_name: TableGroup
+      source_class_uri: hrishapes:TableGroup
+    attributes:
+      csvw_table:
+        title: table
+        description: A table is a single CSV file within a CSVW Table Group.
+        range: Table
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: csvw:table
+          source_sheet: TableGroup
+          source_row: '2'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: csvw:Table
+          conceptual_range_curie: csvw:Table
+          usage_note: Used to associate one or more tables with a table group. It holds all variable dictionary
+            entries, using columns describing each variable.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/csvw#table
+    slots:
+    - dct_title
+    slot_usage:
+      dct_title:
+        title: title
+        description: Table group title.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:title
+          source_sheet: TableGroup
+          source_row: '3'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: Used to provide a human-readable title for the table group. Can appear in multiple languages.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+  Table:
+    class_uri: csvw:Table
+    title: Table
+    annotations:
+      sheet_name: Table
+      source_class_uri: hrishapes:Table
+    attributes:
+      csvw_url:
+        title: url
+        description: The URL of the CSV file to which this table refers.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: csvw:url
+          source_sheet: Table
+          source_row: '2'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: The URL should be a valid IRI and should point to the CSV file (a synthetic, anonymised representation
+            of the real data) for this table.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        slot_uri: http://www.w3.org/ns/csvw#url
+      csvw_column:
+        title: column
+        description: A variable (column) defines metadata about one field in the CSV file.
+        range: Column
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: csvw:column
+          source_sheet: Table
+          source_row: '5'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: csvw:Column
+          conceptual_range_curie: csvw:Column
+          usage_note: Each variable (column) node defines characteristics such as name, title, datatype, etc., for
+            one column of the CSV. It should be either a blank node or an IRI referring to a csvw:Column.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        inlined: true
+        inlined_as_list: true
+        slot_uri: http://www.w3.org/ns/csvw#column
+    slots:
+    - dct_title
+    - dcat_keyword
+    slot_usage:
+      dct_title:
+        title: title
+        description: Table title.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:title
+          source_sheet: Table
+          source_row: '3'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: Used to provide a human-readable title for the table. Can appear in multiple languages.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+      dcat_keyword:
+        title: keyword
+        description: A keyword or tag describing the table.
+        range: rdf_literal
+        required: false
+        recommended: true
+        multivalued: true
+        annotations:
+          property_curie: dcat:keyword
+          source_sheet: Table
+          source_row: '4'
+          source_cardinality: 0..n
+          requirement_level: Recommended
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: Provides a set of keywords to support search and discovery of the table.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+  Column:
+    class_uri: csvw:Column
+    title: Column
+    annotations:
+      sheet_name: Column
+      source_class_uri: hrishapes:Column
+    attributes:
+      csvw_name:
+        title: name
+        description: A technical name given to the Variable as it appears in the CSV file.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: csvw:name
+          source_sheet: Column
+          source_row: '2'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: A technical variable name is required to match a column header in the CSV file (a synthetic,
+            anonymised representation of the real data).
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        slot_uri: http://www.w3.org/ns/csvw#name
+      csvw_title:
+        title: title
+        description: A human-readable name given to the Variable.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: csvw:title
+          source_sheet: Column
+          source_row: '3'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: Human-readable title(s) for the column. May be multilingual.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        slot_uri: http://www.w3.org/ns/csvw#title
+      csvw_datatype:
+        title: datatype
+        description: Specifies the expected datatype of the values in the column.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: false
+        minimum_cardinality: 1
+        maximum_cardinality: 1
+        annotations:
+          property_curie: csvw:datatype
+          source_sheet: Column
+          source_row: '5'
+          source_cardinality: '1'
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: 'The value should match the label of one of the CSVW types as defined in the Built-in datatypes
+            from XML Schema. See: https://w3c.github.io/csvw/metadata/#datatypes
+
+            Example: string, integer, boolean …'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        slot_uri: http://www.w3.org/ns/csvw#datatype
+      csvw_property_url:
+        title: property URL
+        description: A URI template used to define the RDF predicate associated with the values in the column, relative
+          to each row.
+        range: uri
+        required: false
+        recommended: true
+        multivalued: false
+        maximum_cardinality: 1
+        annotations:
+          property_curie: csvw:propertyUrl
+          source_sheet: Column
+          source_row: '6'
+          source_cardinality: 0..1
+          requirement_level: Recommended
+          conceptual_range: rdfs:Resource (IRI)
+          conceptual_range_curie: rdfs:Resource
+          usage_note: 'The propertyUrl may point to standard vocabularies, controlled vocabularies or ontologies
+            that define the semantic meaning of the column. For example: csvw:propertyUrl http://publications.europa.eu/resource/authority/country
+
+            For advanced usage, refer to the official specification: https://www.w3.org/TR/tabular-metadata/#propertyurl'
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
+        slot_uri: http://www.w3.org/ns/csvw#propertyUrl
+    slots:
+    - dct_description
+    slot_usage:
+      dct_description:
+        title: description
+        description: Variable description.
+        range: rdf_literal
+        required: true
+        recommended: false
+        multivalued: true
+        minimum_cardinality: 1
+        annotations:
+          property_curie: dct:description
+          source_sheet: Column
+          source_row: '4'
+          source_cardinality: 1..n
+          requirement_level: Mandatory
+          conceptual_range: rdfs:Literal
+          conceptual_range_curie: rdfs:Literal
+          usage_note: Used to provide human-readable information about the variable (column). Can appear in multiple
+            languages. This is especially helpful for variable documentation.
+          modelling_history: new
+          constraint_source: HealthDCAT-AP
