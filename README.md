@@ -21,6 +21,8 @@ The [latest model release](https://github.com/Health-RI/health-ri-metadata/relea
 
 **Active LinkML workflow:** composition, SHACL generation, packaging, synchronization and their CI checks run in this repository. No separate `metadata-automation` installation or action is required. The human-readable specification remains in `metadata-documentation`, which consumes the published Reference LinkML export and vocabulary guidance, not the derived FDP schema.
 
+**Generated Reference diagrams:** [PlantUML and Mermaid SVGs](dist/diagrams/) include an overview, full model, and every class's direct relationships. These are generated and checked separately from the SHACL distribution.
+
 ## Repository structure
 
 | Location | Role |

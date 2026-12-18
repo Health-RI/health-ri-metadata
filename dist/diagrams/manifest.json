@@ -1,0 +1,403 @@
+{
+  "generated_artifacts": [
+    {
+      "attribute_rows": 1,
+      "classes": 2,
+      "path": "mermaid/classes/Activity.svg",
+      "relationship_labels": 1,
+      "renderer": "mermaid",
+      "sha256": "12ef6e3ab174e34263349a4277867fb5b861fbaf582312952a9d7032b3cf6353",
+      "size_bytes": 19207
+    },
+    {
+      "attribute_rows": 8,
+      "classes": 6,
+      "path": "mermaid/classes/Agent.svg",
+      "relationship_labels": 8,
+      "renderer": "mermaid",
+      "sha256": "ada939bc1d696522430058f96010d6013d8ac60058ef31165dc6e7fae60ff9a8",
+      "size_bytes": 40584
+    },
+    {
+      "attribute_rows": 1,
+      "classes": 3,
+      "path": "mermaid/classes/Attribution.svg",
+      "relationship_labels": 2,
+      "renderer": "mermaid",
+      "sha256": "a56ff397abe2784ed434335316a40bde27a778c74c6eeb3e043a73da455fa7a0",
+      "size_bytes": 22900
+    },
+    {
+      "attribute_rows": 11,
+      "classes": 6,
+      "path": "mermaid/classes/Catalog.svg",
+      "relationship_labels": 8,
+      "renderer": "mermaid",
+      "sha256": "799bf53c349b5284eb7cd01a1d73ff1fb6b0005ab80d633ebe45c675af04d527",
+      "size_bytes": 41451
+    },
+    {
+      "attribute_rows": 2,
+      "classes": 2,
+      "path": "mermaid/classes/Checksum.svg",
+      "relationship_labels": 1,
+      "renderer": "mermaid",
+      "sha256": "72f1c31e39be6be5a06971868246b557eebc996709562b504923de5dd9cd3f0d",
+      "size_bytes": 19599
+    },
+    {
+      "attribute_rows": 5,
+      "classes": 2,
+      "path": "mermaid/classes/Column.svg",
+      "relationship_labels": 1,
+      "renderer": "mermaid",
+      "sha256": "81b496c58bbde9b1d5ebd3a470d78b280062c638b824f3967ffc49e7265a9f38",
+      "size_bytes": 20610
+    },
+    {
+      "attribute_rows": 17,
+      "classes": 7,
+      "path": "mermaid/classes/DataService.svg",
+      "relationship_labels": 7,
+      "renderer": "mermaid",
+      "sha256": "c51759a01500cf96cccbd9194a0094295d9c2781d87ec2258fd11ff459195b1e",
+      "size_bytes": 44442
+    },
+    {
+      "attribute_rows": 37,
+      "classes": 15,
+      "path": "mermaid/classes/Dataset.svg",
+      "relationship_labels": 20,
+      "renderer": "mermaid",
+      "sha256": "48c57e743f4b2efbbc649e1e08b3c7b78bf4fd328a5fc11f48887780c2ee6a81",
+      "size_bytes": 89388
+    },
+    {
+      "attribute_rows": 7,
+      "classes": 5,
+      "path": "mermaid/classes/DatasetSeries.svg",
+      "relationship_labels": 4,
+      "renderer": "mermaid",
+      "sha256": "5fcc400f86dd4f1cb014afb6aaa6814f12e32bafbcb2a32594cd3ef1a7befd67",
+      "size_bytes": 32092
+    },
+    {
+      "attribute_rows": 20,
+      "classes": 5,
+      "path": "mermaid/classes/Distribution.svg",
+      "relationship_labels": 6,
+      "renderer": "mermaid",
+      "sha256": "a4446b5a7634cc4220f51e719eb1255a3370a911c4c6d4dc718d0f4007085167",
+      "size_bytes": 40504
+    },
+    {
+      "attribute_rows": 2,
+      "classes": 3,
+      "path": "mermaid/classes/Identifier.svg",
+      "relationship_labels": 2,
+      "renderer": "mermaid",
+      "sha256": "3bb2d7d513ac66abbde49a204b418efd29a630ae47d447d64dbe06d10a329376",
+      "size_bytes": 23140
+    },
+    {
+      "attribute_rows": 3,
+      "classes": 5,
+      "path": "mermaid/classes/Kind.svg",
+      "relationship_labels": 4,
+      "renderer": "mermaid",
+      "sha256": "04582e0f2cb5239142cd05c3a21c142686163d2baac8a6f90a20e8d940758ae8",
+      "size_bytes": 30295
+    },
+    {
+      "attribute_rows": 2,
+      "classes": 5,
+      "path": "mermaid/classes/PeriodOfTime.svg",
+      "relationship_labels": 5,
+      "renderer": "mermaid",
+      "sha256": "4ccbb49ee9ec433628c35146c4d802a37e70ea6c337c16f346f0d9a6e2f3b79b",
+      "size_bytes": 31992
+    },
+    {
+      "attribute_rows": 1,
+      "classes": 2,
+      "path": "mermaid/classes/ProvenanceStatement.svg",
+      "relationship_labels": 1,
+      "renderer": "mermaid",
+      "sha256": "48efbbf60d4e3d866b491b2f87809a0bc36fc7dcb0f114fce35c508108fc5526",
+      "size_bytes": 19212
+    },
+    {
+      "attribute_rows": 2,
+      "classes": 2,
+      "path": "mermaid/classes/QualityCertificate.svg",
+      "relationship_labels": 1,
+      "renderer": "mermaid",
+      "sha256": "5a7f498e7c06c70ac02ac0001f4ad7964acb0788766283308b0b06c48268d795",
+      "size_bytes": 19910
+    },
+    {
+      "attribute_rows": 2,
+      "classes": 2,
+      "path": "mermaid/classes/Relationship.svg",
+      "relationship_labels": 1,
+      "renderer": "mermaid",
+      "sha256": "f90c1de52e0057775f745c690cd7d1d697b2493948f3cad4c14d8291f64e9783",
+      "size_bytes": 19630
+    },
+    {
+      "attribute_rows": 0,
+      "classes": 1,
+      "path": "mermaid/classes/Resource.svg",
+      "relationship_labels": 0,
+      "renderer": "mermaid",
+      "sha256": "7a89cd69bd1f0b88d93c75849784541e385fdaa13d89acbda70efbe466d6b19b",
+      "size_bytes": 14582
+    },
+    {
+      "attribute_rows": 3,
+      "classes": 3,
+      "path": "mermaid/classes/Table.svg",
+      "relationship_labels": 2,
+      "renderer": "mermaid",
+      "sha256": "119477c828c47b5d12f5dd694271c7e53e03ae590794948fad75838f2b4d6299",
+      "size_bytes": 23205
+    },
+    {
+      "attribute_rows": 1,
+      "classes": 3,
+      "path": "mermaid/classes/TableGroup.svg",
+      "relationship_labels": 2,
+      "renderer": "mermaid",
+      "sha256": "3ee93e9ecf506bdfba9037c08f1a902d28bb476dcbcf46cb1d56ff3f2dce389f",
+      "size_bytes": 22555
+    },
+    {
+      "attribute_rows": 125,
+      "classes": 19,
+      "path": "mermaid/full.svg",
+      "relationship_labels": 40,
+      "renderer": "mermaid",
+      "sha256": "ec09e6444861f15bebbfa50aade37a1b237a8158b9dc1a8f53d04f45e4ee90a5",
+      "size_bytes": 183845
+    },
+    {
+      "attribute_rows": 0,
+      "classes": 19,
+      "path": "mermaid/overview.svg",
+      "relationship_labels": 40,
+      "renderer": "mermaid",
+      "sha256": "50e08373766fc452c9365c422354ce056d5f8f2cecd34b09aaeda42126cf93e3",
+      "size_bytes": 119725
+    },
+    {
+      "attribute_rows": 1,
+      "classes": 2,
+      "path": "plantuml/classes/Activity.svg",
+      "relationship_labels": 1,
+      "renderer": "plantuml",
+      "sha256": "3e1e19e87acbe4e711035f3462fa75d48f2bd4eaaef55af053a6b34ed10a7165",
+      "size_bytes": 6068
+    },
+    {
+      "attribute_rows": 8,
+      "classes": 6,
+      "path": "plantuml/classes/Agent.svg",
+      "relationship_labels": 8,
+      "renderer": "plantuml",
+      "sha256": "234ebbca5d5c072112fe636e1315c734f8aab03cdb04f647decc7c8232c82228",
+      "size_bytes": 15165
+    },
+    {
+      "attribute_rows": 1,
+      "classes": 3,
+      "path": "plantuml/classes/Attribution.svg",
+      "relationship_labels": 2,
+      "renderer": "plantuml",
+      "sha256": "98f654e33be561d1107f6323b2f43b9474430fd221c751daa42bbe07ac9913d7",
+      "size_bytes": 7364
+    },
+    {
+      "attribute_rows": 11,
+      "classes": 6,
+      "path": "plantuml/classes/Catalog.svg",
+      "relationship_labels": 8,
+      "renderer": "plantuml",
+      "sha256": "0343abf96ba064eafef0ab6db1b0ee03edcfed8b43b54ab81c6c1a512e226c77",
+      "size_bytes": 15838
+    },
+    {
+      "attribute_rows": 2,
+      "classes": 2,
+      "path": "plantuml/classes/Checksum.svg",
+      "relationship_labels": 1,
+      "renderer": "plantuml",
+      "sha256": "7fb0dd6f1125715b50cee8673c3ecf50483520c96bd05071e40190cba76c3ae3",
+      "size_bytes": 6326
+    },
+    {
+      "attribute_rows": 5,
+      "classes": 2,
+      "path": "plantuml/classes/Column.svg",
+      "relationship_labels": 1,
+      "renderer": "plantuml",
+      "sha256": "109afc91f6a751f6558da3d6f3839e15f83bb4c2da38b7adf6ffbb3c53b17f2c",
+      "size_bytes": 6790
+    },
+    {
+      "attribute_rows": 17,
+      "classes": 7,
+      "path": "plantuml/classes/DataService.svg",
+      "relationship_labels": 7,
+      "renderer": "plantuml",
+      "sha256": "3abbb210bbd12201f7220f43a5df6d359973d1f91cc08ad25c50afdcfd197e33",
+      "size_bytes": 16456
+    },
+    {
+      "attribute_rows": 37,
+      "classes": 15,
+      "path": "plantuml/classes/Dataset.svg",
+      "relationship_labels": 20,
+      "renderer": "plantuml",
+      "sha256": "41427258c1fa6bbab60e65ca2ab56b40e733d116b813bea526d1300621e11a98",
+      "size_bytes": 35563
+    },
+    {
+      "attribute_rows": 7,
+      "classes": 5,
+      "path": "plantuml/classes/DatasetSeries.svg",
+      "relationship_labels": 4,
+      "renderer": "plantuml",
+      "sha256": "df6858e282c409693d0f684021956c384a75d48b956b22885eea28ebd2d7e035",
+      "size_bytes": 11375
+    },
+    {
+      "attribute_rows": 20,
+      "classes": 5,
+      "path": "plantuml/classes/Distribution.svg",
+      "relationship_labels": 6,
+      "renderer": "plantuml",
+      "sha256": "dcfcf0b7fa7ef884173594272ff941cdc7e706c9cc9c69c04c11ce1bb8fe9fed",
+      "size_bytes": 15689
+    },
+    {
+      "attribute_rows": 2,
+      "classes": 3,
+      "path": "plantuml/classes/Identifier.svg",
+      "relationship_labels": 2,
+      "renderer": "plantuml",
+      "sha256": "74d4bfe10c9035db3e0c5408f82309943f6478fd6353adabfe12550e157040c1",
+      "size_bytes": 7689
+    },
+    {
+      "attribute_rows": 3,
+      "classes": 5,
+      "path": "plantuml/classes/Kind.svg",
+      "relationship_labels": 4,
+      "renderer": "plantuml",
+      "sha256": "70157dc5e0d528ec2556631469110936ebdd32f7d044c70e2f581c5d35612acd",
+      "size_bytes": 10244
+    },
+    {
+      "attribute_rows": 2,
+      "classes": 5,
+      "path": "plantuml/classes/PeriodOfTime.svg",
+      "relationship_labels": 5,
+      "renderer": "plantuml",
+      "sha256": "45e3f7224129d44e685af42d9eeb7c9f11394b869dfe970c7fd6339b96bdf283",
+      "size_bytes": 11141
+    },
+    {
+      "attribute_rows": 1,
+      "classes": 2,
+      "path": "plantuml/classes/ProvenanceStatement.svg",
+      "relationship_labels": 1,
+      "renderer": "plantuml",
+      "sha256": "3d779ce5e233b77a38c5b8fd68a1a937fe109bd642ccfa44cd0e900bce50f9e2",
+      "size_bytes": 6162
+    },
+    {
+      "attribute_rows": 2,
+      "classes": 2,
+      "path": "plantuml/classes/QualityCertificate.svg",
+      "relationship_labels": 1,
+      "renderer": "plantuml",
+      "sha256": "35b82e5d13eddc46fc48a96667f38eb175443f336795f9c4e308d0138aa939f4",
+      "size_bytes": 6387
+    },
+    {
+      "attribute_rows": 2,
+      "classes": 2,
+      "path": "plantuml/classes/Relationship.svg",
+      "relationship_labels": 1,
+      "renderer": "plantuml",
+      "sha256": "6a23be807b2af02be3117bfaba8a7fabbb7f9b256ff78edea5ddff4152124ac1",
+      "size_bytes": 6331
+    },
+    {
+      "attribute_rows": 0,
+      "classes": 1,
+      "path": "plantuml/classes/Resource.svg",
+      "relationship_labels": 0,
+      "renderer": "plantuml",
+      "sha256": "1432afb2509dd43c1e7f98a9232f2edc2a2c2a14a87648bd315580d316791e5e",
+      "size_bytes": 4477
+    },
+    {
+      "attribute_rows": 3,
+      "classes": 3,
+      "path": "plantuml/classes/Table.svg",
+      "relationship_labels": 2,
+      "renderer": "plantuml",
+      "sha256": "b48a58897f7fe23491b63bd1cddc78219f25a583f43323982185c174966b05f2",
+      "size_bytes": 7671
+    },
+    {
+      "attribute_rows": 1,
+      "classes": 3,
+      "path": "plantuml/classes/TableGroup.svg",
+      "relationship_labels": 2,
+      "renderer": "plantuml",
+      "sha256": "1689700cfc1992a6edea4a9af041f225e2766f7d5a8bbae1092d9d7c929de97f",
+      "size_bytes": 7352
+    },
+    {
+      "attribute_rows": 125,
+      "classes": 19,
+      "path": "plantuml/full.svg",
+      "relationship_labels": 40,
+      "renderer": "plantuml",
+      "sha256": "a5d176a1645347870f447ce84a6101394657c7123dfdf68d6362703af95871cd",
+      "size_bytes": 73865
+    },
+    {
+      "attribute_rows": 0,
+      "classes": 19,
+      "path": "plantuml/overview.svg",
+      "relationship_labels": 40,
+      "renderer": "plantuml",
+      "sha256": "eeb3ade506360494ba08a7b84728cf6ed047d8811ca5af2f56391c8f12f00796",
+      "size_bytes": 47474
+    }
+  ],
+  "manifest_schema_version": "1.0.0",
+  "model_version": "2.1.0",
+  "reference": {
+    "path": "dist/linkml/consolidated-reference.yaml",
+    "sha256": "5ed54a961f88b51ff28a4f09f16c4fe80a7c3b67c8424ab551937a6df0a5d803"
+  },
+  "toolchain": {
+    "chromium": "Chromium 131.0.6778.0",
+    "font": "DejaVu Sans",
+    "font_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+    "graphviz": "dot - graphviz version 2.42.4 (0)",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+    "linkml": "1.12.1",
+    "linkml-runtime": "1.12.1",
+    "mermaid": "11.17.2",
+    "mermaid-cli": "11.12.0",
+    "node": "v24.24.0",
+    "plantuml": "PlantUML version 1.2025.10",
+    "plantuml_jar_sha256": "4a01ea09b317180fb8e7eef712dfdca725409d2ee1919e4b5adfe9d8362b6fe5",
+    "python": "3.12.16"
+  }
+}

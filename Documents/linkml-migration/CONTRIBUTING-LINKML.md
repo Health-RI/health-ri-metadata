@@ -41,6 +41,8 @@ pytest -v tests
 
 The check compares 30 generated artifacts byte-for-byte, rejects unexpected Turtle files, and checks manifest provenance and digests while tolerating toolchain version metadata differences. Use `--check --strict-manifest-bytes` when reproducing the exact qualified release environment. If the check reports drift, investigate and regenerate from the sources; do not repair generated files by hand.
 
+Regenerate the [Reference diagrams](../../dist/diagrams/) after synchronizing the model, following the [qualified renderer setup](../../scripts/linkml_migration/diagram_tools/README.md). Run its `--write` and `--check` commands and review the SVGs and the separate diagram manifest. Do not edit the diagrams by hand. CI runs both renderer hash-seed checks in a Debian-based container on the Ubuntu runner.
+
 3. Review and commit the source changes and the corresponding generated artifacts together. In the PR, review the resolved SchemaView exports (`dist/linkml/consolidated-reference.yaml` and `dist/linkml/derived-fdp.yaml`) alongside the raw modular YAML diff. Inspect the SHACL and packaging differences, explain intended changes to behavior, and update the applicable validation contracts and regression tests when an approved model change alters them.
 
 CI runs the validation, lint, synchronization, and unified tests on pushes and pull requests.

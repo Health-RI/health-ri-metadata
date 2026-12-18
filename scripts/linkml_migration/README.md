@@ -9,7 +9,7 @@ These scripts are used for regeneration and verification. They read the authorit
 | [package_artifacts.py](package_artifacts.py) | Builds all 31 artifacts, including pieces, bundles, combined graph, configuration, LinkML exports and manifest, into an absent or empty output directory |
 | [sync_artifacts.py](sync_artifacts.py) | Synchronizes generated files with committed outputs (`--write`) or reports drift without editing them (`--check`) |
 
-All four tools run directly from this repository's qualified Python environment; the separate `metadata-automation` package and its legacy Excel/SeMPyRO environment are not required.
+The four LinkML/SHACL tools run directly from this repository's qualified Python environment; the separate `metadata-automation` package and its legacy Excel/SeMPyRO environment are not required.
 
 Run the following from the repository root using the qualified environment:
 
@@ -18,12 +18,14 @@ python scripts/linkml_migration/sync_artifacts.py --root . --write
 python scripts/linkml_migration/sync_artifacts.py --root . --check
 ```
 
-Each script accepts `--root` and an optional `--schema-dir`. The latter defaults to `Documents/linkml-migration/schemas`; relative contract paths are resolved against `--root`, not the caller's working directory. For example, from a different working directory:
+The four LinkML/SHACL scripts accept `--root` and an optional `--schema-dir`. The latter defaults to `Documents/linkml-migration/schemas`; relative contract paths are resolved against `--root`, not the caller's working directory. For example, from a different working directory:
 
 ```bash
 python /path/to/health-ri-metadata/scripts/linkml_migration/sync_artifacts.py \
   --root /path/to/health-ri-metadata --check
 ```
+
+The [diagram generator](generate_diagrams.py) renders both PlantUML and Mermaid from the synchronized Reference export. See [renderer setup and commands](diagram_tools/README.md) for its separate `--write` and `--check` workflow.
 
 See the [contributor workflow](../../Documents/linkml-migration/CONTRIBUTING-LINKML.md) for installation, validation, lint and testing.
 
