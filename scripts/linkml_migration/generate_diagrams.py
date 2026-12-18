@@ -427,6 +427,20 @@ def sync_diagrams(root: Path, *, write: bool, output: Path, jar: Path,
                 shutil.copyfile(expected / rel, dest)
         drift = [str(rel) for rel in sorted(targets)
                  if not (output / rel).is_file() or (output / rel).read_bytes() != (expected / rel).read_bytes()]
+        if drift:
+            # Report enough of the first differing SVG to diagnose renderer
+            # environment drift while retaining strict byte-for-byte checks.
+            print("Regenerated toolchain: " + json.dumps(manifest["toolchain"], sort_keys=True), file=sys.stderr)
+            for renderer in RENDERERS:
+                sample = next((rel for rel in drift if rel.startswith(renderer + "/")
+                               and (output / rel).is_file()), None)
+                if sample:
+                    before = (output / sample).read_bytes()
+                    after = (expected / sample).read_bytes()
+                    i = next((i for i, (a, b) in enumerate(zip(before, after)) if a != b), min(len(before), len(after)))
+                    print(f"First difference in {sample} at byte {i}; sizes {len(before)}/{len(after)}", file=sys.stderr)
+                    print(f"Committed: {before[max(0, i-60):i+180]!r}", file=sys.stderr)
+                    print(f"Generated: {after[max(0, i-60):i+180]!r}", file=sys.stderr)
         require(not drift, "Diagram artifact drift: " + ", ".join(drift))
         print(f"{'Wrote and verified' if write else 'Verified'} {len(targets)-1} SVG files + manifest byte-for-byte.")
 

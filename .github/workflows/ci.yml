@@ -45,7 +45,7 @@ jobs:
       - name: Install local rendering prerequisites
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates curl openjdk-21-jre-headless graphviz fontconfig fonts-dejavu-core libnss3 libnspr4 libexpat1
+          apt-get install -y --no-install-recommends git ca-certificates curl openjdk-21-jre-headless graphviz fontconfig fonts-dejavu-core fonts-liberation libnss3 libnspr4 libexpat1
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:

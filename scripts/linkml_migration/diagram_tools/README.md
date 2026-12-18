@@ -12,11 +12,12 @@ recorded versions and digests):
 - OpenJDK 21.0.13.1 and Graphviz 2.42.4
 - Node.js 24.24.0, Mermaid CLI 11.12.0, Mermaid 11.17.2 (npm lock)
 - Chromium 131.0.6778.0 (from the locked @sparticuz/chromium package)
-- DejaVu Sans font, SHA-256 digest recorded in the manifest
+- DejaVu Sans font, SHA-256 digest recorded in the manifest; Liberation fonts
+  (`fonts-liberation` on Debian) for Chromium's fallback text measurements
 
 Use a scratch directory outside the repository for the renderer dependencies.
 With the qualified Python environment active, Java, Graphviz, Fontconfig and
-DejaVu Sans installed, and a verified local PlantUML JAR:
+DejaVu Sans and Liberation fonts installed, and a verified local PlantUML JAR:
 
 ```bash
 TOOLS="$(mktemp -d)"
