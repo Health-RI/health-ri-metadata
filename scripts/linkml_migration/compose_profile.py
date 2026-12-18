@@ -91,6 +91,7 @@ def validate_document(data: dict, schema_path: Path) -> dict:
 
 
 def load_config(root: Path, profile_path: Path, vocabulary_path: Path, schema_dir: Path):
+    schema_dir = relative_to_root(root, schema_dir)
     profile = read_yaml(relative_to_root(root, profile_path))
     vocab = read_yaml(relative_to_root(root, vocabulary_path))
     validate_document(profile, schema_dir / "fdp-profile.schema.json")

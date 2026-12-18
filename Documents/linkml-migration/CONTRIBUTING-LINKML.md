@@ -14,6 +14,8 @@ The original v2.1.0 Excel workbooks and one-time migration tools are preserved i
 
 ## Local workflow
 
+The active LinkML pipeline is maintained entirely in this repository; it does not depend on the separate `metadata-automation` repository or its Excel/SeMPyRO environment.
+
 From the repository root, use Python 3.12 and an isolated environment with the qualified dependencies from `pyproject.toml`:
 
 ```bash
@@ -42,6 +44,8 @@ The check compares 30 generated artifacts byte-for-byte, rejects unexpected Turt
 3. Review and commit the source changes and the corresponding generated artifacts together. In the PR, review the resolved SchemaView exports (`dist/linkml/consolidated-reference.yaml` and `dist/linkml/derived-fdp.yaml`) alongside the raw modular YAML diff. Inspect the SHACL and packaging differences, explain intended changes to behavior, and update the applicable validation contracts and regression tests when an approved model change alters them.
 
 CI runs the validation, lint, synchronization, and unified tests on pushes and pull requests.
+
+For a documentation release, coordinate the update in the separate `metadata-documentation` repository using the generated `dist/linkml/consolidated-reference.yaml` and `vocabularies/vocabularies.yaml`, with their source commit and checksums recorded in its `src/linkml/SOURCE.json`. Do not use the derived FDP schema for the Reference property tables.
 
 ## Proposing changes without editing YAML
 

@@ -9,9 +9,9 @@ import sys
 import tempfile
 
 if __package__:
-    from .package_artifacts import package
+    from .package_artifacts import SCHEMA_DIR, package
 else:
-    from package_artifacts import package
+    from package_artifacts import SCHEMA_DIR, package
 
 CORE = Path("Formalisation(shacl)/Core")
 DIST = Path("dist/linkml")
@@ -73,14 +73,15 @@ def manifest_drift(expected: bytes, committed: bytes, *, strict: bool = False) -
         return [f"invalid manifest JSON: {exc}"]
 
 
-def sync(root: Path, *, write: bool = False, strict_manifest_bytes: bool = False) -> None:
+def sync(root: Path, *, write: bool = False, strict_manifest_bytes: bool = False,
+         schema_dir: Path = SCHEMA_DIR) -> None:
     """Finish packaging and preflight before writing; report all check-mode drift."""
     if write and strict_manifest_bytes:
         raise ValueError("--strict-manifest-bytes is only valid with --check")
     root = Path(root).resolve()
     with tempfile.TemporaryDirectory(prefix="healthri-linkml-sync-") as directory:
         build = Path(directory) / "build"
-        package(root, build)
+        package(root, build, schema_dir)
         paths = artifact_paths(build)
         stale = stale_turtle(root, set(paths.values()))
         problems = [f"unexpected Turtle file: {rel}" for rel in stale]
@@ -123,12 +124,14 @@ def main() -> int:
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--check", action="store_true")
     parser.add_argument("--root", type=Path, default=Path("."))
+    parser.add_argument("--schema-dir", type=Path, default=SCHEMA_DIR)
     parser.add_argument("--strict-manifest-bytes", action="store_true")
     args = parser.parse_args()
     if args.write and args.strict_manifest_bytes:
         parser.error("--strict-manifest-bytes requires --check")
     try:
-        sync(args.root, write=args.write, strict_manifest_bytes=args.strict_manifest_bytes)
+        sync(args.root, write=args.write, strict_manifest_bytes=args.strict_manifest_bytes,
+             schema_dir=args.schema_dir)
     except (ValueError, OSError) as exc:
         print(f"Artifact synchronization failed: {exc}", file=sys.stderr)
         return 1

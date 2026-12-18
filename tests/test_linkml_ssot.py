@@ -28,8 +28,8 @@ CORE = ROOT / "Formalisation(shacl)/Core"
 EXPORTS = ("consolidated-reference.yaml", "derived-fdp.yaml")
 
 
-def run(args, *, env=None):
-    return subprocess.run([str(a) for a in args], cwd=ROOT, env=env,
+def run(args, *, env=None, cwd=ROOT):
+    return subprocess.run([str(a) for a in args], cwd=cwd, env=env,
                           capture_output=True, text=True, check=False)
 
 
@@ -217,7 +217,7 @@ def builds(tmp_path_factory):
     for seed in ("0", "321"):
         output = workspace / seed
         result = run([sys.executable, SCRIPTS / "package_artifacts.py", "--root", ROOT,
-                      "--output-dir", output], env={**os.environ, "PYTHONHASHSEED": seed})
+                      "--output-dir", output], env={**os.environ, "PYTHONHASHSEED": seed}, cwd=workspace)
         assert result.returncode == 0, result.stdout + result.stderr
     return workspace / "0", workspace / "321"
 
@@ -309,3 +309,93 @@ def test_package_rejects_inline_poc(tmp_path):
     with pytest.raises(ValueError, match="requires scope: full"):
         package(root, output, CONTRACTS)
     assert not output.exists() or not any(p.is_file() for p in output.rglob("*"))
+
+@pytest.mark.parametrize("script", ["compose_profile", "generate_shacl", "package_artifacts", "sync_artifacts"])
+def test_pipeline_cli_help(tmp_path, script):
+    result = run([sys.executable, SCRIPTS / f"{script}.py", "--help"], cwd=tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "--root" in result.stdout and "--schema-dir" in result.stdout
+
+
+@pytest.mark.parametrize("target", [PROFILE, VOCAB], ids=["profile", "vocabularies"])
+def test_malformed_config_cli_without_output(isolated, tmp_path, target):
+    root, schemas, output = isolated
+    dump(root / target, {"invalid": True})
+    result = run([sys.executable, SCRIPTS / "compose_profile.py", "--root", root,
+                  "--schema-dir", schemas, "--output-dir", output], cwd=tmp_path)
+    assert result.returncode == 1, result.stdout + result.stderr
+    contract = "fdp-profile.schema.json" if target == PROFILE else "vocabularies.schema.json"
+    assert contract in result.stderr
+    assert not output.exists()
+
+
+def test_compose_generate_from_external_directory(isolated, tmp_path):
+    root, schemas, output = isolated
+    # Default contract paths must resolve from --root, not from the caller's cwd.
+    shutil.copytree(schemas, root / CONTRACTS.relative_to(ROOT))
+    result = run([sys.executable, SCRIPTS / "compose_profile.py", "--root", root.name,
+                  "--output-dir", output], cwd=tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    for name in EXPORTS:
+        assert (output / name).read_bytes() == (DIST / name).read_bytes(), name
+
+    # Remove the default contracts so a successful generation proves the explicit
+    # root-relative override is used, not silently ignored.
+    shutil.rmtree(root / CONTRACTS.relative_to(ROOT))
+    shutil.copytree(schemas, root / "contracts")
+    pieces = tmp_path / "pieces"
+    result = run([sys.executable, SCRIPTS / "generate_shacl.py", "--root", root.name,
+                  "--derived", output / "derived-fdp.yaml", "--schema-dir", "contracts",
+                  "--output-dir", pieces], cwd=tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    expected = {p.name: p.read_bytes() for p in (CORE / "PiecesShape").glob("*.ttl")}
+    assert len(expected) == 19
+    assert {p.name: p.read_bytes() for p in pieces.glob("*.ttl")} == expected
+
+
+@pytest.mark.parametrize(("flags", "message"), [
+    ([], "required"),
+    (["--write", "--check"], "not allowed"),
+    (["--write", "--strict-manifest-bytes"], "requires --check"),
+])
+def test_sync_requires_valid_mode(tmp_path, flags, message):
+    result = run([sys.executable, SCRIPTS / "sync_artifacts.py", "--root", tmp_path, *flags], cwd=tmp_path)
+    assert result.returncode == 2, result.stdout + result.stderr
+    assert message in result.stderr
+    assert not list(tmp_path.iterdir())
+
+
+def test_sync_explicit_contracts_and_byte_drift(isolated, tmp_path):
+    root, schemas, _ = isolated
+    # Construct a disposable complete input/output tree, with contracts at a
+    # non-default location. Never modify the tracked artifacts during the test.
+    shutil.copytree(schemas, root / "contracts")
+    shutil.copy2(ROOT / ".linkmllint.yaml", root / ".linkmllint.yaml")
+    shutil.copytree(DIST, root / DIST.relative_to(ROOT))
+    for directory in ("PiecesShape", "FairDataPointShape", "ValidationShape"):
+        shutil.copytree(CORE / directory, root / CORE.relative_to(ROOT) / directory)
+    shutil.copy2(CORE / "Properties.yaml", root / CORE.relative_to(ROOT) / "Properties.yaml")
+    relative_target = CORE.relative_to(ROOT) / "PiecesShape/hrishapes-dataset.ttl"
+    target = root / relative_target
+    original = target.read_bytes()
+    target.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
+    changed = target.read_bytes()
+    command = [sys.executable, SCRIPTS / "sync_artifacts.py", "--root", root.name]
+
+    # A missing explicit schema directory must fail before touching any output.
+    result = run([*command, "--write", "--schema-dir", "missing-contracts"], cwd=tmp_path)
+    assert result.returncode == 1 and "missing-contracts" in result.stderr
+    assert target.read_bytes() == changed
+
+    # A relative override must find the real contracts and report the exact drift.
+    result = run([*command, "--check", "--schema-dir", "contracts"], cwd=tmp_path)
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert f"byte drift: {relative_target}" in result.stderr
+    assert target.read_bytes() == changed
+
+    # Explicit absolute override must regenerate all files, including the manifest.
+    result = run([*command, "--write", "--schema-dir", root / "contracts"], cwd=tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "31/31 artifacts byte-for-byte" in result.stdout
+    assert target.read_bytes() == original
+    assert (ROOT / relative_target).read_bytes() == original
