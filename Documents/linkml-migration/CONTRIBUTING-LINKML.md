@@ -10,7 +10,7 @@ The editable model sources are the seven authoritative YAML files:
 
 The associated editable inputs are the root `.linkmllint.yaml` policy and the two versioned TSV value lists under `Formalisation(shacl)/Core/ValueLists/`. Keep vocabulary checksum/row metadata consistent with the TSV files and their validation contracts.
 
-The original v2.1.0 Excel workbooks and one-time migration tools are preserved in [Git history](https://github.com/pedropaulofb/health-ri-metadata/tree/6ba18130820cad414c9e758b6af6c4b58ebe65e8), not required by the current workflow. The Core SHACL pieces, FDP bundles, combined graph, `Properties.yaml`, and `dist/linkml/` exports are generated artifacts; never edit these manually.
+The original v2.1.0 Excel workbooks and one-time migration tools are preserved in [Git history](https://github.com/pedropaulofb/health-ri-metadata/tree/6ba18130820cad414c9e758b6af6c4b58ebe65e8), not required by the current workflow. The Core SHACL pieces, FDP bundles, combined graph, `Properties.yaml`, `dist/linkml/` exports and the [Reference Excel workbook](../../dist/excel/Health-RI_Reference.xlsx) are generated artifacts; never edit these manually.
 
 ## Local workflow
 
@@ -39,11 +39,13 @@ python scripts/linkml_migration/sync_artifacts.py --root . --check
 pytest -v tests
 ```
 
-The check compares 30 generated artifacts byte-for-byte, rejects unexpected Turtle files, and checks manifest provenance and digests while tolerating toolchain version metadata differences. Use `--check --strict-manifest-bytes` when reproducing the exact qualified release environment. If the check reports drift, investigate and regenerate from the sources; do not repair generated files by hand.
+The check compares 31 generated artifacts byte-for-byte, rejects unexpected Turtle files, and checks manifest provenance and digests while tolerating toolchain version metadata differences. Use `--check --strict-manifest-bytes` when reproducing the exact qualified release environment. If the check reports drift, investigate and regenerate from the sources; do not repair generated files by hand.
 
 3. Review and commit the source changes and the corresponding generated artifacts together. In the PR, review the resolved SchemaView exports (`dist/linkml/consolidated-reference.yaml` and `dist/linkml/derived-fdp.yaml`) alongside the raw modular YAML diff. Inspect the SHACL and packaging differences, explain intended changes to behavior, and update the applicable validation contracts and regression tests when an approved model change alters them.
 
 CI runs the validation, lint, synchronization, and unified tests on pushes and pull requests.
+
+The Excel workbook is regenerated and checked by the same pipeline. It displays the Reference model, including vocabulary guidance, but not FDP-specific constraints; make proposals in a copy if helpful and carry accepted changes into the YAML sources.
 
 For a documentation release, coordinate the update in the separate `metadata-documentation` repository using the generated `dist/linkml/consolidated-reference.yaml` and `vocabularies/vocabularies.yaml`, with their source commit and checksums recorded in its `src/linkml/SOURCE.json`. Do not use the derived FDP schema for the Reference property tables.
 

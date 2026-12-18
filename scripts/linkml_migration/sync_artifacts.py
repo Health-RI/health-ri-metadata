@@ -9,9 +9,9 @@ import sys
 import tempfile
 
 if __package__:
-    from .package_artifacts import SCHEMA_DIR, package
+    from .package_artifacts import EXCEL_FILENAME, SCHEMA_DIR, package
 else:
-    from package_artifacts import SCHEMA_DIR, package
+    from package_artifacts import EXCEL_FILENAME, SCHEMA_DIR, package
 
 CORE = Path("Formalisation(shacl)/Core")
 DIST = Path("dist/linkml")
@@ -23,7 +23,7 @@ MANIFEST_FIELDS = (
 
 
 def artifact_paths(build: Path) -> dict[Path, Path]:
-    """Map all and only the 31 package outputs to repository-relative targets."""
+    """Map all and only the 32 package outputs to repository-relative targets."""
     paths = {}
     for directory, count in (("PiecesShape", 19), ("FairDataPointShape", 7)):
         pieces = sorted((build / "Core" / directory).glob("*.ttl"))
@@ -37,10 +37,11 @@ def artifact_paths(build: Path) -> dict[Path, Path]:
         Path("Core/Properties.yaml"): CORE / "Properties.yaml",
         Path("linkml/consolidated-reference.yaml"): DIST / "consolidated-reference.yaml",
         Path("linkml/derived-fdp.yaml"): DIST / "derived-fdp.yaml",
+        Path("excel") / EXCEL_FILENAME: Path("dist/excel") / EXCEL_FILENAME,
         MANIFEST: DIST / MANIFEST,
     })
     actual = {p.relative_to(build) for p in build.rglob("*") if p.is_file()}
-    if len(paths) != 31 or set(paths) != actual:
+    if len(paths) != 32 or set(paths) != actual:
         raise ValueError(f"Unexpected package contents: missing={sorted(set(paths) - actual)}, "
                          f"extra={sorted(actual - set(paths))}")
     return paths
@@ -113,9 +114,9 @@ def sync(root: Path, *, write: bool = False, strict_manifest_bytes: bool = False
             raise ValueError("Artifact drift detected:\n" + "\n".join(problems))
         action = "Wrote and verified" if write else "Verified"
         if strict_manifest_bytes:
-            print(f"{action} 31/31 artifacts byte-for-byte; no stale Turtle files.")
+            print(f"{action} 32/32 artifacts byte-for-byte; no stale Turtle files.")
         else:
-            print(f"{action} 30/30 artifact bytes + manifest structure; no stale Turtle files.")
+            print(f"{action} 31/31 artifact bytes + manifest structure; no stale Turtle files.")
 
 
 def main() -> int:

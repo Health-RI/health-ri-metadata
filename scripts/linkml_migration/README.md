@@ -6,10 +6,11 @@ These scripts are used for regeneration and verification. They read the authorit
 |---|---|
 | [compose_profile.py](compose_profile.py) | Validates the profile and vocabulary contracts, resolves the Reference schema and composes isolated Reference and FDP exports |
 | [generate_shacl.py](generate_shacl.py) | Uses the derived FDP model and Health-RI SHACL adapter to generate named class/property shapes |
-| [package_artifacts.py](package_artifacts.py) | Builds all 31 artifacts, including pieces, bundles, combined graph, configuration, LinkML exports and manifest, into an absent or empty output directory |
+| [generate_excel.py](generate_excel.py) | Renders the human-readable Reference workbook from SchemaView and vocabulary guidance |
+| [package_artifacts.py](package_artifacts.py) | Builds all 32 artifacts, including pieces, bundles, combined graph, configuration, LinkML exports, Excel workbook and manifest, into an absent or empty output directory |
 | [sync_artifacts.py](sync_artifacts.py) | Synchronizes generated files with committed outputs (`--write`) or reports drift without editing them (`--check`) |
 
-All four tools run directly from this repository's qualified Python environment; the separate `metadata-automation` package and its legacy Excel/SeMPyRO environment are not required.
+All five tools run directly from this repository's qualified Python environment; the separate `metadata-automation` package and its legacy Excel/SeMPyRO environment are not required.
 
 Run the following from the repository root using the qualified environment:
 

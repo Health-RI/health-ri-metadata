@@ -19,7 +19,7 @@ See the [human-readable specification](https://health-ri.github.io/metadata-docu
 
 The [latest model release](https://github.com/Health-RI/health-ri-metadata/releases/latest) contains the published workbooks and SHACL shapes. See [which SHACL shapes to use](https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation%28shacl%29/Core/README.md#which-shapes-should-i-use).
 
-**Active LinkML workflow:** composition, SHACL generation, packaging, synchronization and their CI checks run in this repository. No separate `metadata-automation` installation or action is required. The human-readable specification remains in `metadata-documentation`, which consumes the published Reference LinkML export and vocabulary guidance, not the derived FDP schema.
+**Active LinkML workflow:** composition, SHACL generation, packaging, synchronization and their CI checks run in this repository. No separate `metadata-automation` installation or action is required. The human-readable online specification remains in `metadata-documentation`, which consumes the published Reference LinkML export and vocabulary guidance, not the derived FDP schema. A generated [Reference Excel workbook](dist/excel/Health-RI_Reference.xlsx) is also available for review; it is not an authoritative input.
 
 ## Repository structure
 
