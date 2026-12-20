@@ -1,13 +1,41 @@
 name: Automated SHACL validation testing
 on:
   workflow_dispatch:
+    inputs:
+      shacl:
+        description: Regenerate SHACL and Properties.yaml
+        type: boolean
+        default: true
+      excel:
+        description: Regenerate Reference Excel
+        type: boolean
+        default: true
+      uml:
+        description: Regenerate PlantUML and Mermaid diagrams
+        type: boolean
+        default: true
+      html:
+        description: Prepare synchronized Reference documentation
+        type: boolean
+        default: false
+      mode:
+        description: Preview without writes, or commit selected outputs
+        type: choice
+        options: [preview, commit]
+        default: preview
   pull_request:
   push:
+permissions:
+  contents: read
+  pull-requests: read
 jobs:
   ci:
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -47,6 +75,8 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends git ca-certificates curl openjdk-21-jre-headless graphviz fontconfig fonts-dejavu-core fonts-liberation libnss3 libnspr4 libexpat1
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24.24.0'
@@ -69,3 +99,44 @@ jobs:
               --mmdc "$DIAGRAM_TOOLS/node_modules/.bin/mmdc" \
               --puppeteer-config "$DIAGRAM_TOOLS/puppeteer.json"
           done
+
+  manual:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'pedropaulofb/health-ri-metadata'
+    uses: ./.github/workflows/regenerate.yml
+    with:
+      source_sha: ${{ github.sha }}
+      source_branch: ${{ github.ref_name }}
+      shacl: ${{ inputs.shacl }}
+      excel: ${{ inputs.excel }}
+      uml: ${{ inputs.uml }}
+      html: ${{ inputs.html }}
+      mode: ${{ inputs.mode }}
+    secrets:
+      LINKML_APP_PRIVATE_KEY: ${{ secrets.LINKML_APP_PRIVATE_KEY }}
+
+  manual-documentation:
+    needs: manual
+    if: github.event_name == 'workflow_dispatch' && inputs.html && github.repository == 'pedropaulofb/health-ri-metadata'
+    uses: ./.github/workflows/documentation-sync.yml
+    with:
+      source_sha: ${{ needs.manual.outputs.source_sha }}
+      source_branch: ${{ github.ref_name }}
+      mode: ${{ inputs.mode }}
+    secrets:
+      LINKML_APP_PRIVATE_KEY: ${{ secrets.LINKML_APP_PRIVATE_KEY }}
+
+  accepted-documentation:
+    needs: [ci, diagrams]
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'pedropaulofb/health-ri-metadata' &&
+      (github.ref_name == 'linkml/automated-regeneration' || github.ref_name == 'linkml/phase-5-cutover') &&
+      vars.LINKML_DOCUMENTATION_SYNC_ENABLED == 'true'
+    uses: ./.github/workflows/documentation-sync.yml
+    with:
+      source_sha: ${{ github.sha }}
+      source_branch: ${{ github.ref_name }}
+      previous_sha: ${{ github.event.before }}
+      mode: commit
+    secrets:
+      LINKML_APP_PRIVATE_KEY: ${{ secrets.LINKML_APP_PRIVATE_KEY }}

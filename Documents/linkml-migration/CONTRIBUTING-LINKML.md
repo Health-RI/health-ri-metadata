@@ -54,3 +54,28 @@ For a documentation release, coordinate the update in the separate `metadata-doc
 ## Proposing changes without editing YAML
 
 A spreadsheet may be used for collecting or discussing proposals from non-technical contributors, but it is not an authoritative input or a supported generation bridge. A maintainer translates approved proposals into reviewed YAML changes in Git, regenerates the outputs, and verifies the PR.
+
+## Selectable and automatic regeneration on the fork
+
+See the [Actions workflow guide](../../.github/workflows/README.md#linkml-regeneration-and-documentation-synchronization-fork-qualification)
+for the proposed fork-only automation, setup and safety checks. Automatic
+regeneration commits generated changes to an authorized PR head. After a
+merged PR passes CI, documentation synchronization prepares a separate PR
+pinned to the resulting Reference revision. Existing read-only checks remain
+authoritative.
+
+For a local, non-writing preview of selected publications (output directory
+must be outside the repository):
+
+```bash
+python -m scripts.linkml_migration.regenerate --root . \
+  --output-dir /tmp/healthri-preview --preview --select shacl excel
+```
+
+Include `uml` and provide the qualified `--plantuml-jar`, `--mmdc` and
+`--puppeteer-config` paths from the renderer setup to preview diagrams.
+Commit-mode local regeneration uses `--write` with all renderer paths: the
+full package and diagrams are built and compared first, and a partial selection
+is rejected if any unselected publication would drift. The scratch output
+directory contains the generated changes. Continue to run the local quality
+gate before committing.

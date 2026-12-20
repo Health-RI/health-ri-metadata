@@ -1,0 +1,39 @@
+name: Regenerate LinkML pull request
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [linkml/automated-regeneration, linkml/phase-5-cutover]
+    paths:
+      - schema/**
+      - profiles/fdp.yaml
+      - vocabularies/vocabularies.yaml
+      - .linkmllint.yaml
+      - 'Formalisation(shacl)/Core/ValueLists/*.tsv'
+      - scripts/linkml_migration/**
+permissions:
+  contents: read
+concurrency:
+  group: linkml-regenerate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  regenerate:
+    # No privileged automation on external PRs. A same-fork PR must be
+    # Pedro's and the exact head branch must be explicitly permitted.
+    if: >-
+      github.repository == 'pedropaulofb/health-ri-metadata' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'pedropaulofb' &&
+      (github.actor == 'pedropaulofb' || github.actor == vars.LINKML_APP_BOT_LOGIN) &&
+      vars.LINKML_AUTOMATION_ENABLED == 'true' &&
+      contains(format(',{0},', vars.LINKML_WRITE_BRANCHES), format(',{0},', github.event.pull_request.head.ref))
+    uses: ./.github/workflows/regenerate.yml
+    with:
+      source_sha: ${{ github.event.pull_request.head.sha }}
+      source_branch: ${{ github.event.pull_request.head.ref }}
+      shacl: true
+      excel: true
+      uml: true
+      html: false
+      mode: commit
+    secrets:
+      LINKML_APP_PRIVATE_KEY: ${{ secrets.LINKML_APP_PRIVATE_KEY }}
