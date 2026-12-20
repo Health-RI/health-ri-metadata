@@ -24,7 +24,7 @@ source .venv/bin/activate
 python -m pip install .
 ```
 
-1. Edit the appropriate authoritative source(s). Keep Reference semantics separate from FDP overrides and vocabulary policy.
+1. Edit the appropriate authoritative source(s). Use the [which file should I edit?](../../schema/README.md#which-file-should-i-edit) table to choose the right file. Keep Reference semantics separate from FDP overrides and vocabulary policy.
 2. Regenerate and verify the complete distribution:
 
 ```bash
