@@ -23,10 +23,12 @@ if __package__:
     from .compose_profile import (PUBLISHED_PREFIXES, compose, expand, flattened,
                                   load_config, require)
     from .generate_shacl import generate, shape_iri, property_iri
+    from .generate_excel import EXCEL_FILENAME, generate_excel
 else:
     from compose_profile import (PUBLISHED_PREFIXES, compose, expand, flattened,
                                  load_config, require)
     from generate_shacl import generate, shape_iri, property_iri
+    from generate_excel import EXCEL_FILENAME, generate_excel
 
 PROFILE = Path("profiles/fdp.yaml")
 VOCAB = Path("vocabularies/vocabularies.yaml")
@@ -146,7 +148,7 @@ def package(root: Path, output_dir: Path, schema_dir: Path = SCHEMA_DIR) -> Path
         schema_dir = root / schema_dir
     require(not output_dir.exists() or (output_dir.is_dir() and not any(output_dir.iterdir())),
             f"Output directory must be absent or empty: {output_dir}")
-    profile, vocab, _ = load_config(root, PROFILE, VOCAB, schema_dir)
+    profile, vocab, vocab_schema = load_config(root, PROFILE, VOCAB, schema_dir)
     require(profile["scope"] == vocab["scope"] == "full", "Parallel packaging requires scope: full")
     packaging = profile["packaging"]
     require(packaging["schema_version"] == MODEL_VERSION and vocab["baseline_commit"] == BASELINE,
@@ -186,13 +188,17 @@ def package(root: Path, output_dir: Path, schema_dir: Path = SCHEMA_DIR) -> Path
     properties.write_text(yaml.safe_dump(properties_document(packaging), sort_keys=False,
                                         allow_unicode=True, explicit_start=True), encoding="utf-8")
 
-    # 6. Manifest: no timestamp, absolute paths or self-referential digest.
+    # 6. Human-readable Reference workbook, using the freshly composed schema.
+    excel = generate_excel(reference, root, profile, vocab, vocab_schema,
+                           output_dir / "excel" / EXCEL_FILENAME)
+
+    # 7. Manifest: no timestamp, absolute paths or self-referential digest.
     manifest = {
         "manifest_schema_version": "1.0.0", "model_version": MODEL_VERSION,
         "baseline_anchor_commit": BASELINE,
         "toolchain": {"python": platform.python_version(),
                       **{name: version(name) for name in
-                         ("linkml", "linkml-runtime", "rdflib", "pyshacl", "PyYAML", "jsonschema")}},
+                         ("linkml", "linkml-runtime", "rdflib", "pyshacl", "PyYAML", "jsonschema", "openpyxl")}},
         "authoritative_sources": source_records,
         "generated_artifacts": {
             "linkml": [file_record(p, output_dir) for p in sorted((reference, derived))],
@@ -200,6 +206,7 @@ def package(root: Path, output_dir: Path, schema_dir: Path = SCHEMA_DIR) -> Path
             "fdp_bundles": [file_record(p, output_dir, bundles[p]) for p in sorted(bundles)],
             "validation": [file_record(validation, output_dir, validated_combined)],
             "config": [file_record(properties, output_dir)],
+            "excel": [file_record(excel, output_dir)],
         },
     }
     manifest_path = output_dir / "release-manifest.json"

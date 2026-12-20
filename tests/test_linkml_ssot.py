@@ -231,7 +231,7 @@ def test_cross_seed_determinism_and_manifest(builds):
     first, second = builds
     paths = artifact_paths(first)
     assert paths == artifact_paths(second)
-    assert len(paths) == 31
+    assert len(paths) == 32
     for name in paths:
         assert (first / name).read_bytes() == (second / name).read_bytes(), name
         if name != Path("release-manifest.json"):
@@ -249,9 +249,9 @@ def test_cross_seed_determinism_and_manifest(builds):
     assert len(sources) == 10 and {r["path"] for r in sources} == expected_sources
     groups = manifest["generated_artifacts"]
     assert {k: len(v) for k, v in groups.items()} == {
-        "linkml": 2, "pieces": 19, "fdp_bundles": 7, "validation": 1, "config": 1}
+        "linkml": 2, "pieces": 19, "fdp_bundles": 7, "validation": 1, "config": 1, "excel": 1}
     records = [r for group in groups.values() for r in group]
-    assert len(records) == 30
+    assert len(records) == 31
     assert {Path(r["path"]) for r in records} == set(paths) - {Path("release-manifest.json")}
     for record, path in [(r, ROOT / r["path"]) for r in sources] + [
             (r, ROOT / paths[Path(r["path"])]) for r in records]:
@@ -310,7 +310,7 @@ def test_package_rejects_inline_poc(tmp_path):
         package(root, output, CONTRACTS)
     assert not output.exists() or not any(p.is_file() for p in output.rglob("*"))
 
-@pytest.mark.parametrize("script", ["compose_profile", "generate_shacl", "package_artifacts", "sync_artifacts"])
+@pytest.mark.parametrize("script", ["compose_profile", "generate_shacl", "package_artifacts", "sync_artifacts", "generate_excel"])
 def test_pipeline_cli_help(tmp_path, script):
     result = run([sys.executable, SCRIPTS / f"{script}.py", "--help"], cwd=tmp_path)
     assert result.returncode == 0, result.stdout + result.stderr
@@ -371,7 +371,7 @@ def test_sync_explicit_contracts_and_byte_drift(isolated, tmp_path):
     # non-default location. Never modify the tracked artifacts during the test.
     shutil.copytree(schemas, root / "contracts")
     shutil.copy2(ROOT / ".linkmllint.yaml", root / ".linkmllint.yaml")
-    shutil.copytree(DIST, root / DIST.relative_to(ROOT))
+    shutil.copytree(ROOT / "dist", root / "dist")
     for directory in ("PiecesShape", "FairDataPointShape", "ValidationShape"):
         shutil.copytree(CORE / directory, root / CORE.relative_to(ROOT) / directory)
     shutil.copy2(CORE / "Properties.yaml", root / CORE.relative_to(ROOT) / "Properties.yaml")
@@ -380,6 +380,11 @@ def test_sync_explicit_contracts_and_byte_drift(isolated, tmp_path):
     original = target.read_bytes()
     target.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
     changed = target.read_bytes()
+    excel_relative = Path("dist/excel/Health-RI_Reference.xlsx")
+    excel = root / excel_relative
+    excel_original = excel.read_bytes()
+    excel_changed = excel_original[:-1] + bytes([excel_original[-1] ^ 1])
+    excel.write_bytes(excel_changed)
     command = [sys.executable, SCRIPTS / "sync_artifacts.py", "--root", root.name]
 
     # A missing explicit schema directory must fail before touching any output.
@@ -391,11 +396,14 @@ def test_sync_explicit_contracts_and_byte_drift(isolated, tmp_path):
     result = run([*command, "--check", "--schema-dir", "contracts"], cwd=tmp_path)
     assert result.returncode == 1, result.stdout + result.stderr
     assert f"byte drift: {relative_target}" in result.stderr
+    assert f"byte drift: {excel_relative}" in result.stderr
     assert target.read_bytes() == changed
+    assert excel.read_bytes() == excel_changed
 
     # Explicit absolute override must regenerate all files, including the manifest.
     result = run([*command, "--write", "--schema-dir", root / "contracts"], cwd=tmp_path)
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "31/31 artifacts byte-for-byte" in result.stdout
+    assert "32/32 artifacts byte-for-byte" in result.stdout
     assert target.read_bytes() == original
+    assert excel.read_bytes() == excel_original
     assert (ROOT / relative_target).read_bytes() == original

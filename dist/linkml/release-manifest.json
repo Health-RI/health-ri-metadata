@@ -60,6 +60,13 @@
         "size_bytes": 2048
       }
     ],
+    "excel": [
+      {
+        "path": "excel/Health-RI_Reference.xlsx",
+        "sha256": "139be76693a9fe39054d71463bc7716cbc80b6d811544a69a849a0cf38832337",
+        "size_bytes": 434125
+      }
+    ],
     "fdp_bundles": [
       {
         "meta_shacl_conforms": true,
@@ -275,6 +282,7 @@
     "jsonschema": "4.26.0",
     "linkml": "1.12.1",
     "linkml-runtime": "1.12.1",
+    "openpyxl": "3.1.5",
     "pyshacl": "0.40.2",
     "python": "3.12.16",
     "rdflib": "7.6.0"
