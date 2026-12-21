@@ -2,7 +2,7 @@ name: Regenerate LinkML pull request
 on:
   pull_request:
     types: [opened, reopened, synchronize]
-    branches: [linkml/automated-regeneration, linkml/phase-5-cutover]
+    branches: [linkml/consolidated-metadata-docs]
     paths:
       - schema/**
       - profiles/fdp.yaml
@@ -10,6 +10,9 @@ on:
       - .linkmllint.yaml
       - 'Formalisation(shacl)/Core/ValueLists/*.tsv'
       - scripts/linkml_migration/**
+      - docs/src/python/LinkML_To_Html.py
+      - docs/src/python/links.json
+      - docs/src/python/requirements.txt
 permissions:
   contents: read
 concurrency:
@@ -33,7 +36,7 @@ jobs:
       shacl: true
       excel: true
       uml: true
-      html: false
+      html: true
       mode: commit
     secrets:
       LINKML_APP_PRIVATE_KEY: ${{ secrets.LINKML_APP_PRIVATE_KEY }}

@@ -1,0 +1,454 @@
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Property label</th>
+      <th>Definition</th>
+      <th>Property URI</th>
+      <th>Range</th>
+      <th>Cardinality</th>
+      <th>Usage note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>access rights</td>
+      <td>Information about who can access the resource or an indication of its security status.</td>
+      <td>dct:accessRights</td>
+      <td>dct:RightsStatement (IRI)</td>
+      <td>1</td>
+      <td>Information that indicates whether the Dataset is publicly accessible, has access restrictions or is not public. One of the three options must be used: public, restricted, non-public.&nbsp;&nbsp;&nbsp;&nbsp; Open Data (Public): The dataset is available under general open data rules, such as those covered by the High Value Datasets Implementing Regulation.&nbsp;&nbsp;&nbsp;&nbsp; Protected Data (Restricted): The dataset contains protected data and is accessible only under specific conditions, as outlined in regulations like the Data Governance Act.&nbsp;&nbsp;&nbsp;&nbsp; Sensitive Data (Non-public): The dataset includes resources that may contain sensitive or personal information, falling under regulations such as the EHDS Regulation. Since most data contain personal information, these datasets will need to take the value 'non-public' for the access rights property.<br><br><strong>Controlled vocabulary:</strong> <a href="http://publications.europa.eu/resource/authority/access-right">http://publications.europa.eu/resource/authority/access-right</a><br></td>
+    </tr>
+    <tr>
+      <td>alternative</td>
+      <td>An alternative name for the dataset.</td>
+      <td>dct:alternative</td>
+      <td>rdfs:Literal</td>
+      <td>0..n</td>
+      <td>This property contains an alternative name for the Dataset. This property can be repeated for parallel language versions of the alternative name.</td>
+    </tr>
+    <tr>
+      <td>analytics</td>
+      <td>An analytics distribution of the dataset.</td>
+      <td>healthdcatap:analytics</td>
+      <td>dcat:Distribution</td>
+      <td>0..n</td>
+      <td>Publishers are encouraged to provide URLs pointing to document repositories where users can access or request associated resources such as technical reports of the dataset, quality measurements, usability indicators, etc. Note that HealthDCAT-AP also mentions API endpoints or analytics services, but these would be Data Services rather than Distributions.</td>
+    </tr>
+    <tr>
+      <td>anatomical location covered</td>
+      <td>Relates a dataset to an anatomical class that is Anatomical structure (SNOMED CT 91723000) or one of its subclasses, describing anatomical coverage of the dataset as a whole at metadata or catalogue level.</td>
+      <td>hri:anatomicalLocationCovered</td>
+      <td>skos:Concept (IRI)</td>
+      <td>0..n</td>
+      <td>Use this property to indicate which anatomical parts of the body are covered by the Dataset. Select the relevant anatomical structure from SNOMED CT. Multiple anatomical locations can be provided. Example: A dataset containing lung imaging data can use Lung structure (http://snomed.info/id/39607008).</td>
+    </tr>
+    <tr>
+      <td>applicable legislation</td>
+      <td>The legislation that is applicable to this resource.</td>
+      <td>dcatap:applicableLegislation</td>
+      <td>eli:LegalResource (IRI)</td>
+      <td>1..n</td>
+      <td>The ELI of the EHDS was published in March 2025 and can now be included as the applicable legislation mandating that the dataset has to be made public. For health datasets, the value must include the ELI of the EHDS Regulation (http://data.europa.eu/eli/reg/2025/327/oj). As multiple pieces of legislation may apply to the resource, the maximum cardinality is not limited. Note that the relationship with other legislation is complex and is being looked into by legal experts. While the applicable legislation indicates which legislation mandates the publication of the dataset, the legal basis property (also in Datasets) describes the legal basis for initial collection and processing of (personal) data.</td>
+    </tr>
+    <tr>
+      <td>code values</td>
+      <td>Health classifications and their codes associated with the dataset</td>
+      <td>healthdcatap:hasCodeValues</td>
+      <td>skos:Concept (IRI)</td>
+      <td>0..n</td>
+      <td>Note: The use of Wikidata URIs will be replaced with free text in the next major release. Inside this property, you can provide the coding system of the dataset in the form of a Wikidata URI (example: https://www.wikidata.org/entity/P494 for ICD-10 ID) and the URI of the value that describes the dataset (example: https://icd.who.int/browse10/2019/en#/Y59.0 for viral vaccines).</td>
+    </tr>
+    <tr>
+      <td>coding system</td>
+      <td>Coding systems in use (e.g. ICD-10-CM, DGRs, SNOMED CT, ...)</td>
+      <td>healthdcatap:hasCodingSystem</td>
+      <td>dct:Standard (IRI)</td>
+      <td>0..n</td>
+      <td>Note: The use of Wikidata URIs will be replaced with the terms from a controlled vocabulary in the next major release. This property provides information on which coding systems are in use in your dataset. For this, Wikidata URIs must be used.</td>
+    </tr>
+    <tr>
+      <td>conforms to</td>
+      <td>An established standard to which the described resource conforms.</td>
+      <td>dct:conformsTo</td>
+      <td>dct:Standard (IRI)</td>
+      <td>0..n</td>
+      <td>Note: The use of Wikidata URIs will be replaced with the terms from a controlled vocabulary in the next major release. If your data conforms to an established standard or specification, use this property to indicate which one. The Wikidata URI of the specification must be used. Example: https://www.wikidata.org/wiki/Q19597236 for FHIR.</td>
+    </tr>
+    <tr>
+      <td>contact point</td>
+      <td>Relevant contact information for the catalogued resource.</td>
+      <td>dcat:contactPoint</td>
+      <td>vcard:Kind</td>
+      <td>1</td>
+      <td>This property points to a contact point that can answer questions about the dataset. Details on how to describe these are provided under the vcard:Kind class. Whenever possible, use general contact information (for example, from a department) instead of the contact information of an individual.</td>
+    </tr>
+    <tr>
+      <td>creator</td>
+      <td>An entity responsible for making the resource.</td>
+      <td>dct:creator</td>
+      <td>foaf:Agent</td>
+      <td>1..n</td>
+      <td>The creator (of the dataset) is the entity responsible for making the resource. According to Dutch databank and copyright law, this is in most cases the organisation/employer bearing investment risk, instead of an individual (e.g. an individual researcher). Therefore, in many cases, this might be the same Agent as the dct:publisher: the organisation (not a department or subdivision of the organisation) where the dataset was created. If there are multiple (collaborating) organisations involved in data creation, all of them can be stated as dct:creator, as the model allows more than one creator. In case you wish to credit other contributors to the dataset, you can use the prov:qualifiedAttribution property. This could be useful if you wish to indicate, for example, the funding organisation(s), collaborating organisation(s) or name specific individuals (e.g., principal investigator) involved in creating or managing the dataset.</td>
+    </tr>
+    <tr>
+      <td>description</td>
+      <td>An account of the resource.</td>
+      <td>dct:description</td>
+      <td>rdfs:Literal</td>
+      <td>1..n</td>
+      <td>Brief description of the dataset. You can repeat this property in multiple languages. Example: ‘Collection of physiological data of Healthy Brain Study participants. This collection includes measurements via biowearables for heart rate, oxygenation, systolic and diastolic measures and stress levels.’</td>
+    </tr>
+    <tr>
+      <td>distribution</td>
+      <td>An available Distribution for the Dataset.</td>
+      <td>dcat:distribution</td>
+      <td>dcat:Distribution</td>
+      <td>0..n</td>
+      <td>Metadata element used as a key link to the class Distribution.</td>
+    </tr>
+    <tr>
+      <td>documentation</td>
+      <td>A page or document about this thing.</td>
+      <td>foaf:page</td>
+      <td>foaf:Document (IRI)</td>
+      <td>0..n</td>
+      <td>The value of this property is the IRI pointing to the web page or document about the dataset.</td>
+    </tr>
+    <tr>
+      <td>domain of the data</td>
+      <td>In this context, the definition should be considered as: The data domain(s) present in the Dataset.</td>
+      <td>edam:has_topic</td>
+      <td>skos:Concept (IRI)</td>
+      <td>0..n</td>
+      <td>Select data domain(s) from the predefined value list, available at this link: https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation(shacl)/Core/ValueLists/edam-has-topic.tsv A data domain refers to the broader scientific or health-related area covered by the Dataset. Select the domain that best represents the Dataset as a whole, rather than a specific data element within it. If the dataset contains data from more than one domain, you can select multiple. See the property "measurement technique" for more information about the technique(s) used to generate the data in the Dataset.</td>
+    </tr>
+    <tr>
+      <td>frequency</td>
+      <td>The frequency with which items are added to a collection.</td>
+      <td>dct:accrualPeriodicity</td>
+      <td>skos:Concept (IRI)</td>
+      <td>0..1</td>
+      <td>The value of this property should be the IRI from the listed controlled vocabulary indicating the frequency at which the dataset is updated. For example: http://publications.europa.eu/resource/authority/frequency/WEEKLY<br><br><strong>Controlled vocabulary:</strong> <a href="http://publications.europa.eu/resource/authority/frequency">http://publications.europa.eu/resource/authority/frequency</a><br></td>
+    </tr>
+    <tr>
+      <td>geographical coverage</td>
+      <td>Spatial characteristics of the resource.</td>
+      <td>dct:spatial</td>
+      <td>dct:Location (IRI)</td>
+      <td>0..n</td>
+      <td>The EU Vocabularies Named Authority Lists MAY be used for continents, countries and places that are in those lists. If a particular location is not in any of those lists, GeoNames URIs MAY be used. For districts or neighbourhoods in NL, the Dutch vocabulary can be used. However, it might in many cases be desirable to keep the geographical coverage broader (e.g. indicating that NL is covered), to avoid exposing detailed information about subjects' locations.<br><br><strong>Controlled vocabulary:</strong> <a href="https://vocabs.cbs.nl/nl/">https://vocabs.cbs.nl/nl/</a><br><a href="https://publications.europa.eu/resource/authority/continent">https://publications.europa.eu/resource/authority/continent</a><br><a href="https://publications.europa.eu/resource/authority/country">https://publications.europa.eu/resource/authority/country</a><br><a href="https://publications.europa.eu/resource/authority/place">https://publications.europa.eu/resource/authority/place</a><br><a href="http://sws.geonames.org/">http://sws.geonames.org/</a><br></td>
+    </tr>
+    <tr>
+      <td>has version</td>
+      <td>This resource has a more specific, versioned resource.</td>
+      <td>dcat:hasVersion</td>
+      <td>dcat:Dataset</td>
+      <td>0..n</td>
+      <td>Indicate the dataset that is another version of the current dataset.</td>
+    </tr>
+    <tr>
+      <td>health condition of interest</td>
+      <td>Relates a dataset to a SNOMED CT, ICD-10, ICD-11, or ORPHAcode concept representing a disease, disorder, or other clinical condition that the dataset concerns as a whole.</td>
+      <td>hri:healthConditionOfInterest</td>
+      <td>skos:Concept (IRI)</td>
+      <td>0..n</td>
+      <td>Use this property to describe health conditions of interest in dataset-level metadata. Multiple values may be provided. Select only SNOMED CT, ICD-10, ICD-11, or ORPHAcode concepts that represent diseases, disorders, or other clinical conditions. The relation does not assert that any individual participant has been diagnosed with a condition and is not intended to enumerate diagnoses in individual records. Example: A Dataset concerning myocardial infarction can use http://snomed.info/id/22298006.</td>
+    </tr>
+    <tr>
+      <td>health theme</td>
+      <td>A category of the Dataset or tag describing the Dataset.</td>
+      <td>healthdcatap:healthTheme</td>
+      <td>skos:Concept (IRI)</td>
+      <td>0..n</td>
+      <td>Note: The use of Wikidata URIs will be replaced with the terms from a controlled vocabulary in the next major release. This property is a structured way to tag the dataset with different health themes. This could include, for example, the specific disease the dataset is about. More details can be provided, if desirable, in the keywords property.&nbsp;&nbsp;The Wikidata URI of the health theme must be used here.</td>
+    </tr>
+    <tr>
+      <td>identifier</td>
+      <td>An unambiguous reference to the resource within a given context.</td>
+      <td>dct:identifier</td>
+      <td>rdfs:Literal</td>
+      <td>1</td>
+      <td>Current status: Health-RI is currently working on a strategy for persistent identifiers for, among other things, datasets. Until a solid solution has been found, we propose the following temporary solution: If your data is published in a repository, enter the provided DOI (Example: https://doi.org/10.34894/ZLOYOJ). If not, use the identifier of the dataset as generated in the FAIR data point (FDP). Ensure that metadata is updated if your situation changes.</td>
+    </tr>
+    <tr>
+      <td>in series</td>
+      <td>A dataset series of which the dataset is part.</td>
+      <td>dcat:inSeries</td>
+      <td>dcat:DatasetSeries</td>
+      <td>0..n</td>
+      <td>This property points to the Dataset Series of which the Dataset is part.</td>
+    </tr>
+    <tr>
+      <td>is referenced by</td>
+      <td>A related resource that references, cites, or otherwise points to the described resource.</td>
+      <td>dct:isReferencedBy</td>
+      <td>rdfs:Resource (IRI)</td>
+      <td>0..n</td>
+      <td>The value of this property is the IRI of the DOI for the publication or other related resource. For example: https://doi.org/10.1186/s13690-021-00709-x</td>
+    </tr>
+    <tr>
+      <td>keyword</td>
+      <td>A keyword or tag describing the resource.</td>
+      <td>dcat:keyword</td>
+      <td>rdfs:Literal</td>
+      <td>1..n</td>
+      <td>Add keywords to increase dataset discoverability. You can include keywords in different languages, submitting each keyword as a separate entry. Example: Physiological measures, Heart Rate, Stress Measures.</td>
+    </tr>
+    <tr>
+      <td>landing page</td>
+      <td>A web page that provides access to the Dataset, its Distributions and/or additional information.</td>
+      <td>dcat:landingPage</td>
+      <td>foaf:Document (IRI)</td>
+      <td>0..n</td>
+      <td>Use this property for the main human-readable web page for the Dataset at the original data provider. Use dct:identifier or adms:identifier for identifiers of the Dataset, such as a DOI; use dcat:accessURL for access to a specific Distribution; and use relationship properties for links to related resources. foaf:page is a general property for pages about a resource, while dcat:landingPage specifically identifies the Dataset’s main web entry point. Example: For an EGA Dataset, dcat:landingPage points to the corresponding human-readable EGA Dataset page, like https://ega-archive.org/datasets/EGAD00001005083.</td>
+    </tr>
+    <tr>
+      <td>language</td>
+      <td>A language of the resource.</td>
+      <td>dct:language</td>
+      <td>dct:LinguisticSystem (IRI)</td>
+      <td>0..n</td>
+      <td>The language of the Dataset. For this property, the values from the EU Vocabularies Languages Named Authority List must be used. If your Dataset contains multiple languages, this property can be repeated. <br><br><strong>Controlled vocabulary:</strong> <a href="http://publications.europa.eu/resource/authority/language">http://publications.europa.eu/resource/authority/language</a><br></td>
+    </tr>
+    <tr>
+      <td>legal basis</td>
+      <td>Indicates use or applicability of a Legal Basis.</td>
+      <td>dpv:hasLegalBasis</td>
+      <td>dpv:LegalBasis (IRI)</td>
+      <td>0..n</td>
+      <td>The legal basis can be provided as a value from the DPV taxonomy (see the Controlled vocabulary column). While the applicable legislation indicates which legislation mandates the publication of the dataset, the legal basis property describes the legal basis for initial collection and processing of (personal) data. This property should always be filled if the dataset contains personal data and the applicable legislation is GDPR. An example value for this property could be dpv:Consent.<br><br><strong>Controlled vocabulary:</strong> <a href="https://w3c.github.io/dpv/2.0/dpv/modules/legal_basis.html#vocab-legal-basis">https://w3c.github.io/dpv/2.0/dpv/modules/legal_basis.html#vocab-legal-basis</a><br></td>
+    </tr>
+    <tr>
+      <td>maximum typical age</td>
+      <td>Maximum typical age of the population within the dataset</td>
+      <td>healthdcatap:maxTypicalAge</td>
+      <td>xsd:nonNegativeInteger</td>
+      <td>0..1</td>
+      <td>The approximate maximum age of subjects in the dataset, if applicable. Approximate age is given to protect potentially sensitive information of subjects in the dataset.</td>
+    </tr>
+    <tr>
+      <td>minimum typical age</td>
+      <td>Minimum typical age of the population within the dataset</td>
+      <td>healthdcatap:minTypicalAge</td>
+      <td>xsd:nonNegativeInteger</td>
+      <td>0..1</td>
+      <td>The approximate minimum age of subjects in the dataset, if applicable. Approximate age is given to protect potentially sensitive information of subjects in the dataset.</td>
+    </tr>
+    <tr>
+      <td>measurement technique</td>
+      <td>A technique, method or technology used in a Dataset.</td>
+      <td>schema:measurementTechnique</td>
+      <td>skos:Concept (IRI)</td>
+      <td>0..n</td>
+      <td>Select one or more suitable values from the value list to indicate the technique(s) used to generate data in the dataset. The value list is available at this link: https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation(shacl)/Core/ValueLists/schema-measurement-technique.tsv</td>
+    </tr>
+    <tr>
+      <td>modification date</td>
+      <td>Date on which the resource was changed.</td>
+      <td>dct:modified</td>
+      <td>xsd:dateTime</td>
+      <td>0..1</td>
+      <td>This property indicates changes to the dataset, not the metadata record. An absent value may mean the resource hasn't changed since publication, the modification date is unknown, or the resource is continuously updated.</td>
+    </tr>
+    <tr>
+      <td>number of records</td>
+      <td>Size of the dataset in terms of the number of records</td>
+      <td>healthdcatap:numberOfRecords</td>
+      <td>xsd:nonNegativeInteger</td>
+      <td>0..1</td>
+      <td>Number of records inside a Dataset.</td>
+    </tr>
+    <tr>
+      <td>number of unique individuals</td>
+      <td>Number of records for unique individuals.</td>
+      <td>healthdcatap:numberOfUniqueIndividuals</td>
+      <td>xsd:nonNegativeInteger</td>
+      <td>0..1</td>
+      <td>This property is not mandatory, since not all datasets might include data from individuals.</td>
+    </tr>
+    <tr>
+      <td>other identifier</td>
+      <td>Links a resource to an adms:Identifier class.</td>
+      <td>adms:identifier</td>
+      <td>adms:Identifier</td>
+      <td>0..n</td>
+      <td>Examples of secondary identifiers include MAST/ADS, DataCite, DOI, EZID or W3ID (if not used for the original identifier). This property makes use of another small class: adms:Identifier, where you provide the identifier and the name of the identifier schema (e.g. DOI).</td>
+    </tr>
+    <tr>
+      <td>personal data</td>
+      <td>Indicates association with Personal Data.</td>
+      <td>dpv:hasPersonalData</td>
+      <td>dpv:PersonalData (IRI)</td>
+      <td>0..n</td>
+      <td>The different types of personal information that are collected in the dataset can be indicated with this property. Values can be picked from the DPV taxonomy (see the Controlled vocabulary column). For example: dpv-pd:Gender<br><br><strong>Controlled vocabulary:</strong> <a href="https://w3c.github.io/dpv/2.0/pd/">https://w3c.github.io/dpv/2.0/pd/</a><br></td>
+    </tr>
+    <tr>
+      <td>population coverage</td>
+      <td>A definition of the population within the dataset</td>
+      <td>healthdcatap:populationCoverage</td>
+      <td>rdfs:Literal</td>
+      <td>0..n</td>
+      <td>This field is a free-text description of the population covered in the dataset. For example, "Adults aged 18–65 diagnosed with type 2 diabetes in the Netherlands between 2015 and 2020".</td>
+    </tr>
+    <tr>
+      <td>provenance</td>
+      <td>A statement about the lineage of a Dataset.</td>
+      <td>dct:provenance</td>
+      <td>dct:ProvenanceStatement</td>
+      <td>0..n</td>
+      <td>Information about how the data was collected, including methodologies, tools, and protocols used. This property can be repeated for different versions of the provenance (e.g. in different languages). This is where the collection-method statements not captured by dedicated properties can be listed.</td>
+    </tr>
+    <tr>
+      <td>publisher</td>
+      <td>An entity responsible for making the resource available.</td>
+      <td>dct:publisher</td>
+      <td>foaf:Agent</td>
+      <td>1</td>
+      <td>This property identifies the organisation or individual responsible for making the dataset available. For datasets, this is typically the employer of the data creators. In simple cases, the dataset publisher may be the same as the catalogue publisher. In more complex settings, such as when datasets come from multiple institutions within a consortium, the consortium should be listed as the publisher where possible. If no formal consortium can be specified, provide information about the contributing organisations or individuals under dct:creator instead. For more details, refer to the Agent class.</td>
+    </tr>
+    <tr>
+      <td>purpose</td>
+      <td>Indicates association with Purpose.</td>
+      <td>dpv:hasPurpose</td>
+      <td>dpv:Purpose (IRI)</td>
+      <td>0..n</td>
+      <td>One or more categories or sub-categories of purposes can be chosen from the taxonomy provided by dpv (see the Controlled vocabulary column). Try to be as specific as possible. An example value could be dpv:ResearchAndDevelopment.<br><br><strong>Controlled vocabulary:</strong> <a href="https://w3c.github.io/dpv/2.1/dpv/#vocab-purposes">https://w3c.github.io/dpv/2.1/dpv/#vocab-purposes</a><br></td>
+    </tr>
+    <tr>
+      <td>qualified attribution</td>
+      <td>Attribution is the ascribing of an entity to an agent.</td>
+      <td>prov:qualifiedAttribution</td>
+      <td>prov:Attribution</td>
+      <td>0..n</td>
+      <td>This property makes use of another small class (prov:Attribution). There, you can choose one of the roles as listed in the controlled vocabulary and link that to a specific Agent (expressed with foaf:Agent). Repeat this property if you wish to specify multiple roles for the same agent. Refer to the Attribution class for more information on how to fill this in. Use this property if you would like to indicate the funder of the dataset (or of the research project that resulted in its creation). The value for role in the Attribution class then becomes: https://standards.iso.org/iso/19115/resources/Codelists/gml/CI_RoleCode.xml#funder</td>
+    </tr>
+    <tr>
+      <td>qualified relation</td>
+      <td>Link to a description of a relationship with another resource.</td>
+      <td>dcat:qualifiedRelation</td>
+      <td>dcat:Relationship</td>
+      <td>0..n</td>
+      <td>This property makes use of another small class (dcat:Relationship), in which you can indicate the related resource (via its identifier) and the nature of the relation (based on a controlled vocabulary, which is described in the information of the class).</td>
+    </tr>
+    <tr>
+      <td>quality annotation</td>
+      <td>Refers to a quality annotation.</td>
+      <td>dqv:hasQualityAnnotation</td>
+      <td>dqv:QualityCertificate</td>
+      <td>0..n</td>
+      <td>This property makes use of another small class (dqv:QualityCertificate), in which you indicate the IRI of the quality certificate, linked to the described resource (via the identifier of the dataset). See that class for more information.</td>
+    </tr>
+    <tr>
+      <td>release date</td>
+      <td>Date of formal issuance of the resource.</td>
+      <td>dct:issued</td>
+      <td>xsd:dateTime</td>
+      <td>0..1</td>
+      <td>This property should point to the first known date of issuance, such as the publication date in a data repository. Example: 2023-12-10T13:16:10.246Z.</td>
+    </tr>
+    <tr>
+      <td>retention period</td>
+      <td>A temporal period during which the dataset is available for secondary use.</td>
+      <td>healthdcatap:retentionPeriod</td>
+      <td>dct:PeriodOfTime</td>
+      <td>0..1</td>
+      <td>Use this property if the Dataset is only available for secondary use for a specific period of time (e.g. due to data protection, contractual, or project constraints). This property makes use of the class dct:PeriodOfTime, in which a start and end date can be provided. If the Dataset is available indefinitely, leave the property empty (cardinality is 0..1; it is only meaningful when a retention limit applies). If only a start is known, provide dcat:startDate only (open-ended interval, as allowed by dct:PeriodOfTime). If a limit is known, provide both dcat:startDate and dcat:endDate.</td>
+    </tr>
+    <tr>
+      <td>sample</td>
+      <td>Links to a sample of an Asset (which is itself an Asset).</td>
+      <td>adms:sample</td>
+      <td>dcat:Distribution</td>
+      <td>0..n</td>
+      <td>This property makes use of the dcat:Distribution class to describe a sample distribution of the dataset, which can consist of anonymised or synthetic data, or a data dictionary provided in CSVW format. This is currently being further developed by the TEHDAS2 programme. More information can be found here: https://healthdcat-ap.github.io/#sample-distribution</td>
+    </tr>
+    <tr>
+      <td>source</td>
+      <td>A related resource from which the described resource is derived.</td>
+      <td>dct:source</td>
+      <td>dcat:Dataset</td>
+      <td>0..n</td>
+      <td>Indicate the dataset on which this described dataset is based.</td>
+    </tr>
+    <tr>
+      <td>status</td>
+      <td>The status of the Asset in the context of a particular workflow process.</td>
+      <td>adms:status</td>
+      <td>skos:Concept (IRI)</td>
+      <td>0..1</td>
+      <td>This property makes use of a controlled vocabulary to indicate the status of the described dataset. For example: http://publications.europa.eu/resource/authority/dataset-status/COMPLETED<br><br><strong>Controlled vocabulary:</strong> <a href="https://publications.europa.eu/resource/authority/dataset-status">https://publications.europa.eu/resource/authority/dataset-status</a><br></td>
+    </tr>
+    <tr>
+      <td>temporal coverage</td>
+      <td>Temporal characteristics of the resource.</td>
+      <td>dct:temporal</td>
+      <td>dct:PeriodOfTime</td>
+      <td>0..n</td>
+      <td>The start and end date of the period that the dataset covers. This property makes use of a small class: Period of Time, in which a start and end date can be given.</td>
+    </tr>
+    <tr>
+      <td>temporal resolution</td>
+      <td>Minimum time period resolvable in the dataset.</td>
+      <td>dcat:temporalResolution</td>
+      <td>xsd:duration</td>
+      <td>0..1</td>
+      <td>If the dataset is a time-series, this should correspond to the spacing of items in the series. For other kinds of datasets, this property will usually indicate the smallest time difference between items in the dataset. The time period has to be provided in the xsd:duration format.</td>
+    </tr>
+    <tr>
+      <td>theme</td>
+      <td>A main category of the resource. A resource can have multiple themes.</td>
+      <td>dcat:theme</td>
+      <td>skos:Concept (IRI)</td>
+      <td>1..n</td>
+      <td>This property should use a controlled vocabulary. In the Health Data Catalogue, all datasets will use the theme 'HEAL' (http://publications.europa.eu/resource/authority/data-theme/HEAL), but additional values from the same vocabulary are allowed.<br><br><strong>Controlled vocabulary:</strong> <a href="http://publications.europa.eu/resource/authority/data-theme">http://publications.europa.eu/resource/authority/data-theme</a><br></td>
+    </tr>
+    <tr>
+      <td>title</td>
+      <td>A name given to the resource.</td>
+      <td>dct:title</td>
+      <td>rdfs:Literal</td>
+      <td>1..n</td>
+      <td>Provide a unique title for your Dataset, which can be repeated in multiple languages. Example: Healthy Brain Study - Physiological Data</td>
+    </tr>
+    <tr>
+      <td>type</td>
+      <td>The nature or genre of the resource.</td>
+      <td>dct:type</td>
+      <td>skos:Concept (IRI)</td>
+      <td>0..n</td>
+      <td>A Dataset may be associated with multiple types. The EU Dataset-type controlled vocabulary SHOULD be used.<br><br><strong>Controlled vocabulary:</strong> <a href="http://publications.europa.eu/resource/authority/dataset-type">http://publications.europa.eu/resource/authority/dataset-type</a><br></td>
+    </tr>
+    <tr>
+      <td>variables</td>
+      <td>Links the Dataset to a CSVW TableGroup that provides a machine-readable description of the data variables.</td>
+      <td>healthdcatap:hasVariables</td>
+      <td>csvw:TableGroup</td>
+      <td>0..n</td>
+      <td>Note: The variables have been added to the Health-RI metadata schema version 2.1 for testing purposes. For now, their inclusion in the National Health Data Catalogue's front end is not yet planned. Use this property to link a structured dataset to a CSVW TableGroup that documents its data variables, columns, or fields in a machine-readable way.</td>
+    </tr>
+    <tr>
+      <td>version</td>
+      <td>The version indicator (name or identifier) of a resource.</td>
+      <td>dcat:version</td>
+      <td>rdfs:Literal</td>
+      <td>0..1</td>
+      <td>Suggested practice: track major_version.minor_version. Register a new identifier for major changes (e.g., 1.0.0 for an unchanged dataset).</td>
+    </tr>
+    <tr>
+      <td>version notes</td>
+      <td>A description of changes between this version and the previous version of the Asset.</td>
+      <td>adms:versionNotes</td>
+      <td>rdfs:Literal</td>
+      <td>0..n</td>
+      <td>Provide a short description of changes made to the dataset since the previous version.</td>
+    </tr>
+    <tr>
+      <td>was generated by</td>
+      <td>Generation is the completion of production of a new entity by an activity. This entity did not exist before generation and becomes available for usage after this generation.</td>
+      <td>prov:wasGeneratedBy</td>
+      <td>prov:Activity</td>
+      <td>0..n</td>
+      <td>N.A.</td>
+    </tr>
+  </tbody>
+</table>

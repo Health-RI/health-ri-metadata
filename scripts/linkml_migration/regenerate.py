@@ -10,13 +10,14 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 
 from . import generate_diagrams as diagrams
 from .package_artifacts import package
 from .sync_artifacts import artifact_paths, manifest_drift, stale_turtle
 
-PIPELINES = ("shacl", "excel", "uml")
+PIPELINES = ("shacl", "excel", "uml", "html")
 DIAGRAMS = Path("dist/diagrams")
 
 
@@ -55,7 +56,7 @@ def choose_changes(root: Path, publications: dict[Path, tuple[str, bytes]],
                    selected: set[str], *, preview: bool) -> dict[Path, bytes]:
     """Do not publish partial outputs against an inconsistent manifest."""
     if not selected or not selected <= set(PIPELINES):
-        raise ValueError("Select one or more local pipelines: shacl, excel, uml")
+        raise ValueError("Select one or more local pipelines: shacl, excel, uml, html")
     if preview:
         return {p: data for p, (kind, data) in publications.items() if kind in selected}
     missing = set()
@@ -83,14 +84,14 @@ def regenerate(root: Path, output: Path, selected: set[str], *, preview: bool,
                puppeteer: Path | None = None) -> list[Path]:
     root, output = root.resolve(), output.resolve()
     if not selected or not selected <= set(PIPELINES):
-        raise ValueError("Select one or more local pipelines: shacl, excel, uml")
+        raise ValueError("Select one or more local pipelines: shacl, excel, uml, html")
     if output == root or root in output.parents or output in root.parents:
         raise ValueError("Output directory must be outside the metadata working tree")
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError("Output directory must be absent or empty")
-    render = "uml" in selected or not preview
+    render = bool({"uml", "html"} & selected) or not preview
     if render and not all((jar, mmdc, puppeteer)):
-        raise ValueError("Qualified diagram tools are required for UML preview or any write")
+        raise ValueError("Qualified diagram tools are required for UML/HTML preview or any write")
     with tempfile.TemporaryDirectory(prefix="healthri-regenerate-") as directory:
         tmp = Path(directory)
         build = tmp / "package"
@@ -127,10 +128,25 @@ def regenerate(root: Path, output: Path, selected: set[str], *, preview: bool,
                 raise ValueError(f"Unexpected diagrams; remove explicitly: {sorted(actual - expected)}")
             publications.update({DIAGRAMS / p: ("uml", (rendered / p).read_bytes())
                                  for p in expected})
+            if "html" in selected or not preview:
+                # The HTML build uses the same scratch Reference export and diagram bundle.
+                copy_publications(stage, {rel: data for rel, (kind, data) in publications.items()
+                                          if kind == "uml"})
+                site = tmp / "site"
+                subprocess.run([sys.executable, str(stage / "docs/src/python/build_documentation.py"),
+                                "--root", str(stage), "--output-dir", str(site), "--preview"],
+                               check=True)
+                properties = tmp / "properties"
+                subprocess.run([sys.executable, str(stage / "docs/src/python/LinkML_To_Html.py"),
+                                "--output-dir", str(properties)], check=True)
+                publications.update({Path("docs/src/property") / p.name: ("html", p.read_bytes())
+                                     for p in properties.glob("*.html")})
         changes = choose_changes(root, publications, selected, preview=preview)
         # Expose only selected preview files or a complete safe write set.
         output.mkdir(parents=True, exist_ok=True)
         copy_publications(output, changes)
+        if preview and "html" in selected:
+            shutil.copytree(site, output / "site")
         if not preview:
             copy_publications(root, changes)
         print(f"{'Previewed' if preview else 'Synchronized'} {len(changes)} files: "

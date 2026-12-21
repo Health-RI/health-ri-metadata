@@ -1,0 +1,6 @@
+# Reference table generator and complete documentation test suite
+linkml-runtime==1.12.1
+PyYAML==6.0.5
+pandas==2.3.3
+pytest==9.2.0
+bikeshed==9.0.0

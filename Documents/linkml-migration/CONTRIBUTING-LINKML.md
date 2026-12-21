@@ -49,7 +49,7 @@ CI runs the validation, lint, synchronization, and unified tests on pushes and p
 
 The Excel workbook is regenerated and checked by the same pipeline. It displays the Reference model, including vocabulary guidance, but not FDP-specific constraints; make proposals in a copy if helpful and carry accepted changes into the YAML sources.
 
-For a documentation release, coordinate the update in the separate `metadata-documentation` repository using the generated `dist/linkml/consolidated-reference.yaml` and `vocabularies/vocabularies.yaml`, with their source commit and checksums recorded in its `src/linkml/SOURCE.json`. Do not use the derived FDP schema for the Reference property tables.
+For a documentation release, regenerate the local Reference HTML in the same repository using the [documentation guide](../../docs/src/README.md). Never use the derived FDP export for property tables.
 
 ## Proposing changes without editing YAML
 
@@ -57,12 +57,7 @@ A spreadsheet may be used for collecting or discussing proposals from non-techni
 
 ## Selectable and automatic regeneration on the fork
 
-See the [Actions workflow guide](../../.github/workflows/README.md#linkml-regeneration-and-documentation-synchronization-fork-qualification)
-for the proposed fork-only automation, setup and safety checks. Automatic
-regeneration commits generated changes to an authorized PR head. After a
-merged PR passes CI, documentation synchronization prepares a separate PR
-pinned to the resulting Reference revision. Existing read-only checks remain
-authoritative.
+See the [Actions workflow guide](../../.github/workflows/README.md) for fork-only automation, setup and safety checks. All four outputs are regenerated locally in the same PR; no separate documentation repository synchronization is needed. The guarded writeback remains disabled until explicitly authorized.
 
 For a local, non-writing preview of selected publications (output directory
 must be outside the repository):
@@ -72,10 +67,10 @@ python -m scripts.linkml_migration.regenerate --root . \
   --output-dir /tmp/healthri-preview --preview --select shacl excel
 ```
 
-Include `uml` and provide the qualified `--plantuml-jar`, `--mmdc` and
-`--puppeteer-config` paths from the renderer setup to preview diagrams.
+Include `uml` and/or `html` and provide the qualified `--plantuml-jar`, `--mmdc` and
+`--puppeteer-config` paths from the renderer setup to preview diagrams and/or the full documentation site.
 Commit-mode local regeneration uses `--write` with all renderer paths: the
-full package and diagrams are built and compared first, and a partial selection
+full package, diagrams and HTML are built and compared first, and a partial selection
 is rejected if any unselected publication would drift. The scratch output
 directory contains the generated changes. Continue to run the local quality
 gate before committing.

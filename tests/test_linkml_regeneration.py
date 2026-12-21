@@ -12,10 +12,11 @@ PUBLICATIONS = {
     Path("Core/piece.ttl"): ("shacl", b"shacl"),
     Path("dist/excel/ref.xlsx"): ("excel", b"excel"),
     Path("dist/diagrams/full.svg"): ("uml", b"uml"),
+    Path("docs/src/property/example.html"): ("html", b"html"),
     Path("dist/linkml/reference.yaml"): ("shared", b"reference"),
 }
-SELECTIONS = [set(c) for n in range(1, 4)
-              for c in combinations(("shacl", "excel", "uml"), n)]
+SELECTIONS = [set(c) for n in range(1, 5)
+              for c in combinations(("shacl", "excel", "uml", "html"), n)]
 
 
 @pytest.mark.parametrize("selected", SELECTIONS)
@@ -28,8 +29,8 @@ def test_all_local_preview_subsets(tmp_path, selected):
 
 @pytest.mark.parametrize("selected", SELECTIONS)
 def test_partial_write_rejects_stale_unselected(tmp_path, selected):
-    if selected == {"shacl", "excel", "uml"}:
-        assert len(choose_changes(tmp_path, PUBLICATIONS, selected, preview=False)) == 4
+    if selected == {"shacl", "excel", "uml", "html"}:
+        assert len(choose_changes(tmp_path, PUBLICATIONS, selected, preview=False)) == 5
     else:
         with pytest.raises(ValueError, match="Unselected publications would drift"):
             choose_changes(tmp_path, PUBLICATIONS, selected, preview=False)

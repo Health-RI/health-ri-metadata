@@ -15,9 +15,9 @@ on:
         type: boolean
         default: true
       html:
-        description: Prepare synchronized Reference documentation
+        description: Regenerate local Reference HTML and build website preview
         type: boolean
-        default: false
+        default: true
       mode:
         description: Preview without writes, or commit selected outputs
         type: choice
@@ -100,6 +100,26 @@ jobs:
               --puppeteer-config "$DIAGRAM_TOOLS/puppeteer.json"
           done
 
+  documentation:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r docs/src/python/requirements.txt
+      - run: python -m pytest -o addopts="" -v docs/src/python/tests
+      - name: Build and verify complete documentation site
+        run: python docs/src/python/build_documentation.py --check --output-dir "$RUNNER_TEMP/metadata-site"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metadata-site-preview
+          path: ${{ runner.temp }}/metadata-site
+          if-no-files-found: error
+
   manual:
     if: github.event_name == 'workflow_dispatch' && github.repository == 'pedropaulofb/health-ri-metadata'
     uses: ./.github/workflows/regenerate.yml
@@ -111,32 +131,5 @@ jobs:
       uml: ${{ inputs.uml }}
       html: ${{ inputs.html }}
       mode: ${{ inputs.mode }}
-    secrets:
-      LINKML_APP_PRIVATE_KEY: ${{ secrets.LINKML_APP_PRIVATE_KEY }}
-
-  manual-documentation:
-    needs: manual
-    if: github.event_name == 'workflow_dispatch' && inputs.html && github.repository == 'pedropaulofb/health-ri-metadata'
-    uses: ./.github/workflows/documentation-sync.yml
-    with:
-      source_sha: ${{ needs.manual.outputs.source_sha }}
-      source_branch: ${{ github.ref_name }}
-      mode: ${{ inputs.mode }}
-    secrets:
-      LINKML_APP_PRIVATE_KEY: ${{ secrets.LINKML_APP_PRIVATE_KEY }}
-
-  accepted-documentation:
-    needs: [ci, diagrams]
-    if: >-
-      github.event_name == 'push' &&
-      github.repository == 'pedropaulofb/health-ri-metadata' &&
-      (github.ref_name == 'linkml/automated-regeneration' || github.ref_name == 'linkml/phase-5-cutover') &&
-      vars.LINKML_DOCUMENTATION_SYNC_ENABLED == 'true'
-    uses: ./.github/workflows/documentation-sync.yml
-    with:
-      source_sha: ${{ github.sha }}
-      source_branch: ${{ github.ref_name }}
-      previous_sha: ${{ github.event.before }}
-      mode: commit
     secrets:
       LINKML_APP_PRIVATE_KEY: ${{ secrets.LINKML_APP_PRIVATE_KEY }}

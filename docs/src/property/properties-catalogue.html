@@ -1,0 +1,166 @@
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Property label</th>
+      <th>Definition</th>
+      <th>Property URI</th>
+      <th>Range</th>
+      <th>Cardinality</th>
+      <th>Usage note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>applicable legislation</td>
+      <td>The legislation that is applicable to this resource.</td>
+      <td>dcatap:applicableLegislation</td>
+      <td>eli:LegalResource (IRI)</td>
+      <td>0..n</td>
+      <td>N.A.</td>
+    </tr>
+    <tr>
+      <td>catalogue</td>
+      <td>A catalogue that is listed in the catalogue.</td>
+      <td>dcat:catalog</td>
+      <td>dcat:Catalog</td>
+      <td>0..n</td>
+      <td>For certain research projects, multiple catalogues may need to be organised in a nested manner. This property serves to connect the different catalogues with each other.</td>
+    </tr>
+    <tr>
+      <td>contact point</td>
+      <td>Relevant contact information for the catalogued resource.</td>
+      <td>dcat:contactPoint</td>
+      <td>vcard:Kind</td>
+      <td>1</td>
+      <td>This property points to a contact point that can answer questions about the dataset. Details on how to describe these are provided under the vcard:Kind class. Whenever possible, use general contact information (for example, from a department) instead of the contact information of an individual.</td>
+    </tr>
+    <tr>
+      <td>creator</td>
+      <td>An entity responsible for making the resource.</td>
+      <td>dct:creator</td>
+      <td>foaf:Agent</td>
+      <td>0..n</td>
+      <td>The creator is the entity responsible for making the resource. According to Dutch databank and copyright law, this is in most cases the organisation/employer bearing investment risk, instead of an individual (e.g. an individual researcher). Therefore, in many cases, this might be the same Agent as the dct:publisher: the organisation (not a department or subdivision of the organisation) where the catalogue was created. If there are multiple (collaborating) organisations involved in data creation, all of them can be stated as dct:creator, as the model allows more than one creator. Note that the Health-RI model diverges from DCAT-AP NL here, which reduces the maximum number of creators to 1. The Health-RI model allows the specification of multiple creators of a catalogue.</td>
+    </tr>
+    <tr>
+      <td>dataset</td>
+      <td>A dataset that is listed in the catalogue.</td>
+      <td>dcat:dataset</td>
+      <td>dcat:Dataset</td>
+      <td>1..n</td>
+      <td>Each catalogue contains one or more datasets. This property serves to link datasets to a catalogue. Therefore, a dataset is always contained inside a catalogue.</td>
+    </tr>
+    <tr>
+      <td>description</td>
+      <td>An account of the resource.</td>
+      <td>dct:description</td>
+      <td>rdfs:Literal</td>
+      <td>1..n</td>
+      <td>Briefly describe the catalogue and what it contains. You can repeat this in multiple languages.</td>
+    </tr>
+    <tr>
+      <td>geographical coverage</td>
+      <td>Spatial characteristics of the resource.</td>
+      <td>dct:spatial</td>
+      <td>dct:Location (IRI)</td>
+      <td>0..n</td>
+      <td>The EU Vocabularies Named Authority Lists MAY be used for continents, countries and places that are in those lists. If a particular location is not in any of those lists, GeoNames URIs MAY be used. For districts or neighbourhoods in NL, the Dutch vocabulary can be used.<br><br><strong>Controlled vocabulary:</strong> <a href="https://vocabs.cbs.nl/nl/">https://vocabs.cbs.nl/nl/</a><br><a href="https://publications.europa.eu/resource/authority/continent">https://publications.europa.eu/resource/authority/continent</a><br><a href="https://publications.europa.eu/resource/authority/country">https://publications.europa.eu/resource/authority/country</a><br><a href="https://publications.europa.eu/resource/authority/place">https://publications.europa.eu/resource/authority/place</a><br><a href="http://sws.geonames.org/">http://sws.geonames.org/</a><br></td>
+    </tr>
+    <tr>
+      <td>has part</td>
+      <td>A related resource that is included either physically or logically in the described resource.</td>
+      <td>dct:hasPart</td>
+      <td>dcat:Catalog</td>
+      <td>0..n</td>
+      <td>Use this property to establish another catalogue in this catalogue. Note that deeply nested structures should be avoided, and cannot currently be displayed in the National Health Data Catalogue.</td>
+    </tr>
+    <tr>
+      <td>home page</td>
+      <td>A homepage for some thing.</td>
+      <td>foaf:homepage</td>
+      <td>foaf:Document (IRI)</td>
+      <td>0..1</td>
+      <td>The home page of the catalogue, if available.</td>
+    </tr>
+    <tr>
+      <td>language</td>
+      <td>A language of the resource.</td>
+      <td>dct:language</td>
+      <td>dct:LinguisticSystem (IRI)</td>
+      <td>0..n</td>
+      <td>The value of this property must be an IRI from the provided controlled vocabulary. For example: http://publications.europa.eu/resource/authority/language/NLD<br><br><strong>Controlled vocabulary:</strong> <a href="http://publications.europa.eu/resource/authority/language">http://publications.europa.eu/resource/authority/language</a><br></td>
+    </tr>
+    <tr>
+      <td>licence</td>
+      <td>A legal document giving official permission to do something with the resource.</td>
+      <td>dct:license</td>
+      <td>dct:LicenseDocument (IRI)</td>
+      <td>0..1</td>
+      <td>The licence under which the catalogue (with its resource description) is made available. The licences for Distributions and Data Services are not specified here. They are specified in the licence properties of their respective classes.<br><br><strong>Controlled vocabulary:</strong> <a href="https://definities.geostandaarden.nl/dcat-ap-nl/nl/">https://definities.geostandaarden.nl/dcat-ap-nl/nl/</a><br></td>
+    </tr>
+    <tr>
+      <td>modification date</td>
+      <td>Date on which the resource was changed.</td>
+      <td>dct:modified</td>
+      <td>xsd:dateTime</td>
+      <td>0..1</td>
+      <td>N.A.</td>
+    </tr>
+    <tr>
+      <td>publisher</td>
+      <td>An entity responsible for making the resource available.</td>
+      <td>dct:publisher</td>
+      <td>foaf:Agent</td>
+      <td>1</td>
+      <td>The organisation or individual that is the holder of the intellectual property rights of a dataset. For more details about the publisher, see the class Agent. Example: Radboudumc.</td>
+    </tr>
+    <tr>
+      <td>release date</td>
+      <td>Date of formal issuance of the resource.</td>
+      <td>dct:issued</td>
+      <td>xsd:dateTime</td>
+      <td>0..1</td>
+      <td>N.A.</td>
+    </tr>
+    <tr>
+      <td>rights</td>
+      <td>Information about rights held in and over the resource.</td>
+      <td>dct:rights</td>
+      <td>dct:RightsStatement (IRI)</td>
+      <td>0..1</td>
+      <td>The rights statement should be a free-text statement placed at a web-accessible location such that the value of this property is the IRI pointing to that statement.</td>
+    </tr>
+    <tr>
+      <td>service</td>
+      <td>A service that is listed in the catalogue.</td>
+      <td>dcat:service</td>
+      <td>dcat:DataService</td>
+      <td>0..n</td>
+      <td>Some datasets may have real-time Data Services (e.g., Beacon API counting individuals). IT teams should define the relationship between the catalogue and the Data Service via this property. While crucial for interoperability, this property is not relevant for end users to collect.</td>
+    </tr>
+    <tr>
+      <td>temporal coverage</td>
+      <td>Temporal characteristics of the resource.</td>
+      <td>dct:temporal</td>
+      <td>dct:PeriodOfTime</td>
+      <td>0..n</td>
+      <td>N.A.</td>
+    </tr>
+    <tr>
+      <td>themes</td>
+      <td>A main category of the resource. A resource can have multiple themes.</td>
+      <td>dcat:themeTaxonomy</td>
+      <td>skos:ConceptScheme (IRI)</td>
+      <td>0..n</td>
+      <td>This property refers to a knowledge organisation system used to classify the Catalogue's Datasets. It must include at least the value NAL:data-theme as this is the mandatory controlled vocabulary for dcat:theme.</td>
+    </tr>
+    <tr>
+      <td>title</td>
+      <td>A name given to the resource.</td>
+      <td>dct:title</td>
+      <td>rdfs:Literal</td>
+      <td>1..n</td>
+      <td>Provide a unique title for your catalogue, which can be repeated in multiple languages. Example: Healthy Brain Study.</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,114 @@
+<!-- Document identity and version -->
+<!-- Publication date for this version. -->
+<pre class='metadata'>
+Title: Health-RI Metadata Model
+Shortname: Hri-spec
+Status: iso/TS
+Level: none
+Status Text: Health-RI metadata schema v2.1.0.
+Date: 2026-11-20
+</pre>
+
+<!-- Publication links identify HTML specification documents.
+     Model releases and SHACL sources are linked in the Permanent URLs chapter. -->
+<pre class='metadata'>
+TR: https://w3id.org/health-ri/metadata/docs
+URL: https://w3id.org/health-ri/metadata/docs/v2.1.0
+Canonical URL: https://w3id.org/health-ri/metadata/docs/v2.1.0
+Previous Version: https://w3id.org/health-ri/metadata/docs/v2.0.3
+Repository: https://w3id.org/health-ri/metadata/docs/git
+</pre>
+
+<!-- Abstract -->
+<pre class='metadata'>
+Abstract: This document specifies the Health-RI metadata schema for the National Health Data Catalogue. The schema draws on DCAT-AP NL and a draft of HealthDCAT-AP, with Health-RI-specific adaptations. It defines classes, properties, cardinalities, and controlled vocabularies for describing catalogues, datasets, data services, dataset series, distributions, and supporting entities. The specification provides definitions and usage notes to help data holders and technical implementers apply the schema consistently. These common, machine-readable resource descriptions support interoperability and help make health and life sciences data in the Netherlands findable and reusable across institutions, in line with the FAIR principles.
+</pre>
+
+<!-- Current editors: ORCID URLs are used as personal profile links. -->
+<pre class='metadata'>
+Editor: Ana Konrad, https://orcid.org/0009-0002-3089-9558
+Editor: Hannah K. Neikes, https://orcid.org/0000-0001-8306-0380
+Editor: Reinier Groeneveld, https://orcid.org/0009-0006-1783-9082
+Editor: Niek van Ulzen, https://orcid.org/0000-0003-0771-3516
+Editor: Pedro Paulo Favato Barcelos, https://orcid.org/0000-0003-2736-7817
+</pre>
+
+<!-- Former editors -->
+<pre class='metadata'>
+Former Editor: Bruna dos Santos Vieira, https://orcid.org/0000-0001-7893-0505
+Former Editor: Kees Burger, https://orcid.org/0000-0002-5437-779X
+Former Editor: Joost Daams, https://orcid.org/0000-0002-8025-4961
+Former Editor: Inês de Oliveira Coelho Henriques, https://orcid.org/0000-0002-0756-2722
+Former Editor: César Henrique Bernabé, https://orcid.org/0000-0003-1795-5930
+Former Editor: Patrick Dekker, https://orcid.org/0000-0002-4970-0038
+Former Editor: Milou de Jong, https://orcid.org/0009-0003-7082-3053
+Former Editor: Dena Tahvildari, https://orcid.org/0000-0001-9144-7219
+Former Editor: Xiaofeng Liao, https://orcid.org/0000-0002-4706-1084
+Former Editor: Markus H.A. Janse, https://orcid.org/0000-0002-0604-1204
+Former Editor: Junda Huang, https://orcid.org/0000-0002-1246-5759
+Former Editor: Luiz Olavo Bonino da Silva Santos, https://orcid.org/0000-0002-1164-1351
+</pre>
+
+<!-- Feedback: the Health-RI PID configuration has no routes for these pages. -->
+<pre class='metadata'>
+Issue Tracking: Report a bug https://github.com/Health-RI/health-ri-metadata/blob/develop/CONTRIBUTING.md#i-want-to-report-a-bug
+Issue Tracking: Open new issues https://github.com/Health-RI/health-ri-metadata/issues/new
+Issue Tracking: Status reported issues https://github.com/Health-RI/health-ri-metadata/issues
+</pre>
+
+<!-- Licence and rendering options -->
+<pre class='metadata'>
+Local Boilerplate: header yes
+!License: CC-BY-4.0
+Boilerplate: copyright no, conformance off, references off
+Max ToC Depth: 4
+Markup Shorthands: markdown yes, css no
+</pre>
+
+<!-- Shared table styling -->
+<pre class=include>
+path: src/table/style-tables-general.md
+</pre>
+
+<!-- Purpose, audience, and introduction -->
+<pre class=include>
+path: src/chapter/3-purpose-and-audience.md
+</pre>
+
+<pre class=include>
+path: src/chapter/4-introduction.md
+</pre>
+
+<!-- Persistent identifiers and permanent URLs -->
+<pre class=include>
+path: src/chapter/1-permanent-urls.md
+</pre>
+
+<!-- Class overview and structure -->
+<pre class=include>
+path: src/chapter/5-classtext.md
+</pre>
+
+<!-- Main classes -->
+<pre class=include>
+path: src/chapter/6-classes-main.md
+</pre>
+
+<!-- Supportive classes -->
+<pre class=include>
+path: src/chapter/7-classes-supportive.md
+</pre>
+
+<!-- Controlled vocabularies -->
+<pre class=include>
+path: src/chapter/10-controlled-vocabularies.md
+</pre>
+
+<!-- Shared presentation and progressive layout enhancements -->
+<pre class=include>
+path: src/table/style-specification.md
+</pre>
+
+<pre class=include>
+path: src/table/script-specification.md
+</pre>

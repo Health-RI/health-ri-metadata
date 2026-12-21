@@ -1,58 +1,39 @@
 # GitHub Actions workflows
 
-- [ci.yml](ci.yml): installs the qualified Python toolchain, validates and lints the Reference and FDP LinkML schemas, verifies generated artifact synchronization, and runs the complete test suite.
-- [commitlint.yaml](commitlint.yaml): commit-message linting.
-- [enforcer.yml](enforcer.yml): pull request branch checks.
+- [ci.yml](ci.yml): read-only LinkML validation, lint, artifact synchronization, tests, rendered diagram checks, and documentation build/test. Downloads a complete `metadata-site-preview` artifact; no live deployment.
+- [regenerate.yml](regenerate.yml): shared scratch build and separately authorized generated-only writeback. All 32 package outputs share provenance; UML has its own manifest.
+- [pr-regenerate.yml](pr-regenerate.yml): same-fork, explicitly allowlisted PR heads; model or presentation generator edits select all four local pipelines. Narrative-only changes are covered by documentation CI.
+- [commitlint.yaml](commitlint.yaml) and [enforcer.yml](enforcer.yml): existing contribution checks.
 
-Each workflow file defines its own triggers and conditions. See the [LinkML contributor workflow](../../Documents/linkml-migration/CONTRIBUTING-LINKML.md) for the local quality gate.
+## Manual regeneration
 
-## LinkML regeneration and documentation synchronization (fork qualification)
+In **Actions → Automated SHACL validation testing → Run workflow**, select the
+consolidation branch and any nonempty combination of SHACL, Reference Excel,
+UML and HTML. All four default to selected; **preview** is the default mode.
+HTML previews include a complete downloadable site. Commit mode rejects
+unselected stale outputs and stages only tracked generated files, never the
+site tree or historical snapshots.
 
-The existing CI jobs remain read-only on pushes and PRs. In the LinkML fork
-branch, the existing `ci.yml` workflow also defines the manual regeneration
-form. Select SHACL, Reference Excel, UML and/or HTML; **preview** is the default.
-Preview uploads artifact files but does not commit or open pull requests.
-Commit mode regenerates in scratch, rejects stale unselected publications, runs
-the quality gate and pushes a generated-only commit to an explicitly allowed
-metadata branch. HTML-only synchronization does not need metadata write access.
+## Owner setup (not enabled by adding these files)
 
-- [pr-regenerate.yml](pr-regenerate.yml): regenerate trusted, same-fork model
-  PRs and commit to the verified PR head (never the PR base). Repeated runs
-  with no changes are no-ops.
-- [regenerate.yml](regenerate.yml): shared local publication build and guarded
-  writeback. All 32 package outputs share provenance; UML has its own manifest.
-- [documentation-sync.yml](documentation-sync.yml): after a merged metadata PR
-  passes CI, or on explicit manual HTML selection, import the exact committed
-  Reference schema, vocabulary and diagrams into the documentation fork and
-  prepare a separate review PR. A second run does not create duplicates.
-  A pending synchronization PR for a different source revision requires
-  maintainer review. No automatic merge or website publication.
-
-### Fork owner setup (not enabled by adding these files)
-
-Configure a GitHub App installed **only** on the two personal forks. Give it
-Contents: read/write and Pull requests: read/write, and Metadata: read.
-In the metadata fork's Actions variables/secrets, configure:
+Only the metadata fork requires a GitHub App for same-repository writeback.
+The default workflow token normally suppresses subsequent push-triggered CI;
+the narrowly scoped App allows that CI to run. No cross-repository token is
+needed. Configure only after explicit approval:
 
 | Setting | Purpose |
 | --- | --- |
-| `LINKML_APP_CLIENT_ID` (variable) | GitHub App client ID |
-| `LINKML_APP_PRIVATE_KEY` (secret) | GitHub App private key; never put it in a workflow or Git |
-| `LINKML_APP_BOT_LOGIN` (variable) | Exact App bot login, e.g. app-slug[bot] |
-| `LINKML_WRITE_BRANCHES` (variable) | Comma-separated exact, approved, non-protected `linkml/…` head branches (no spaces) |
-| `LINKML_AUTOMATION_ENABLED` (variable) | Set to `true` only after authorizing automatic PR writeback |
-| `LINKML_DOCS_TARGET_BRANCH` (variable) | Initially `linkml/documentation-sync`; later `linkml/diagram-docs` only after integration |
-| `LINKML_DOCUMENTATION_SYNC_ENABLED` (variable) | Set to `true` only after authorizing `linkml/docs-sync/<sha>` branches and documentation PRs |
+| `LINKML_APP_CLIENT_ID` | GitHub App client ID (Contents read/write on metadata fork only) |
+| `LINKML_APP_PRIVATE_KEY` | Secret; never commit |
+| `LINKML_APP_BOT_LOGIN` | Exact App bot login |
+| `LINKML_WRITE_BRANCHES` | Comma-separated approved exact `linkml/…` heads |
+| `LINKML_AUTOMATION_ENABLED` | Set true only when automatic PR writeback is authorized |
 
-Tokens are minted in the write step for one named repository at a time.
-External PRs, protected branches, and unlisted metadata heads are excluded
-from writeback. The automatic documentation job requires a verified merged
-PR and successful CI on its accepted metadata head. The existing GitHub
-Actions default-branch registration rules still apply: the fork's default
-branch already contains `ci.yml`, but whether its manual form exposes the
-branch-specific inputs must be checked in GitHub before relying on dispatch.
-Do not modify a default branch merely to register a workflow without approval.
+External PRs, protected branches, earlier migration branches and unlisted
+heads cannot receive writeback. Each push verifies the exact remote head,
+with no force push. A fresh no-change regeneration is a no-op. New class or
+version changes may require explicit narrative/includes and schema/profile/test
+updates. Live deployment and PID changes remain separately reviewed.
 
-The generators retain their current v2.1.0 structural/count contracts. A
-future change to those contracts or the model version can require an explicit
-schema/profile/test update; regeneration must fail rather than bypass a guard.
+See [contributor workflow](../../Documents/linkml-migration/CONTRIBUTING-LINKML.md)
+and [documentation](../../docs/README.md).

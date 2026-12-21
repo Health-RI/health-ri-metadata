@@ -1,0 +1,30 @@
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Property label</th>
+      <th>Definition</th>
+      <th>Property URI</th>
+      <th>Range</th>
+      <th>Cardinality</th>
+      <th>Usage note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>agent</td>
+      <td>The prov:agent property references a prov:Agent that influenced a resource.</td>
+      <td>prov:agent</td>
+      <td>foaf:Agent</td>
+      <td>0..1</td>
+      <td>This property points to another instance of class foaf:Agent.</td>
+    </tr>
+    <tr>
+      <td>role</td>
+      <td>The function of an entity or agent with respect to another entity or resource.</td>
+      <td>dcat:hadRole</td>
+      <td>rdfs:Resource (IRI)</td>
+      <td>0..1</td>
+      <td>Choose one of the roles as listed in the controlled vocabulary. Note that for HealthDCAT-AP, the list of roles might be extended in the future. Example: https://standards.iso.org/iso/19115/resources/Codelists/gml/CI_RoleCode.xml#processor In addition to CI_RoleCode, we also propose to use the CRediT Taxonomy to specify roles of contributors.<br><br><strong>Controlled vocabulary:</strong> <a href="https://standards.iso.org/iso/19115/resources/Codelists/gml/CI_RoleCode.xml">https://standards.iso.org/iso/19115/resources/Codelists/gml/CI_RoleCode.xml</a><br><a href="https://jats4r.niso.org/credit-taxonomy/#table-1-credit-terms-and-urls">https://jats4r.niso.org/credit-taxonomy/#table-1-credit-terms-and-urls</a><br></td>
+    </tr>
+  </tbody>
+</table>

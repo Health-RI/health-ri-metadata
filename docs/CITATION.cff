@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+
+message: >-
+  If you use the human-readable Health-RI Metadata Model specification,
+  please cite it using the metadata in preferred-citation. For the
+  Health-RI Metadata Model's machine-readable schema artifacts,
+  cite the health-ri-metadata repository
+  (https://github.com/Health-RI/health-ri-metadata).
+
+title: Health-RI Metadata Documentation
+
+abstract: >-
+  This repository maintains the human-readable technical specification
+  of the Health-RI Metadata Model for the National Health Data Catalogue.
+  The specification describes metadata classes, properties, cardinalities,
+  controlled vocabularies, and usage guidance to support consistent
+  implementation and interoperability.
+
+authors:
+  - name: Stichting Health-RI
+
+version: v2.1.0
+repository-code: https://github.com/Health-RI/health-ri-metadata
+license: CC-BY-4.0
+
+preferred-citation:
+  type: manual
+  title: Health-RI Metadata Model
+  authors:
+    - name: Stichting Health-RI
+  editors:
+    - family-names: Konrad
+      given-names: Ana
+      orcid: https://orcid.org/0009-0002-3089-9558
+    - family-names: Neikes
+      given-names: Hannah K.
+      orcid: https://orcid.org/0000-0001-8306-0380
+    - family-names: Groeneveld
+      given-names: Reinier
+      orcid: https://orcid.org/0009-0006-1783-9082
+    - family-names: van Ulzen
+      given-names: Niek
+      orcid: https://orcid.org/0000-0003-0771-3516
+    - family-names: Barcelos
+      given-names: Pedro Paulo Favato
+      orcid: https://orcid.org/0000-0003-2736-7817
+  version: v2.1.0
+  date-published: "2026-11-20"
+  url: https://w3id.org/health-ri/metadata/docs/v2.1.0

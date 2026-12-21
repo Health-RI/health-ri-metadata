@@ -65,10 +65,10 @@ jobs:
           if [[ "$SHACL$EXCEL$UML$HTML" == falsefalsefalsefalse ]]; then
             echo "Select at least one pipeline"; exit 1
           fi
-          if [[ "$MODE" == commit && "$SHACL$EXCEL$UML" != falsefalsefalse ]]; then
+          if [[ "$MODE" == commit ]]; then
             [[ "$ACTOR" == pedropaulofb || "$GITHUB_EVENT_NAME" == pull_request ]]
             case "$SOURCE_BRANCH" in
-              main|master|develop|linkml/phase-*|linkml/diagram-generation|linkml/excel-export) echo "Protected source branch"; exit 1 ;;
+              main|master|develop|linkml/phase-*|linkml/diagram-generation|linkml/excel-export|linkml/automated-regeneration) echo "Protected source branch"; exit 1 ;;
             esac
             [[ "$SOURCE_BRANCH" == linkml/* ]]
             case ",${ALLOWED}," in
@@ -87,7 +87,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24.24.0'
-      - run: python -m pip install .
+      - run: python -m pip install . -r docs/src/python/requirements.txt
       - name: Install locked rendering tools
         run: |
           tools="$(mktemp -d)"
@@ -107,6 +107,7 @@ jobs:
           [[ "$SHACL" != true ]] || selections+=(shacl)
           [[ "$EXCEL" != true ]] || selections+=(excel)
           [[ "$UML" != true ]] || selections+=(uml)
+          [[ "$HTML" != true ]] || selections+=(html)
           tools=(--plantuml-jar "$DIAGRAM_TOOLS/plantuml.jar" --mmdc "$DIAGRAM_TOOLS/node_modules/.bin/mmdc" --puppeteer-config "$DIAGRAM_TOOLS/puppeteer.json")
           output="$RUNNER_TEMP/publications"
           if (( ${#selections[@]} )); then
@@ -114,8 +115,8 @@ jobs:
             [[ "$MODE" != commit ]] || flag=--write
             python -m scripts.linkml_migration.regenerate --root . --output-dir "$output" "$flag" --select "${selections[@]}" "${tools[@]}"
           fi
-          if [[ "$MODE" == commit || "$HTML" == true ]]; then
-            # A documentation job may consume only a synchronized Git revision.
+          if [[ "$MODE" == commit ]]; then
+            # Validate the complete synchronized working tree before writeback.
             for schema in schema/health-ri-core.yaml dist/linkml/consolidated-reference.yaml dist/linkml/derived-fdp.yaml; do
               linkml validate "$schema"
               linkml lint --config .linkmllint.yaml --format json "$schema"
@@ -123,6 +124,8 @@ jobs:
             python scripts/linkml_migration/sync_artifacts.py --root . --check
             python scripts/linkml_migration/generate_diagrams.py --root . --check "${tools[@]}"
             pytest -v tests
+            pytest -o addopts="" -v docs/src/python/tests
+            python docs/src/python/build_documentation.py --check --output-dir "$RUNNER_TEMP/verified-site"
           fi
           changed=false
           if [[ -d "$output" ]] && [[ -n "$(find "$output" -type f -print -quit)" ]]; then changed=true; fi
@@ -156,7 +159,7 @@ jobs:
       - name: Verify writeback path and branch
         run: |
           case "$SOURCE_BRANCH" in
-            main|master|develop|linkml/phase-*|linkml/diagram-generation|linkml/excel-export) exit 1 ;;
+            main|master|develop|linkml/phase-*|linkml/diagram-generation|linkml/excel-export|linkml/automated-regeneration) exit 1 ;;
           esac
           [[ "$SOURCE_BRANCH" == linkml/* ]]
           case ",${ALLOWED}," in *",${SOURCE_BRANCH},"*) ;; *) exit 1 ;; esac
@@ -176,6 +179,7 @@ jobs:
                            "dist/linkml/consolidated-reference.yaml", "dist/linkml/derived-fdp.yaml",
                            "dist/linkml/release-manifest.json", "dist/excel/Health-RI_Reference.xlsx", "dist/diagrams/manifest.json"}
                   or (p.startswith("dist/diagrams/") and p.endswith(".svg"))
+                  or (p.startswith("docs/src/property/") and p.endswith(".html") and "/" not in p.removeprefix("docs/src/property/"))
               )
               dest = root / p
               if not allowed or p not in tracked or dest.resolve() != dest or src.is_symlink():

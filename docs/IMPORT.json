@@ -1,0 +1,19 @@
+{
+  "branch": "linkml/documentation-sync",
+  "commit": "5b9b6e7150fc972aaf66623f0007c319bfbb1a88",
+  "historical_release_files": {
+    "releases/v2.0.3/README.md": "fe695efcdda5ff71ad71a936ee32d98baf273616fc73331cd2f5111933c11b66",
+    "releases/v2.0.3/images/HRI_Logo.png": "caf611aed4043e33d4af88644204114ad4021c36dbb972d9e0e0b3d39a4a1ad6",
+    "releases/v2.0.3/images/HRI_metadata_p2.png": "67a7d2abd22a533553069d08b5bd05ba5e6edc2d30a3fb863ba7b80fdf01daff",
+    "releases/v2.0.3/images/README.md": "6899cd1f8e445b568736c4ceec8567053ae896ca401d2e3cd8208e20926e2429",
+    "releases/v2.0.3/index.html": "ec57701372b3d962a2e0e17bd82405d498cf7afc78b202521fd9d3794d3d4bc3",
+    "releases/v2.1.0/README.md": "9624a2ccd07ba12d514ca9b3efe8b4b43c7e860fb9f75a6b1e80f9fd7ac3e785",
+    "releases/v2.1.0/index.html": "62acad17e5cc6c5fef28030b57f750af9662159a46448578831deda508e62e2b",
+    "releases/v2.1.0/src/README.md": "d7a3af5b39a51d931f6c28c04b1731cb353a931336017ef3e7a28865f6e73f80",
+    "releases/v2.1.0/src/images/HRI_metadata_V2.1.png": "5b987e32501e4cf184879cb132e1e2bffbfb67d8e303c32423341130e27ef92c",
+    "releases/v2.1.0/src/images/README.md": "8ffbba9b8cce15a7b26964a88c4b6d38bd36b48c1b0ec1e757f94953137c0945",
+    "releases/v2.1.0/src/images/health-ri-logo-blue.png": "408da3baa309350065daa58f632720339f47513c014a3fb7245f6b6382c1d399",
+    "releases/v2.1.0/src/images/health-ri-logo-white.png": "c4d97abade719d24ab5b23c8d186ddda5c8e11e4684ff87d2b0478631e274d4c"
+  },
+  "repository": "pedropaulofb/metadata-documentation"
+}

@@ -13,13 +13,13 @@
 This repository contains the **Health-RI Metadata Model** for the [National Health Data Catalogue](https://catalogus.healthdata.nl/). See the [catalogue release information](https://www.healthdata.nl/en/data-catalogue/release-information) for when schema versions are implemented in the catalogue.
 
 ## Technical specifications
-See the [human-readable specification](https://health-ri.github.io/metadata-documentation/) for class and property definitions.
+See the [human-readable specification](https://w3id.org/health-ri/metadata/docs) for class and property definitions.
 
 **Single source of truth:** the Reference model is maintained in [schema/](schema/), FDP-specific adaptations and packaging in [profiles/fdp.yaml](profiles/fdp.yaml), and vocabulary policy in [vocabularies/vocabularies.yaml](vocabularies/vocabularies.yaml). The [distribution LinkML schemas and release manifest](dist/linkml/) and Core SHACL artifacts are generated from these sources; do not edit them manually. The former v2.1.0 Excel workbooks are preserved in [Git history](https://github.com/pedropaulofb/health-ri-metadata/tree/6ba18130820cad414c9e758b6af6c4b58ebe65e8/Documents), not used by the current pipeline. See [which file to edit](schema/README.md#which-file-should-i-edit) for common modelling tasks. Follow the [LinkML contributor workflow](Documents/linkml-migration/CONTRIBUTING-LINKML.md) to make and verify changes.
 
 The [latest model release](https://github.com/Health-RI/health-ri-metadata/releases/latest) contains the published workbooks and SHACL shapes. See [which SHACL shapes to use](https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation%28shacl%29/Core/README.md#which-shapes-should-i-use).
 
-**Active LinkML workflow:** composition, SHACL generation, packaging, synchronization and their CI checks run in this repository. No separate `metadata-automation` installation or action is required. The human-readable online specification remains in `metadata-documentation`, which consumes the published Reference LinkML export and vocabulary guidance, not the derived FDP schema. A generated [Reference Excel workbook](dist/excel/Health-RI_Reference.xlsx) is also available for review; it is not an authoritative input.
+**Active LinkML workflow:** composition, SHACL generation, packaging, synchronization and their CI checks run in this repository. No separate `metadata-automation` installation or action is required. The [documentation source](docs/) is maintained here, reads the local Reference export and vocabulary policy, and is verified in the same CI. The published PID remains unchanged until the official site transition. A generated [Reference Excel workbook](dist/excel/Health-RI_Reference.xlsx) is also available for review; it is not an authoritative input.
 
 **Generated Reference diagrams:** [PlantUML and Mermaid SVGs](dist/diagrams/) include an overview, full model, and every class's direct relationships. These are generated and checked separately from the SHACL distribution.
 
@@ -30,6 +30,7 @@ The [latest model release](https://github.com/Health-RI/health-ri-metadata/relea
 | [schema/](schema/) | Authoritative Reference model |
 | [profiles/](profiles/) and [vocabularies/](vocabularies/) | FDP-specific realization and vocabulary policy |
 | [dist/](dist/) and [Core SHACL](Formalisation%28shacl%29/Core/) | Generated distribution and SHACL artifacts; Core also contains maintained value lists and supporting materials |
+| [docs/](docs/) | Human-readable specification, generated HTML tables, and historical releases |
 | [scripts/](scripts/) and [tests/](tests/) | Generation and verification tools |
 | [Documents/](Documents/) | Modelling rationale, [contributor workflow and configuration contracts](Documents/linkml-migration/) |
 
@@ -45,7 +46,7 @@ This repository maintains the **Health-RI Metadata Model**, including LinkML sch
 
 If your work uses, implements, extends, or evaluates the metadata model or its artifacts, please cite this repository using the metadata provided in [CITATION.cff](CITATION.cff). GitHub's **Cite this repository** feature can also be used to generate a citation.
 
-The corresponding **human-readable Health-RI Metadata Model specification** is maintained separately in the [metadata-documentation repository](https://github.com/Health-RI/metadata-documentation). If your work refers to its technical explanations, definitions, property descriptions, cardinalities, or usage guidance, please cite that specification using its own `CITATION.cff`.
+The corresponding **human-readable Health-RI Metadata Model specification** is maintained in [docs/](docs/). Cite its [preferred citation](docs/CITATION.cff) when relying on technical explanations, definitions, property descriptions, cardinalities, or usage guidance.
 
 If your work relies on both resources, cite both. In all cases, identify the version(s) used.
 

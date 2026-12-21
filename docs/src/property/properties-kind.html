@@ -1,0 +1,38 @@
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Property label</th>
+      <th>Definition</th>
+      <th>Property URI</th>
+      <th>Range</th>
+      <th>Cardinality</th>
+      <th>Usage note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>contact page</td>
+      <td>To specify a uniform resource locator associated with the object.</td>
+      <td>vcard:hasURL</td>
+      <td>rdfs:Resource (IRI)</td>
+      <td>0..n</td>
+      <td>A webpage that either allows contact (i.e. a web form) or contains information on how to make contact.</td>
+    </tr>
+    <tr>
+      <td>has email</td>
+      <td>To specify the electronic mail address for communication with the object.</td>
+      <td>vcard:hasEmail</td>
+      <td>rdfs:Resource (IRI)</td>
+      <td>1</td>
+      <td>It is preferred to provide a general email address of the appropriate institution or department instead of a personal email address, even if an individual is described with this instance of vcard:Kind. This protects their privacy and enables contact about the resource even after the individual has left the institution. The email address must start with the mailto: prefix. For example: mailto:info@example.com</td>
+    </tr>
+    <tr>
+      <td>formatted name</td>
+      <td>The formatted text corresponding to the name of the object.</td>
+      <td>vcard:fn</td>
+      <td>xsd:string</td>
+      <td>0..1</td>
+      <td>Provide the full name of the contact point, such as the name of a person or department responsible for communication.</td>
+    </tr>
+  </tbody>
+</table>

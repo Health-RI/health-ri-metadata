@@ -31,3 +31,8 @@ The [diagram generator](generate_diagrams.py) renders both PlantUML and Mermaid 
 See the [contributor workflow](../../Documents/linkml-migration/CONTRIBUTING-LINKML.md) for installation, validation, lint and testing.
 
 The one-time v2.1.0 migration tools are preserved in [Git history](https://github.com/pedropaulofb/health-ri-metadata/tree/6ba18130820cad414c9e758b6af6c4b58ebe65e8/scripts/linkml_migration). They are not used in the current pipeline.
+
+Use the [four-pipeline regeneration workflow](../../.github/workflows/README.md)
+to regenerate SHACL, Excel, UML and HTML together. The HTML pipeline uses
+the same scratch Reference build and generates a full Bikeshed site preview.
+See the [documentation guide](../../docs/src/README.md).

@@ -9,8 +9,7 @@ message: >-
   including its schema workbooks, SHACL shapes, and related
   machine-readable artifacts, please cite this repository using the
   metadata in this file. For the human-readable Health-RI Metadata
-  Model specification, cite the metadata-documentation repository
-  (https://github.com/Health-RI/metadata-documentation).
+  Model specification, use the preferred citation in docs/CITATION.cff in this repository.
 
 type: software
 
