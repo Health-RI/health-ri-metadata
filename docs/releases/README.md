@@ -18,10 +18,13 @@ new `docs/releases/vX.Y.Z/` folder; do not copy previous release folders into it
 Check the version's navigation, images, metadata and local links. Review the
 new snapshot and update this inventory before publication.
 
-The official site transition is **not deployed by this branch**. After
-maintainer approval, publish the reviewed metadata-site artifact using the
-approved Pages publication branch and passing CI. Keep root `index.html`,
-`src/images/` and `releases/vX.Y.Z/` unchanged as public paths.
+The official site transition is **not deployed by this branch**.
+The [publication workflow](../../.github/workflows/publish-documentation.yml)
+builds a downloadable preview and a Pages-ready artifact. Public deployment is
+disabled by default. After maintainer approval, follow the
+[Pages setup guide](../../.github/workflows/README.md#documentation-publication-disabled-by-default)
+to enable deployment only after successful push CI on the approved branch.
+Keep root `index.html`, `src/images/` and `releases/vX.Y.Z/` unchanged as public paths.
 
 ## PID handoff (proposed, not executed)
 

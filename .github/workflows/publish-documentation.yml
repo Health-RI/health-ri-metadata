@@ -1,0 +1,119 @@
+name: Build and publish metadata documentation
+
+on:
+  push:
+    branches: [develop, feat/linkml-ssot-migration]
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Automated SHACL validation testing]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Feature-branch pushes and manual dispatches are previews only.
+    # A publication candidate must come from successful push CI on the
+    # explicitly configured branch, in this repository.
+    if: >-
+      (github.repository == 'pedropaulofb/health-ri-metadata' || github.repository == 'Health-RI/health-ri-metadata') &&
+      ((github.event_name != 'workflow_run' && github.ref_type == 'branch') ||
+      (github.event_name == 'workflow_run' &&
+      vars.LINKML_PAGES_ENABLED == 'true' &&
+      vars.LINKML_PAGES_BRANCH != '' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == vars.LINKML_PAGES_BRANCH))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    env:
+      SOURCE_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+      SOURCE_BRANCH: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}
+    steps:
+      - name: Verify approved CI source
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          APPROVED_BRANCH: ${{ vars.LINKML_PAGES_BRANCH }}
+        run: |
+          test -n "$APPROVED_BRANCH"
+          test "$SOURCE_BRANCH" = "$APPROVED_BRANCH"
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$CI_WORKFLOW_ID" = "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml" --jq .id)"
+          test "$SOURCE_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$SOURCE_BRANCH" --jq .object.sha)"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - name: Verify checkout
+        run: test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install qualified model and documentation toolchains
+        run: python -m pip install . -r docs/src/python/requirements.txt
+      - name: Validate LinkML schemas and generated artifacts
+        run: |
+          for schema in schema/health-ri-core.yaml dist/linkml/consolidated-reference.yaml dist/linkml/derived-fdp.yaml; do
+            linkml validate "$schema"
+            linkml lint --config .linkmllint.yaml --format json "$schema"
+          done
+          python scripts/linkml_migration/sync_artifacts.py --root . --check
+      - name: Test documentation
+        run: python -m pytest -o addopts="" -v docs/src/python/tests
+      - name: Build and verify complete documentation site
+        run: python docs/src/python/build_documentation.py --check --output-dir "$RUNNER_TEMP/metadata-site"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metadata-site-preview
+          path: ${{ runner.temp }}/metadata-site
+          if-no-files-found: error
+      # Packaging does not enable Pages or deploy anything.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/metadata-site
+
+  deploy:
+    needs: build
+    if: >-
+      (github.repository == 'pedropaulofb/health-ri-metadata' || github.repository == 'Health-RI/health-ri-metadata') &&
+      github.event_name == 'workflow_run' &&
+      vars.LINKML_PAGES_ENABLED == 'true' &&
+      vars.LINKML_PAGES_BRANCH != '' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == vars.LINKML_PAGES_BRANCH
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # No source checkout or execution of candidate code in this privileged job.
+      # Recheck the head after any environment approval or deployment queue wait.
+      - name: Require unchanged approved source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          SOURCE_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          APPROVED_BRANCH: ${{ vars.LINKML_PAGES_BRANCH }}
+        run: |
+          test -n "$APPROVED_BRANCH"
+          test "$SOURCE_BRANCH" = "$APPROVED_BRANCH"
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$SOURCE_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$SOURCE_BRANCH" --jq .object.sha)"
+      - name: Deploy reviewed website
+        id: deployment
+        uses: actions/deploy-pages@v4
