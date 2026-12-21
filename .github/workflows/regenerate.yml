@@ -23,19 +23,13 @@ on:
       mode:
         required: true
         type: string
-    secrets:
-      LINKML_APP_PRIVATE_KEY:
-        required: false
-    outputs:
-      source_sha:
-        value: ${{ jobs.result.outputs.source_sha }}
 
 permissions:
   contents: read
 
 jobs:
   prepare:
-    if: github.repository == 'pedropaulofb/health-ri-metadata'
+    if: github.repository == 'pedropaulofb/health-ri-metadata' || github.repository == 'Health-RI/health-ri-metadata'
     runs-on: ubuntu-latest
     container: python:3.12.16-trixie@sha256:b6c8b3cdda79aab46623f5a2c4a2262cc0f01d430dd5aab7f704c6f39d4bb1ba
     defaults:
@@ -52,29 +46,13 @@ jobs:
       EXCEL: ${{ inputs.excel }}
       UML: ${{ inputs.uml }}
       HTML: ${{ inputs.html }}
-      ALLOWED: ${{ vars.LINKML_WRITE_BRANCHES }}
-    outputs:
-      changed: ${{ steps.generate.outputs.changed }}
     steps:
-      - name: Validate selection and fork-only authorization
-        env:
-          ACTOR: ${{ github.actor }}
+      - name: Validate selection and source
         run: |
           [[ "$MODE" == preview || "$MODE" == commit ]]
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
           if [[ "$SHACL$EXCEL$UML$HTML" == falsefalsefalsefalse ]]; then
             echo "Select at least one pipeline"; exit 1
-          fi
-          if [[ "$MODE" == commit ]]; then
-            [[ "$ACTOR" == pedropaulofb || "$GITHUB_EVENT_NAME" == pull_request ]]
-            case "$SOURCE_BRANCH" in
-              main|master|develop|linkml/phase-*|linkml/diagram-generation|linkml/excel-export|linkml/automated-regeneration) echo "Protected source branch"; exit 1 ;;
-            esac
-            [[ "$SOURCE_BRANCH" == linkml/* ]]
-            case ",${ALLOWED}," in
-              *",${SOURCE_BRANCH},"*) ;;
-              *) echo "Branch not in LINKML_WRITE_BRANCHES"; exit 1 ;;
-            esac
           fi
       - name: Install rendering prerequisites
         run: |
@@ -133,95 +111,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: steps.generate.outputs.changed == 'true'
         with:
-          name: selected-linkml-publications
+          name: ${{ inputs.mode == 'commit' && 'linkml-writeback-candidate' || 'selected-linkml-publications' }}
           path: ${{ runner.temp }}/publications
           if-no-files-found: error
-
-  writeback:
-    needs: prepare
-    if: inputs.mode == 'commit' && needs.prepare.outputs.changed == 'true' && github.repository == 'pedropaulofb/health-ri-metadata'
-    runs-on: ubuntu-latest
-    outputs:
-      source_sha: ${{ steps.commit.outputs.sha }}
-    env:
-      SOURCE_SHA: ${{ inputs.source_sha }}
-      SOURCE_BRANCH: ${{ inputs.source_branch }}
-      ALLOWED: ${{ vars.LINKML_WRITE_BRANCHES }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.source_sha }}
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: selected-linkml-publications
-          path: ${{ runner.temp }}/publications
-      - name: Verify writeback path and branch
-        run: |
-          case "$SOURCE_BRANCH" in
-            main|master|develop|linkml/phase-*|linkml/diagram-generation|linkml/excel-export|linkml/automated-regeneration) exit 1 ;;
-          esac
-          [[ "$SOURCE_BRANCH" == linkml/* ]]
-          case ",${ALLOWED}," in *",${SOURCE_BRANCH},"*) ;; *) exit 1 ;; esac
-          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
-          python - <<'PY'
-          import os, pathlib, shutil, subprocess
-          root = pathlib.Path.cwd().resolve()
-          artifact = pathlib.Path(os.environ["RUNNER_TEMP"]) / "publications"
-          tracked = set(subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0"))
-          paths = []
-          for src in artifact.rglob("*"):
-              if not src.is_file(): continue
-              p = src.relative_to(artifact).as_posix()
-              allowed = (
-                  (p.startswith(("Formalisation(shacl)/Core/PiecesShape/", "Formalisation(shacl)/Core/FairDataPointShape/")) and p.endswith(".ttl"))
-                  or p in {"Formalisation(shacl)/Core/Properties.yaml", "Formalisation(shacl)/Core/ValidationShape/HRI-Datamodel-shapes.ttl",
-                           "dist/linkml/consolidated-reference.yaml", "dist/linkml/derived-fdp.yaml",
-                           "dist/linkml/release-manifest.json", "dist/excel/Health-RI_Reference.xlsx", "dist/diagrams/manifest.json"}
-                  or (p.startswith("dist/diagrams/") and p.endswith(".svg"))
-                  or (p.startswith("docs/src/property/") and p.endswith(".html") and "/" not in p.removeprefix("docs/src/property/"))
-              )
-              dest = root / p
-              if not allowed or p not in tracked or dest.resolve() != dest or src.is_symlink():
-                  raise SystemExit(f"Unauthorized writeback path: {p}")
-              paths.append((src, dest, p))
-          for src, dest, p in paths:
-              shutil.copyfile(src, dest)
-              subprocess.run(["git", "add", "--", p], check=True)
-          PY
-      - name: Create narrowly scoped metadata App token
-        id: app
-        uses: actions/create-github-app-token@v3
-        with:
-          client-id: ${{ vars.LINKML_APP_CLIENT_ID }}
-          private-key: ${{ secrets.LINKML_APP_PRIVATE_KEY }}
-          owner: pedropaulofb
-          repositories: health-ri-metadata
-          permission-contents: write
-      - name: Push generated-only commit to unchanged authorized head
-        id: commit
-        env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
-        run: |
-          gh auth setup-git --hostname github.com
-          actual="$(git ls-remote origin "refs/heads/$SOURCE_BRANCH" | cut -f1)"
-          test "$actual" = "$SOURCE_SHA"
-          git config user.name "health-ri-linkml[bot]"
-          git config user.email "health-ri-linkml[bot]@users.noreply.github.com"
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(linkml): regenerate derived publications"
-            git push origin "HEAD:refs/heads/$SOURCE_BRANCH"
-          fi
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-  result:
-    needs: [prepare, writeback]
-    if: always() && needs.prepare.result == 'success' && (needs.writeback.result == 'success' || needs.writeback.result == 'skipped')
-    runs-on: ubuntu-latest
-    outputs:
-      source_sha: ${{ steps.sha.outputs.sha }}
-    steps:
-      - id: sha
-        env:
-          SHA: ${{ needs.writeback.outputs.source_sha || inputs.source_sha }}
-        run: echo "sha=$SHA" >> "$GITHUB_OUTPUT"

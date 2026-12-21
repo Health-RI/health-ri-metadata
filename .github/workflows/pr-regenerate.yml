@@ -2,7 +2,7 @@ name: Regenerate LinkML pull request
 on:
   pull_request:
     types: [opened, reopened, synchronize]
-    branches: [linkml/consolidated-metadata-docs]
+    branches: [develop, feat/linkml-ssot-migration]
     paths:
       - schema/**
       - profiles/fdp.yaml
@@ -20,15 +20,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   regenerate:
-    # No privileged automation on external PRs. A same-fork PR must be
-    # Pedro's and the exact head branch must be explicitly permitted.
-    if: >-
-      github.repository == 'pedropaulofb/health-ri-metadata' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.user.login == 'pedropaulofb' &&
-      (github.actor == 'pedropaulofb' || github.actor == vars.LINKML_APP_BOT_LOGIN) &&
-      vars.LINKML_AUTOMATION_ENABLED == 'true' &&
-      contains(format(',{0},', vars.LINKML_WRITE_BRANCHES), format(',{0},', github.event.pull_request.head.ref))
+    # Build candidates without secrets or repository write permissions.
+    # The trusted default-branch workflow decides whether any write is allowed.
+    if: github.repository == 'pedropaulofb/health-ri-metadata' || github.repository == 'Health-RI/health-ri-metadata'
     uses: ./.github/workflows/regenerate.yml
     with:
       source_sha: ${{ github.event.pull_request.head.sha }}
@@ -38,5 +32,3 @@ jobs:
       uml: true
       html: true
       mode: commit
-    secrets:
-      LINKML_APP_PRIVATE_KEY: ${{ secrets.LINKML_APP_PRIVATE_KEY }}

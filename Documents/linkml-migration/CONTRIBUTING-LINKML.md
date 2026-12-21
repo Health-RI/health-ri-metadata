@@ -57,7 +57,7 @@ A spreadsheet may be used for collecting or discussing proposals from non-techni
 
 ## Selectable and automatic regeneration on the fork
 
-See the [Actions workflow guide](../../.github/workflows/README.md) for fork-only automation, setup and safety checks. All four outputs are regenerated locally in the same PR; no separate documentation repository synchronization is needed. The guarded writeback remains disabled until explicitly authorized.
+See the [Actions workflow guide](../../.github/workflows/README.md) for read-only previews, approved same-repository writeback, setup and safety checks. All four outputs can be regenerated in the same PR; no separate documentation repository synchronization is needed. The guarded writeback remains disabled until explicitly authorized.
 
 For a local, non-writing preview of selected publications (output directory
 must be outside the repository):

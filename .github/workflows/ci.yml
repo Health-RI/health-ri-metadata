@@ -19,7 +19,7 @@ on:
         type: boolean
         default: true
       mode:
-        description: Preview without writes, or commit selected outputs
+        description: Preview, or prepare selected outputs for authorized writeback
         type: choice
         options: [preview, commit]
         default: preview
@@ -121,7 +121,7 @@ jobs:
           if-no-files-found: error
 
   manual:
-    if: github.event_name == 'workflow_dispatch' && github.repository == 'pedropaulofb/health-ri-metadata'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'pedropaulofb/health-ri-metadata' || github.repository == 'Health-RI/health-ri-metadata')
     uses: ./.github/workflows/regenerate.yml
     with:
       source_sha: ${{ github.sha }}
@@ -131,5 +131,3 @@ jobs:
       uml: ${{ inputs.uml }}
       html: ${{ inputs.html }}
       mode: ${{ inputs.mode }}
-    secrets:
-      LINKML_APP_PRIVATE_KEY: ${{ secrets.LINKML_APP_PRIVATE_KEY }}

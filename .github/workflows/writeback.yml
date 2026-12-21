@@ -1,0 +1,108 @@
+name: Apply authorized LinkML publications
+on:
+  workflow_run:
+    workflows: [Automated SHACL validation testing, Regenerate LinkML pull request]
+    types: [completed]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: linkml-writeback-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+jobs:
+  authorize:
+    if: >-
+      (github.repository == 'pedropaulofb/health-ri-metadata' || github.repository == 'Health-RI/health-ri-metadata') &&
+      vars.LINKML_AUTOMATION_ENABLED == 'true' && github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    outputs:
+      authorized: ${{ steps.policy.outputs.authorized }}
+      sha: ${{ steps.policy.outputs.sha }}
+      branch: ${{ steps.policy.outputs.branch }}
+      artifact_id: ${{ steps.policy.outputs.artifact_id }}
+    steps:
+      # workflow_run executes the default-branch workflow, not the candidate's workflow.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALLOWED_BRANCHES: ${{ vars.LINKML_WRITE_BRANCHES }}
+          ALLOWED_ACTORS: ${{ vars.LINKML_WRITE_ACTORS }}
+          BOT_LOGIN: ${{ vars.LINKML_APP_BOT_LOGIN }}
+        run: python3 scripts/linkml_migration/workflow_writeback.py authorize
+  writeback:
+    needs: authorize
+    if: needs.authorize.outputs.authorized == 'true'
+    runs-on: ubuntu-latest
+    # Configure the private key ONLY as an environment secret, with this
+    # environment restricted to the protected default branch. Never as a repo secret.
+    environment: linkml-writeback
+    env:
+      SOURCE_SHA: ${{ needs.authorize.outputs.sha }}
+      SOURCE_BRANCH: ${{ needs.authorize.outputs.branch }}
+      ARTIFACT_ID: ${{ needs.authorize.outputs.artifact_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: trusted
+          persist-credentials: false
+      - name: Re-verify authorization after environment approval
+        id: recheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALLOWED_BRANCHES: ${{ vars.LINKML_WRITE_BRANCHES }}
+          ALLOWED_ACTORS: ${{ vars.LINKML_WRITE_ACTORS }}
+          BOT_LOGIN: ${{ vars.LINKML_APP_BOT_LOGIN }}
+        run: python3 trusted/scripts/linkml_migration/workflow_writeback.py authorize
+      - name: Require unchanged authorized candidate
+        env:
+          RECHECK_AUTHORIZED: ${{ steps.recheck.outputs.authorized }}
+          RECHECK_SHA: ${{ steps.recheck.outputs.sha }}
+          RECHECK_BRANCH: ${{ steps.recheck.outputs.branch }}
+          RECHECK_ARTIFACT: ${{ steps.recheck.outputs.artifact_id }}
+        run: |
+          test "$RECHECK_AUTHORIZED" = true
+          test "$RECHECK_SHA" = "$SOURCE_SHA"
+          test "$RECHECK_BRANCH" = "$SOURCE_BRANCH"
+          test "$RECHECK_ARTIFACT" = "$ARTIFACT_ID"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.authorize.outputs.sha }}
+          path: source
+          persist-credentials: false
+      - name: Verify source and stage generated files (never execute candidate code)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/publications.zip"
+          python3 trusted/scripts/linkml_migration/workflow_writeback.py stage source "$RUNNER_TEMP/publications.zip"
+      - name: Create narrowly scoped metadata App token
+        id: app
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.LINKML_APP_CLIENT_ID }}
+          private-key: ${{ secrets.LINKML_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: health-ri-metadata
+          permission-contents: write
+      - name: Push generated-only commit to unchanged authorized head
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          gh auth setup-git --hostname github.com
+          actual="$(git ls-remote origin "refs/heads/$SOURCE_BRANCH" | cut -f1)"
+          test "$actual" = "$SOURCE_SHA"
+          git config user.name "health-ri-linkml[bot]"
+          git config user.email "health-ri-linkml[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(linkml): regenerate derived publications"
+            git push origin "HEAD:refs/heads/$SOURCE_BRANCH"
+          fi
