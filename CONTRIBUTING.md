@@ -12,7 +12,7 @@ Please note: this GitHub page is about the Health-RI metadata model. If you have
 - [Attribution](#attribution)
 
 ## I Have a Question
-If you want to ask a general question and the [technical documentation](https://health-ri.github.io/metadata-documentation/) or [Onboarding documentation](https://health-ri.atlassian.net/wiki/spaces/FSD/pages/279150593/Metadata+onboarding+on+the+National+Catalogue?atlOrigin=eyJpIjoiZTc2OTU4ZDAwNDAyNGY5Yzk0NzdmMTJhOTkyODcyNDAiLCJwIjoiYyJ9) does not answer it, please direct your question to onboarding@health-ri.nl.
+If you want to ask a general question and the [technical documentation](https://w3id.org/health-ri/metadata/docs) or [Onboarding documentation](https://health-ri.atlassian.net/wiki/spaces/FSD/pages/279150593/Metadata+onboarding+on+the+National+Catalogue?atlOrigin=eyJpIjoiZTc2OTU4ZDAwNDAyNGY5Yzk0NzdmMTJhOTkyODcyNDAiLCJwIjoiYyJ9) does not answer it, please direct your question to onboarding@health-ri.nl.
 ## I want to report a bug
 #### Before Submitting a Bug Report
 A good bug report shouldn't leave others needing to chase you up for more information. Therefore, we ask you to investigate carefully, collect information and describe the issue in detail in your report. Please complete the following steps in advance to help us fix any potential bug as fast as possible.

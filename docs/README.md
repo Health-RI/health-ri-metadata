@@ -2,8 +2,12 @@
 
 The human-readable specification is part of this metadata repository. Its
 property tables are derived only from the canonical Reference LinkML model.
-The public specification remains at [its persistent identifier](https://w3id.org/health-ri/metadata/docs)
-until an approved publication transition.
+Use the [public specification PID](https://w3id.org/health-ri/metadata/docs) for
+links to the published documentation. The PID stays unchanged; its destination
+will move to `https://health-ri.github.io/health-ri-metadata/` only after the new
+site has been deployed and verified by maintainers. See the
+[publication and PID handoff guide](releases/README.md#pid-handoff-proposed-not-executed).
+No separate documentation repository or synchronization workflow is needed.
 
 | Location | Role |
 |---|---|

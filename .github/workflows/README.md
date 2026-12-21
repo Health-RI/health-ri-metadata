@@ -11,8 +11,14 @@
 In **Actions → Automated SHACL validation testing → Run workflow**, select the
 feature branch (`feat/linkml-ssot-migration`) or another working branch and any nonempty combination of SHACL, Reference Excel,
 UML and HTML. All four default to selected; **preview** is the default mode.
-HTML previews include a complete downloadable site. Commit mode rejects
-unselected stale outputs and stages only tracked generated files, never the
+HTML previews include a complete downloadable site built from the local
+Reference model and `docs/` in this repository. No cross-repository
+documentation synchronization is required. Public documentation uses
+[the stable specification PID](https://w3id.org/health-ri/metadata/docs); the
+[publication and PID handoff guide](../../docs/releases/README.md#pid-handoff-proposed-not-executed)
+describes the transition, which requires separate approval.
+
+Commit mode rejects unselected stale outputs and stages only tracked generated files, never the
 site tree or historical snapshots.
 
 ## Owner setup (not enabled by adding these files)
