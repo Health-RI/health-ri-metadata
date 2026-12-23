@@ -61,6 +61,8 @@ Once it's filed:
 
 ## Run local checks before committing
 
+For model changes, follow the [LinkML contributor workflow](Documents/linkml-migration/CONTRIBUTING-LINKML.md) to regenerate and verify the five pipelines, including the separate Reference and FDP SHACL distributions.
+
 From the repository root, install pre-commit in your development environment and enable both local Git hooks.
 
 ```sh

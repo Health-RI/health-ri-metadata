@@ -1,0 +1,25 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.health-ri.nl/core/reference/IdentifierShape> a sh:NodeShape ;
+    rdfs:label "Identifier"@en ;
+    sh:property <http://data.health-ri.nl/core/reference/IdentifierShape#adms:schemaAgency>,
+        <http://data.health-ri.nl/core/reference/IdentifierShape#skos:notation> ;
+    sh:targetClass adms:Identifier .
+
+<http://data.health-ri.nl/core/reference/IdentifierShape#adms:schemaAgency> sh:description "The name of the agency that issued the identifier."@en ;
+    sh:maxCount 1 ;
+    sh:name "schema agency"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path adms:schemaAgency .
+
+<http://data.health-ri.nl/core/reference/IdentifierShape#skos:notation> sh:description "A string that is an identifier in the context of the identifier scheme referenced by its datatype."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "notation"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path skos:notation .
+

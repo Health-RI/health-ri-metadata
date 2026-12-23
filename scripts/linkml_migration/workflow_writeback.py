@@ -15,6 +15,8 @@ CANDIDATE = "linkml-writeback-candidate"
 WORKFLOW = {"workflow_dispatch": "ci.yml", "pull_request": "pr-regenerate.yml"}
 EXACT_FILES = {
     "Formalisation(shacl)/Core/Properties.yaml",
+    "Formalisation(shacl)/Reference/ValidationShape/HRI-Reference-Datamodel-shapes.ttl",
+    "dist/linkml/reference-shacl-manifest.json",
     "Formalisation(shacl)/Core/ValidationShape/HRI-Datamodel-shapes.ttl",
     "dist/linkml/consolidated-reference.yaml", "dist/linkml/derived-fdp.yaml",
     "dist/linkml/release-manifest.json", "dist/excel/Health-RI_Reference.xlsx",
@@ -88,7 +90,8 @@ def publication(path):
         return False
     return (path in EXACT_FILES
             or (p.parent.as_posix() in {"Formalisation(shacl)/Core/PiecesShape",
-                                        "Formalisation(shacl)/Core/FairDataPointShape"} and p.suffix == ".ttl")
+                                        "Formalisation(shacl)/Core/FairDataPointShape",
+                                        "Formalisation(shacl)/Reference/PiecesShape"} and p.suffix == ".ttl")
             or (path.startswith("dist/diagrams/") and p.suffix == ".svg")
             or (p.parent.as_posix() == "docs/src/property" and p.suffix == ".html"))
 

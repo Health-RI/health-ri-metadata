@@ -15,9 +15,11 @@ import tempfile
 
 from . import generate_diagrams as diagrams
 from .package_artifacts import package
-from .sync_artifacts import artifact_paths, manifest_drift, stale_turtle
+from . import generate_reference_shacl as reference
+from .sync_artifacts import (artifact_paths, manifest_drift, reference_artifact_paths,
+                             stale_reference_turtle, stale_turtle)
 
-PIPELINES = ("shacl", "excel", "uml", "html")
+PIPELINES = ("shacl", "excel", "uml", "html", "reference-shacl")
 DIAGRAMS = Path("dist/diagrams")
 
 
@@ -56,14 +58,15 @@ def choose_changes(root: Path, publications: dict[Path, tuple[str, bytes]],
                    selected: set[str], *, preview: bool) -> dict[Path, bytes]:
     """Do not publish partial outputs against an inconsistent manifest."""
     if not selected or not selected <= set(PIPELINES):
-        raise ValueError("Select one or more local pipelines: shacl, excel, uml, html")
+        raise ValueError("Select one or more local pipelines: " + ", ".join(PIPELINES))
     if preview:
         return {p: data for p, (kind, data) in publications.items() if kind in selected}
     missing = set()
     changed = {}
     for rel, (kind, data) in publications.items():
         dest = safe_target(root, rel)
-        if rel == Path("dist/linkml/release-manifest.json") and dest.is_file():
+        if rel in (Path("dist/linkml/release-manifest.json"),
+                   Path("dist/linkml") / reference.MANIFEST) and dest.is_file():
             # A patch-level toolchain change alone is not model drift.
             if not manifest_drift(data, dest.read_bytes()):
                 continue
@@ -84,7 +87,7 @@ def regenerate(root: Path, output: Path, selected: set[str], *, preview: bool,
                puppeteer: Path | None = None) -> list[Path]:
     root, output = root.resolve(), output.resolve()
     if not selected or not selected <= set(PIPELINES):
-        raise ValueError("Select one or more local pipelines: shacl, excel, uml, html")
+        raise ValueError("Select one or more local pipelines: " + ", ".join(PIPELINES))
     if output == root or root in output.parents or output in root.parents:
         raise ValueError("Output directory must be outside the metadata working tree")
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
@@ -94,23 +97,36 @@ def regenerate(root: Path, output: Path, selected: set[str], *, preview: bool,
         raise ValueError("Qualified diagram tools are required for UML/HTML preview or any write")
     with tempfile.TemporaryDirectory(prefix="healthri-regenerate-") as directory:
         tmp = Path(directory)
-        build = tmp / "package"
-        package(root, build)
+        publications = {}
+        schemas = [root / "schema/health-ri-core.yaml"]
+        stale = []
+        # Existing previews retain their legacy build path. A Reference-only
+        # preview never loads the FDP profile or builds derived-fdp.yaml.
+        if not preview or selected - {"reference-shacl"}:
+            build = tmp / "package"
+            package(root, build)
+            schemas.extend((build / "linkml/consolidated-reference.yaml",
+                            build / "linkml/derived-fdp.yaml"))
+            paths = artifact_paths(build)
+            stale.extend(stale_turtle(root, set(paths.values())))
+            publications.update({rel: (group(source), (build / source).read_bytes())
+                                 for source, rel in paths.items()})
+        if not preview or "reference-shacl" in selected:
+            build = tmp / "reference"
+            reference.package_reference(root, build)
+            paths = reference_artifact_paths(build)
+            stale.extend(stale_reference_turtle(root, set(paths.values())))
+            publications.update({rel: ("reference-shacl", (build / source).read_bytes())
+                                 for source, rel in paths.items()})
         # Preview builds also pass schema validation and the published lint policy.
-        for schema in (root / "schema/health-ri-core.yaml",
-                       build / "linkml/consolidated-reference.yaml",
-                       build / "linkml/derived-fdp.yaml"):
+        for schema in schemas:
             subprocess.run(["linkml", "validate", str(schema)], check=True)
             lint = subprocess.check_output(["linkml", "lint", "--config",
                                             str(root / ".linkmllint.yaml"), "--format", "json", str(schema)])
             if json.loads(lint) != []:
                 raise ValueError(f"LinkML lint findings on {schema}: {lint.decode()}")
-        paths = artifact_paths(build)
-        stale = stale_turtle(root, set(paths.values()))
         if stale and not preview:
             raise ValueError(f"Unexpected Turtle files; remove explicitly: {stale}")
-        publications = {rel: (group(source), (build / source).read_bytes())
-                        for source, rel in paths.items()}
         if render:
             # The existing diagram generator checks synchronization, so give it
             # a scratch working tree with the complete newly built package.

@@ -1,6 +1,6 @@
 # Health-RI Core Shapes
 
-The core SHACL shapes for v2.1.0 are available in three layouts based on the **for-FDP specification**. Each layout serves a different FDP publication or RDF instance validation workflow.
+The **FDP-specific** core SHACL shapes for v2.1.0 are available in three layouts. Each layout serves a different FDP publication or RDF instance validation workflow. For independent Reference validation, use the separate [Reference distribution](../Reference/); see the [SHACL overview](../README.md#which-shapes-should-i-use).
 
 The 27 Turtle files and `Properties.yaml` are generated from the LinkML Reference schema, FDP profile and vocabulary policy. They are not editable sources. Follow the [LinkML contributor workflow](../../Documents/linkml-migration/CONTRIBUTING-LINKML.md) to regenerate them. The [ValueLists](ValueLists/) TSV files are maintained vocabulary inputs.
 
@@ -10,7 +10,7 @@ The 27 Turtle files and `Properties.yaml` are generated from the LinkML Referenc
 |---|---|---|
 | [PiecesShape](PiecesShape/) | 19 individual class shape files | Main and supporting class shapes used to build the combined outputs and as input to `FAIRDataPointSchemaTool`. |
 | [FairDataPointShape](FairDataPointShape/) | 7 schema bundles | Schema-specific groupings of the individual shapes, configured in `Properties.yaml` and prepared for FDP use. |
-| [ValidationShape](ValidationShape/) | 1 combined shape file | All individual shapes in a single graph for RDF instance validation. |
+| [ValidationShape](ValidationShape/) | 1 combined shape file | All FDP individual shapes in a single graph for FDP-oriented RDF instance validation. |
 
 ## Packaging and consumers
 

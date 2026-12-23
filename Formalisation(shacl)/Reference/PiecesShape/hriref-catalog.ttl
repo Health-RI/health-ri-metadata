@@ -1,0 +1,149 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcatap: <http://data.europa.eu/r5r/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.health-ri.nl/core/reference/CatalogShape> a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    sh:property <http://data.health-ri.nl/core/reference/CatalogShape#dcat:catalog>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dcat:contactPoint>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dcat:dataset>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dcat:service>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dcat:themeTaxonomy>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dcatap:applicableLegislation>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dct:creator>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dct:description>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dct:hasPart>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dct:issued>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dct:language>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dct:license>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dct:modified>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dct:publisher>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dct:rights>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dct:spatial>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dct:temporal>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#dct:title>,
+        <http://data.health-ri.nl/core/reference/CatalogShape#foaf:homepage> ;
+    sh:targetClass dcat:Catalog .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dcat:catalog> sh:class dcat:Catalog ;
+    sh:description "A catalogue that is listed in the catalogue."@en ;
+    sh:name "catalogue"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dcat:catalog .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dcat:contactPoint> sh:class vcard:Kind ;
+    sh:description "Relevant contact information for the catalogued resource."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "contact point"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dcat:contactPoint .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dcat:dataset> sh:class dcat:Dataset ;
+    sh:description "A dataset that is listed in the catalogue."@en ;
+    sh:minCount 1 ;
+    sh:name "dataset"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dcat:dataset .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dcat:service> sh:class dcat:DataService ;
+    sh:description "A service that is listed in the catalogue."@en ;
+    sh:name "service"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dcat:service .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dcat:themeTaxonomy> sh:description "A main category of the resource. A resource can have multiple themes."@en ;
+    sh:name "themes"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcat:themeTaxonomy .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dcatap:applicableLegislation> sh:description "The legislation that is applicable to this resource."@en ;
+    sh:name "applicable legislation"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcatap:applicableLegislation .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dct:creator> sh:class foaf:Agent ;
+    sh:description "An entity responsible for making the resource."@en ;
+    sh:name "creator"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dct:creator .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dct:description> sh:description "An account of the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "description"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:description .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dct:hasPart> sh:class dcat:Catalog ;
+    sh:description "A related resource that is included either physically or logically in the described resource."@en ;
+    sh:name "has part"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dct:hasPart .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dct:issued> sh:datatype xsd:dateTime ;
+    sh:description "Date of formal issuance of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "release date"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:issued .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dct:language> sh:description "A language of the resource."@en ;
+    sh:name "language"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:language .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dct:license> sh:description "A legal document giving official permission to do something with the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "licence"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:license .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dct:modified> sh:datatype xsd:dateTime ;
+    sh:description "Date on which the resource was changed."@en ;
+    sh:maxCount 1 ;
+    sh:name "modification date"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:modified .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dct:publisher> sh:class foaf:Agent ;
+    sh:description "An entity responsible for making the resource available."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "publisher"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dct:publisher .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dct:rights> sh:description "Information about rights held in and over the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "rights"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:rights .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dct:spatial> sh:description "Spatial characteristics of the resource."@en ;
+    sh:name "geographical coverage"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:spatial .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dct:temporal> sh:class dct:PeriodOfTime ;
+    sh:description "Temporal characteristics of the resource."@en ;
+    sh:name "temporal coverage"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dct:temporal .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#dct:title> sh:description "A name given to the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "title"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:title .
+
+<http://data.health-ri.nl/core/reference/CatalogShape#foaf:homepage> sh:description "A homepage for some thing."@en ;
+    sh:maxCount 1 ;
+    sh:name "home page"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path foaf:homepage .
+

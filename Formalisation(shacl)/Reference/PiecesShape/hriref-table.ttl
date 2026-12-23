@@ -1,0 +1,39 @@
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.health-ri.nl/core/reference/TableShape> a sh:NodeShape ;
+    rdfs:label "Table"@en ;
+    sh:property <http://data.health-ri.nl/core/reference/TableShape#csvw:column>,
+        <http://data.health-ri.nl/core/reference/TableShape#csvw:url>,
+        <http://data.health-ri.nl/core/reference/TableShape#dcat:keyword>,
+        <http://data.health-ri.nl/core/reference/TableShape#dct:title> ;
+    sh:targetClass csvw:Table .
+
+<http://data.health-ri.nl/core/reference/TableShape#csvw:column> sh:class csvw:Column ;
+    sh:description "A variable (column) defines metadata about one field in the CSV file."@en ;
+    sh:minCount 1 ;
+    sh:name "column"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path csvw:column .
+
+<http://data.health-ri.nl/core/reference/TableShape#csvw:url> sh:description "The URL of the CSV file to which this table refers."@en ;
+    sh:maxCount 1 ;
+    sh:name "url"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path csvw:url .
+
+<http://data.health-ri.nl/core/reference/TableShape#dcat:keyword> sh:description "A keyword or tag describing the table."@en ;
+    sh:name "keyword"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcat:keyword .
+
+<http://data.health-ri.nl/core/reference/TableShape#dct:title> sh:description "Table title."@en ;
+    sh:minCount 1 ;
+    sh:name "title"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:title .
+

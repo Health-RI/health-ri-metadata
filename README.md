@@ -15,11 +15,18 @@ This repository contains the **Health-RI Metadata Model** for the [National Heal
 ## Technical specifications
 See the [human-readable specification](https://w3id.org/health-ri/metadata/docs) for class and property definitions.
 
-**Single source of truth:** the Reference model is maintained in [schema/](schema/), FDP-specific adaptations and packaging in [profiles/fdp.yaml](profiles/fdp.yaml), and vocabulary policy in [vocabularies/vocabularies.yaml](vocabularies/vocabularies.yaml). The [distribution LinkML schemas and release manifest](dist/linkml/) and Core SHACL artifacts are generated from these sources; do not edit them manually. The former v2.1.0 Excel workbooks are preserved in [Git history](https://github.com/pedropaulofb/health-ri-metadata/tree/6ba18130820cad414c9e758b6af6c4b58ebe65e8/Documents), not used by the current pipeline. See [which file to edit](schema/README.md#which-file-should-i-edit) for common modelling tasks. Follow the [LinkML contributor workflow](Documents/linkml-migration/CONTRIBUTING-LINKML.md) to make and verify changes.
+**Single source of truth:** the Reference model is maintained in [schema/](schema/), FDP-specific adaptations and packaging in [profiles/fdp.yaml](profiles/fdp.yaml), and vocabulary policy in [vocabularies/vocabularies.yaml](vocabularies/vocabularies.yaml). The [distribution LinkML schemas and provenance manifests](dist/linkml/) and both SHACL distributions are generated from these sources; do not edit them manually. The former v2.1.0 Excel workbooks are preserved in [Git history](https://github.com/pedropaulofb/health-ri-metadata/tree/6ba18130820cad414c9e758b6af6c4b58ebe65e8/Documents), not used by the current pipeline. See [which file to edit](schema/README.md#which-file-should-i-edit) for common modelling tasks. Follow the [LinkML contributor workflow](Documents/linkml-migration/CONTRIBUTING-LINKML.md) to make and verify changes.
 
-The [latest model release](https://github.com/Health-RI/health-ri-metadata/releases/latest) contains the published workbooks and SHACL shapes. See [which SHACL shapes to use](https://github.com/Health-RI/health-ri-metadata/blob/v2.1.0/Formalisation%28shacl%29/Core/README.md#which-shapes-should-i-use).
+The [latest model release](https://github.com/Health-RI/health-ri-metadata/releases/latest) contains the published workbooks and SHACL shapes. The repository now provides two separate Core-model SHACL distributions:
 
-**Active LinkML workflow:** composition, SHACL generation, packaging, synchronization and their CI checks run in this repository. No separate `metadata-automation` installation or action is required. The [documentation source](docs/) is maintained here, reads the local Reference export and vocabulary policy, and is verified in the same CI. No separate documentation repository or synchronization workflow is required. The public specification PID stays unchanged; its planned redirect destination is `https://health-ri.github.io/health-ri-metadata/`, to be activated only after the new site is deployed and verified. See the [publication and PID handoff guide](docs/releases/README.md#pid-handoff-proposed-not-executed). A generated [Reference Excel workbook](dist/excel/Health-RI_Reference.xlsx) is also available for review; it is not an authoritative input.
+| Validation purpose | Combined SHACL graph |
+|---|---|
+| Reference model (implementation-independent validation) | [HRI-Reference-Datamodel-shapes.ttl](Formalisation%28shacl%29/Reference/ValidationShape/HRI-Reference-Datamodel-shapes.ttl) |
+| FAIR Data Point (FDP-specific validation and publication) | [HRI-Datamodel-shapes.ttl](Formalisation%28shacl%29/Core/ValidationShape/HRI-Datamodel-shapes.ttl) |
+
+Use the distribution appropriate to your validation purpose; see [which SHACL shapes to use](Formalisation%28shacl%29/README.md#which-shapes-should-i-use).
+
+**Active LinkML workflow:** five selectable pipelines generate Reference Excel, UML, HTML documentation, Reference SHACL and FDP SHACL. Composition, packaging, synchronization and CI checks run in this repository. No separate `metadata-automation` installation or action is required. The [documentation source](docs/) is maintained here, reads the local Reference export and vocabulary policy, and is verified in the same CI. No separate documentation repository or synchronization workflow is required. The public specification PID stays unchanged; its planned redirect destination is `https://health-ri.github.io/health-ri-metadata/`, to be activated only after the new site is deployed and verified. See the [publication and PID handoff guide](docs/releases/README.md#pid-handoff-proposed-not-executed). A generated [Reference Excel workbook](dist/excel/Health-RI_Reference.xlsx) is also available for review; it is not an authoritative input.
 
 **Generated Reference diagrams:** [PlantUML and Mermaid SVGs](dist/diagrams/) include an overview, full model, and every class's direct relationships. These are generated and checked separately from the SHACL distribution.
 
@@ -29,7 +36,7 @@ The [latest model release](https://github.com/Health-RI/health-ri-metadata/relea
 |---|---|
 | [schema/](schema/) | Authoritative Reference model |
 | [profiles/](profiles/) and [vocabularies/](vocabularies/) | FDP-specific realization and vocabulary policy |
-| [dist/](dist/) and [Core SHACL](Formalisation%28shacl%29/Core/) | Generated distribution and SHACL artifacts; Core also contains maintained value lists and supporting materials |
+| [dist/](dist/) and [SHACL](Formalisation%28shacl%29/) | Generated distribution, Reference SHACL and FDP SHACL artifacts; Core also contains maintained value lists and supporting materials |
 | [docs/](docs/) | Human-readable specification, generated HTML tables, and historical releases |
 | [scripts/](scripts/) and [tests/](tests/) | Generation and verification tools |
 | [Documents/](Documents/) | Modelling rationale, [contributor workflow and configuration contracts](Documents/linkml-migration/) |

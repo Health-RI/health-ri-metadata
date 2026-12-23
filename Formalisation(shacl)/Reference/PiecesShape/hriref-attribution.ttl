@@ -1,0 +1,26 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.health-ri.nl/core/reference/AttributionShape> a sh:NodeShape ;
+    rdfs:label "Attribution"@en ;
+    sh:property <http://data.health-ri.nl/core/reference/AttributionShape#dcat:hadRole>,
+        <http://data.health-ri.nl/core/reference/AttributionShape#prov:agent> ;
+    sh:targetClass prov:Attribution .
+
+<http://data.health-ri.nl/core/reference/AttributionShape#dcat:hadRole> sh:description "The function of an entity or agent with respect to another entity or resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "role"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcat:hadRole .
+
+<http://data.health-ri.nl/core/reference/AttributionShape#prov:agent> sh:class foaf:Agent ;
+    sh:description "The prov:agent property references a prov:Agent that influenced a resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "agent"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path prov:agent .
+

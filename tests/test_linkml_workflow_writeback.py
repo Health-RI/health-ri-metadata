@@ -94,7 +94,28 @@ def test_stage_only_generated(candidate):
     assert [(root / p).read_text() for p in files] == ["new", "new", "old"]
 
 
-@pytest.mark.parametrize("bad", ["schema/common.yaml", "../escape", "dist/linkml/unknown.yaml", "docs/src/property/untracked.html", ".github/workflows/ci.yml"])
+def test_stage_reference_publications(candidate):
+    root, archive, _ = candidate
+    paths = ["Formalisation(shacl)/Reference/PiecesShape/hriref-dataset.ttl",
+             "Formalisation(shacl)/Reference/ValidationShape/HRI-Reference-Datamodel-shapes.ttl",
+             "dist/linkml/reference-shacl-manifest.json"]
+    for path in paths:
+        f = root / path
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("old")
+    subprocess.run(["git", "add", "--", *paths], cwd=root, check=True)
+    with zipfile.ZipFile(archive, "w") as z:
+        for path in paths:
+            z.writestr(path, "new")
+    stage_candidate(root, archive)
+    assert [(root / path).read_text() for path in paths] == ["new"] * 3
+
+
+
+@pytest.mark.parametrize("bad", ["schema/common.yaml", "../escape", "dist/linkml/unknown.yaml", "docs/src/property/untracked.html", ".github/workflows/ci.yml",
+                                  "Formalisation(shacl)/Reference/PiecesShape/hriref-untracked.ttl",
+                                  "Formalisation(shacl)/Reference/Properties.yaml",
+                                  "dist/linkml/reference-shacl-manifest.json"])
 def test_stage_rejects_before_any_write(candidate, bad):
     root, archive, files = candidate
     with zipfile.ZipFile(archive, "w") as z:
@@ -132,3 +153,15 @@ def test_workflow_trust_split():
     assert "workflow_run" in writer["on"]
     assert writer["jobs"]["writeback"]["environment"] == "linkml-writeback"
     assert "LINKML_AUTOMATION_ENABLED == 'true'" in writer["jobs"]["authorize"]["if"]
+
+    # Existing manual inputs retain their names and defaults. The added reusable
+    # input is optional, so callers supplying only the legacy four still work.
+    manual = configs["ci.yml"]["on"]["workflow_dispatch"]["inputs"]
+    for selector in ("shacl", "excel", "uml", "html", "reference_shacl"):
+        assert manual[selector]["type"] == "boolean"
+        assert manual[selector]["default"] == ("false" if selector == "reference_shacl" else "true")
+        assert configs["ci.yml"]["jobs"]["manual"]["with"][selector] == "${{ inputs." + selector + " }}"
+        assert configs["pr-regenerate.yml"]["jobs"]["regenerate"]["with"][selector] == "true"
+    new = configs["regenerate.yml"]["on"]["workflow_call"]["inputs"]["reference_shacl"]
+    assert new == {"required": "false", "type": "boolean", "default": "false"}
+    assert "selections+=(reference-shacl)" in (workflows / "regenerate.yml").read_text()

@@ -132,8 +132,8 @@ def test_negative_drift(bundle, tmp_path, monkeypatch, change):
 
 
 def test_stale_reference_guard_first(tmp_path, monkeypatch):
-    def reject(root, *, write):
-        assert not write
+    def reject(root, *, write, include_reference):
+        assert not write and not include_reference
         raise ValueError("Reference export drift")
 
     monkeypatch.setattr(diagrams, "sync_model", reject)

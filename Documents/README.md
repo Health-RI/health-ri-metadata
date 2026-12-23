@@ -9,7 +9,7 @@ Contains documentation on modelling decisions and active LinkML contributor reso
 
 The original Reference workbook, FDP-specific workbook and controlled-vocabulary instructions are preserved in [Git history](https://github.com/pedropaulofb/health-ri-metadata/tree/6ba18130820cad414c9e758b6af6c4b58ebe65e8/Documents). They are not required for the current model or generation pipeline.
 
-**Single source of truth:** edit the Reference model in [schema/](../schema/), FDP adaptations and packaging in [profiles/fdp.yaml](../profiles/fdp.yaml), and vocabulary policy in [vocabularies/vocabularies.yaml](../vocabularies/vocabularies.yaml). The [distribution LinkML schemas and release manifest](../dist/linkml/) and Core SHACL outputs are generated, not manually maintained. See the [LinkML contributor workflow](linkml-migration/CONTRIBUTING-LINKML.md).
+**Single source of truth:** edit the Reference model in [schema/](../schema/), FDP adaptations and packaging in [profiles/fdp.yaml](../profiles/fdp.yaml), and vocabulary policy in [vocabularies/vocabularies.yaml](../vocabularies/vocabularies.yaml). The [distribution LinkML schemas and provenance manifests](../dist/linkml/) and both SHACL distributions are generated, not manually maintained. See the [LinkML contributor workflow](linkml-migration/CONTRIBUTING-LINKML.md).
 
 ### FDP-specific validation rules
 
@@ -28,6 +28,6 @@ These adaptations accommodate the FDP reference implementation without changing 
 
 The FDP profile also contains technical adaptations concerning IRI references, nested SHACL shapes, and DASH viewers and editors. These should be distinguished from the two cardinality changes described above.
 
-The individual class shapes, FDP-specific bundles, and combined validation shapes are all generated from the derived FDP LinkML model and profile, preserving the historical FDP-oriented behavior. Consequently, the combined validation shapes also retain FDP-specific adaptations and should not be treated as an independent SHACL implementation of the reference specification.
+The existing class shapes, FDP bundles and combined graph under `Formalisation(shacl)/Core/` preserve the historical FDP-oriented behavior. The separate Reference distribution under `Formalisation(shacl)/Reference/` is generated from the canonical Reference LinkML model and existing vocabulary policy without applying `profiles/fdp.yaml`. Its combined graph enforces the Reference cardinalities above.
 
-See the [core SHACL overview](../Formalisation%28shacl%29/Core/README.md) for the relationships between these SHACL outputs.
+See the [SHACL overview](../Formalisation%28shacl%29/README.md#which-shapes-should-i-use) for selecting a validation distribution and the [core overview](../Formalisation%28shacl%29/Core/README.md) for FDP packaging.

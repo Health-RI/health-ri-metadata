@@ -1,0 +1,202 @@
+{
+  "authoritative_sources": [
+    {
+      "path": "Formalisation(shacl)/Core/ValueLists/edam-has-topic.tsv",
+      "sha256": "b240b8b3845a726588c429cb2d625bca636b0e86627a303fa230d64e1a79079b",
+      "size_bytes": 516
+    },
+    {
+      "path": "Formalisation(shacl)/Core/ValueLists/schema-measurement-technique.tsv",
+      "sha256": "f7b82a1f2b83e2f0491d5723d24d9a52d8ef4c3cffab7fc3335cbcdf6c216c31",
+      "size_bytes": 1967
+    },
+    {
+      "path": "schema/catalogue-model.yaml",
+      "sha256": "76c5104846209f2f2d5292d29a28e6b0d87847b804adf432fde67f8618caa66b",
+      "size_bytes": 132198
+    },
+    {
+      "path": "schema/common.yaml",
+      "sha256": "a75446f02c164b55091b2569c20fbefd549a215ddf94a91ffebdd6848ff4dbdf",
+      "size_bytes": 7524
+    },
+    {
+      "path": "schema/health-ri-core.yaml",
+      "sha256": "d659b0f47a268717775032dae71494406e7cddc43365369ce93591735f739f5e",
+      "size_bytes": 1215
+    },
+    {
+      "path": "schema/supporting-entities.yaml",
+      "sha256": "eb496ac888a3221f9eeeded029a9d79d08e52581d174864a9bba546138630380",
+      "size_bytes": 26075
+    },
+    {
+      "path": "schema/tabular-model.yaml",
+      "sha256": "bbfe2f41a67ce7a7e30af1630ed55f22f2269721df5c9cd606b9aa32dc2e4f2f",
+      "size_bytes": 10890
+    },
+    {
+      "path": "vocabularies/vocabularies.yaml",
+      "sha256": "6ce104d8cd02f27bb6ab1eb589ba592bf7b2a78e4196f8bb2dbedaeb3ba5b2e4",
+      "size_bytes": 60543
+    }
+  ],
+  "baseline_anchor_commit": "a0643906a3f6f234d0fad6f39b44069b6edce91c",
+  "generated_artifacts": {
+    "pieces": [
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-activity.ttl",
+        "sha256": "c2ce71a7a44442cae8c46ec945d874547881f8841bf39317a1d836d915098779",
+        "size_bytes": 609,
+        "triple_count": 8
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-agent.ttl",
+        "sha256": "48ca58dc333ad0e10495a6d2feb0408722c585a31ca436355ba25519efa8ede7",
+        "size_bytes": 3212,
+        "triple_count": 52
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-attribution.ttl",
+        "sha256": "e01539eed5c5023ca5f61bb1121cd3dbf973f2ac839542e4148761b9c84e49db",
+        "size_bytes": 1176,
+        "triple_count": 16
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-catalog.ttl",
+        "sha256": "0a005c5dbb7c29f85e8526e1548463c991967aac657e67bae6a8a3020c22b55c",
+        "size_bytes": 6908,
+        "triple_count": 120
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-checksum.ttl",
+        "sha256": "397c154c0914aaa1cb0f98702b8d4e30cae18e4b923b4de64b196e9a296f8b82",
+        "size_bytes": 1174,
+        "triple_count": 18
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-column.ttl",
+        "sha256": "4d0af04170eb74ff865941484a903adf91bec9853b1a8df81ad5317cd68caff5",
+        "size_bytes": 2088,
+        "triple_count": 35
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-dataservice.ttl",
+        "sha256": "01a1206a2e836a8a1d43d09473f97dac2e83901ed0fb8d1ee2461b9174c12d9f",
+        "size_bytes": 8447,
+        "triple_count": 137
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-dataset.ttl",
+        "sha256": "9b766a662975836ebb65b9dfbb1cb3fb069b4f454b90d0f4c36210f21165b242",
+        "size_bytes": 21537,
+        "triple_count": 337
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-datasetseries.ttl",
+        "sha256": "6cbd72d877957233523bfbe579dc7ebf5bf2e167c9e6cf51422cdccdfeee451f",
+        "size_bytes": 4054,
+        "triple_count": 64
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-distribution.ttl",
+        "sha256": "54ea100bf3958d7f63a87590e81f67ab6ac2d4852e1cde5503babffa0cd480ab",
+        "size_bytes": 9994,
+        "triple_count": 163
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-identifier.ttl",
+        "sha256": "d1e9302b0a6da2fd62da75f49f45bc23e5d1ac98d1dfa2693d9891fbecaf9a6c",
+        "size_bytes": 1156,
+        "triple_count": 16
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-kind.ttl",
+        "sha256": "c5237231fb76bd0aae1fa1cd4a8da136613edb049f5cd0228047d659e999169f",
+        "size_bytes": 1366,
+        "triple_count": 22
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-periodoftime.ttl",
+        "sha256": "b093d5171904c882a1364a9b298bf765e97caf564f5976d4c9e140554a35a332",
+        "size_bytes": 1082,
+        "triple_count": 17
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-provenancestatement.ttl",
+        "sha256": "ff2b7d3e2c8f565573eb26093deb1ab9cdb8318758b5f23a183c5c8ffd30a836",
+        "size_bytes": 887,
+        "triple_count": 9
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-qualitycertificate.ttl",
+        "sha256": "aab6768aefed4154a510c564757c83bc8ef632364c319119be833f4d27560a2e",
+        "size_bytes": 1116,
+        "triple_count": 15
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-relationship.ttl",
+        "sha256": "e8da4af00a2193222fe39d1fcf371354c0755c6349324f37942ae1b8f7094be0",
+        "size_bytes": 1056,
+        "triple_count": 15
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-resource.ttl",
+        "sha256": "1336259eb96f083899cb9e9495d5c6d0777a0a62582fa85ac57925933144cbd3",
+        "size_bytes": 286,
+        "triple_count": 3
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-table.ttl",
+        "sha256": "55290468260f5582c460dea6fd3f6e5444f53064ff7992e97491c7cfd7a0b84b",
+        "size_bytes": 1646,
+        "triple_count": 27
+      },
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/PiecesShape/hriref-tablegroup.ttl",
+        "sha256": "f1271aac4f7d039a11ff2da69ce7ce6966f5541a234317287a427261175282d4",
+        "size_bytes": 1038,
+        "triple_count": 16
+      }
+    ],
+    "validation": [
+      {
+        "meta_shacl_conforms": true,
+        "path": "Reference/ValidationShape/HRI-Reference-Datamodel-shapes.ttl",
+        "sha256": "19c9474f35e357a82dd5cfbba70053c0d6f387c96d8be37b01d1b011e183dd62",
+        "size_bytes": 63974,
+        "triple_count": 1090
+      }
+    ]
+  },
+  "manifest_schema_version": "1.0.0",
+  "model_version": "2.1.0",
+  "toolchain": {
+    "PyYAML": "6.0.5",
+    "jsonschema": "4.26.0",
+    "linkml": "1.12.1",
+    "linkml-runtime": "1.12.1",
+    "pyshacl": "0.40.2",
+    "python": "3.12.16",
+    "rdflib": "7.6.0"
+  }
+}

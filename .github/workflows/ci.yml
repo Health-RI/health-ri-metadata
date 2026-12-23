@@ -3,9 +3,13 @@ on:
   workflow_dispatch:
     inputs:
       shacl:
-        description: Regenerate SHACL and Properties.yaml
+        description: Regenerate FDP SHACL and Properties.yaml
         type: boolean
         default: true
+      reference_shacl:
+        description: Regenerate Reference SHACL
+        type: boolean
+        default: false
       excel:
         description: Regenerate Reference Excel
         type: boolean
@@ -127,6 +131,7 @@ jobs:
       source_sha: ${{ github.sha }}
       source_branch: ${{ github.ref_name }}
       shacl: ${{ inputs.shacl }}
+      reference_shacl: ${{ inputs.reference_shacl }}
       excel: ${{ inputs.excel }}
       uml: ${{ inputs.uml }}
       html: ${{ inputs.html }}

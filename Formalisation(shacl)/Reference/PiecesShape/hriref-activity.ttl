@@ -1,0 +1,15 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+<http://data.health-ri.nl/core/reference/ActivityShape> a sh:NodeShape ;
+    rdfs:label "Activity"@en ;
+    sh:property <http://data.health-ri.nl/core/reference/ActivityShape#dct:type> ;
+    sh:targetClass prov:Activity .
+
+<http://data.health-ri.nl/core/reference/ActivityShape#dct:type> sh:description "The nature or genre of the resource."@en ;
+    sh:name "type"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:type .
+

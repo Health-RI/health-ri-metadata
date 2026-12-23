@@ -1,0 +1,26 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.health-ri.nl/core/reference/ChecksumShape> a sh:NodeShape ;
+    rdfs:label "Checksum"@en ;
+    sh:property <http://data.health-ri.nl/core/reference/ChecksumShape#spdx:algorithm>,
+        <http://data.health-ri.nl/core/reference/ChecksumShape#spdx:checksumValue> ;
+    sh:targetClass spdx:Checksum .
+
+<http://data.health-ri.nl/core/reference/ChecksumShape#spdx:algorithm> sh:description "Identifies the algorithm used to produce the subject Checksum."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "algorithm"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path spdx:algorithm .
+
+<http://data.health-ri.nl/core/reference/ChecksumShape#spdx:checksumValue> sh:datatype xsd:hexBinary ;
+    sh:description "The checksumValue property provides a lowercase hexadecimal-encoded digest value produced using a specific algorithm."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "checksum value"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path spdx:checksumValue .
+

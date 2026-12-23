@@ -1,0 +1,170 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcatap: <http://data.europa.eu/r5r/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape> a sh:NodeShape ;
+    rdfs:label "DataService"@en ;
+    sh:property <http://data.health-ri.nl/core/reference/DataServiceShape#adms:identifier>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dcat:contactPoint>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dcat:endpointDescription>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dcat:endpointURL>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dcat:keyword>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dcat:landingPage>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dcat:servesDataset>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dcat:theme>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dcatap:applicableLegislation>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dcatap:hvdCategory>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dct:accessRights>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dct:conformsTo>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dct:creator>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dct:description>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dct:format>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dct:identifier>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dct:language>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dct:license>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dct:modified>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dct:publisher>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dct:rights>,
+        <http://data.health-ri.nl/core/reference/DataServiceShape#dct:title> ;
+    sh:targetClass dcat:DataService .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#adms:identifier> sh:class adms:Identifier ;
+    sh:description "Links a resource to an adms:Identifier class."@en ;
+    sh:name "other identifier"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path adms:identifier .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dcat:contactPoint> sh:class vcard:Kind ;
+    sh:description "Relevant contact information for the catalogued resource."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "contact point"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dcat:contactPoint .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dcat:endpointDescription> sh:description "A description of the services available via the endpoints, including their operations, parameters, etc."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "endpoint description"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcat:endpointDescription .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dcat:endpointURL> sh:description "The root location or primary endpoint of the service (a Web-resolvable IRI)."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "endpoint URL"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcat:endpointURL .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dcat:keyword> sh:description "A keyword or tag describing the resource."@en ;
+    sh:name "keyword"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcat:keyword .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dcat:landingPage> sh:description "A Web page that can be navigated to in a Web browser to gain access to the catalogue, a dataset, its distributions and/or additional information."@en ;
+    sh:name "landing page"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcat:landingPage .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dcat:servesDataset> sh:class dcat:Dataset ;
+    sh:description "A collection of data that this data service can distribute."@en ;
+    sh:name "serves dataset"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dcat:servesDataset .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dcat:theme> sh:description "A main category of the resource. A resource can have multiple themes."@en ;
+    sh:minCount 1 ;
+    sh:name "theme"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcat:theme .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dcatap:applicableLegislation> sh:description "The legislation that is applicable to this resource."@en ;
+    sh:name "applicable legislation"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcatap:applicableLegislation .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dcatap:hvdCategory> sh:description "A data category defined in the High Value Dataset Implementing Regulation."@en ;
+    sh:name "HVD Category"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcatap:hvdCategory .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dct:accessRights> sh:description "Information about who can access the resource or an indication of its security status."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "access rights"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:accessRights .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dct:conformsTo> sh:description "An established standard to which the described resource conforms."@en ;
+    sh:name "application profile"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:conformsTo .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dct:creator> sh:class foaf:Agent ;
+    sh:description "An entity responsible for making the resource."@en ;
+    sh:name "creator"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dct:creator .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dct:description> sh:description "An account of the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "description"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:description .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dct:format> sh:description "The file format, physical medium, or dimensions of the resource."@en ;
+    sh:name "format"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:format .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dct:identifier> sh:description "An unambiguous reference to the resource within a given context."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "identifier"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:identifier .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dct:language> sh:description "A language of the resource."@en ;
+    sh:name "language"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:language .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dct:license> sh:description "A legal document giving official permission to do something with the resource."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "licence"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:license .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dct:modified> sh:datatype xsd:dateTime ;
+    sh:description "Date on which the resource was changed."@en ;
+    sh:maxCount 1 ;
+    sh:name "modification date"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:modified .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dct:publisher> sh:class foaf:Agent ;
+    sh:description "An entity responsible for making the resource available."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "publisher"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dct:publisher .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dct:rights> sh:description "Information about rights held in and over the resource."@en ;
+    sh:name "rights"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:rights .
+
+<http://data.health-ri.nl/core/reference/DataServiceShape#dct:title> sh:description "A name given to the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "title"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:title .
+

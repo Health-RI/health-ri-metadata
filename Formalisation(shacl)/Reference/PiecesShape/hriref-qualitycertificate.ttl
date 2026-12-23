@@ -1,0 +1,24 @@
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.health-ri.nl/core/reference/QualityCertificateShape> a sh:NodeShape ;
+    rdfs:label "QualityCertificate"@en ;
+    sh:property <http://data.health-ri.nl/core/reference/QualityCertificateShape#oa:hasBody>,
+        <http://data.health-ri.nl/core/reference/QualityCertificateShape#oa:hasTarget> ;
+    sh:targetClass dqv:QualityCertificate .
+
+<http://data.health-ri.nl/core/reference/QualityCertificateShape#oa:hasBody> sh:description "The object of the relationship is a resource that is a body of the Annotation."@en ;
+    sh:maxCount 1 ;
+    sh:name "body"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path oa:hasBody .
+
+<http://data.health-ri.nl/core/reference/QualityCertificateShape#oa:hasTarget> sh:description "The relationship between an Annotation and its Target."@en ;
+    sh:maxCount 1 ;
+    sh:name "target"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path oa:hasTarget .
+

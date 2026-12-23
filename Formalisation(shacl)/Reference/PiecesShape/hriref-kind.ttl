@@ -1,0 +1,31 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.health-ri.nl/core/reference/KindShape> a sh:NodeShape ;
+    rdfs:label "Kind"@en ;
+    sh:property <http://data.health-ri.nl/core/reference/KindShape#vcard:fn>,
+        <http://data.health-ri.nl/core/reference/KindShape#vcard:hasEmail>,
+        <http://data.health-ri.nl/core/reference/KindShape#vcard:hasURL> ;
+    sh:targetClass vcard:Kind .
+
+<http://data.health-ri.nl/core/reference/KindShape#vcard:fn> sh:datatype xsd:string ;
+    sh:description "The formatted text corresponding to the name of the object."@en ;
+    sh:maxCount 1 ;
+    sh:name "formatted name"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path vcard:fn .
+
+<http://data.health-ri.nl/core/reference/KindShape#vcard:hasEmail> sh:description "To specify the electronic mail address for communication with the object."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has email"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path vcard:hasEmail .
+
+<http://data.health-ri.nl/core/reference/KindShape#vcard:hasURL> sh:description "To specify a uniform resource locator associated with the object."@en ;
+    sh:name "contact page"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path vcard:hasURL .
+

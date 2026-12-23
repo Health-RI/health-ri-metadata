@@ -1,17 +1,22 @@
 # GitHub Actions workflows
 
 - [ci.yml](ci.yml): read-only LinkML validation, lint, artifact synchronization, tests, rendered diagram checks, and documentation build/test. Downloads a complete `metadata-site-preview` artifact; no live deployment.
-- [regenerate.yml](regenerate.yml): read-only shared scratch build and validation of selected publications. All 32 package outputs share provenance; UML has its own manifest.
-- [pr-regenerate.yml](pr-regenerate.yml): PRs targeting `develop` or the migration feature branch build and validate all four local pipelines without privileged credentials. Narrative-only changes are covered by documentation CI.
+- [regenerate.yml](regenerate.yml): read-only shared scratch build and validation of selected publications. The existing 32-output package and the independent 21-output Reference SHACL package have separate manifests; UML retains its own manifest.
+- [pr-regenerate.yml](pr-regenerate.yml): PRs targeting `develop` or the migration feature branch build and validate all five local pipelines without privileged credentials. Narrative-only changes are covered by documentation CI.
 - [writeback.yml](writeback.yml): trusted default-branch workflow that checks authorization and stages only generated files from a successful candidate artifact; no candidate code runs here.
 - [publish-documentation.yml](publish-documentation.yml): validated site preview and Pages artifact; public deployment only after successful CI on the expressly approved branch.
 - [commitlint.yaml](commitlint.yaml) and [enforcer.yml](enforcer.yml): existing contribution checks.
 
 ## Manual regeneration
 
-In **Actions → Automated SHACL validation testing → Run workflow**, select the
-feature branch (`feat/linkml-ssot-migration`) or another working branch and any nonempty combination of SHACL, Reference Excel,
-UML and HTML. All four default to selected; **preview** is the default mode.
+In **Actions → Automated SHACL validation testing → Run workflow**, select a
+working branch containing this implementation (such as `feat/linkml-reference-shacl`)
+and any nonempty combination of FDP SHACL (`shacl`),
+Reference SHACL (`reference_shacl`), Reference Excel (`excel`), UML (`uml`) and HTML (`html`).
+The existing four inputs still default to selected; the new Reference SHACL input
+defaults to unselected for backward compatibility. **Preview** is the default mode.
+Select all five for complete regeneration. The equivalent local CLI selectors
+are `shacl`, `reference-shacl`, `excel`, `uml`, and `html`.
 HTML previews include a complete downloadable site built from the local
 Reference model and `docs/` in this repository. No cross-repository
 documentation synchronization is required. Public documentation uses
@@ -19,8 +24,11 @@ documentation synchronization is required. Public documentation uses
 [publication and PID handoff guide](../../docs/releases/README.md#pid-handoff-proposed-not-executed)
 describes the transition, which requires separate approval.
 
-Commit mode rejects unselected stale outputs and stages only tracked generated files, never the
-site tree or historical snapshots.
+Commit mode checks all five pipelines before accepting partial writes, rejects
+unselected stale outputs, and stages only tracked generated files, never the
+site tree or historical snapshots. The separate Reference SHACL paths and manifest
+are allowed only once the updated trusted writeback policy is installed on the
+protected default branch; the existing authorization requirements still apply.
 
 ## Documentation publication (disabled by default)
 

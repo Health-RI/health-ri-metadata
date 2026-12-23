@@ -11,6 +11,10 @@ on:
       shacl:
         required: true
         type: boolean
+      reference_shacl:
+        required: false
+        type: boolean
+        default: false
       excel:
         required: true
         type: boolean
@@ -43,6 +47,7 @@ jobs:
       SOURCE_BRANCH: ${{ inputs.source_branch }}
       MODE: ${{ inputs.mode }}
       SHACL: ${{ inputs.shacl }}
+      REFERENCE_SHACL: ${{ inputs.reference_shacl }}
       EXCEL: ${{ inputs.excel }}
       UML: ${{ inputs.uml }}
       HTML: ${{ inputs.html }}
@@ -51,7 +56,7 @@ jobs:
         run: |
           [[ "$MODE" == preview || "$MODE" == commit ]]
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          if [[ "$SHACL$EXCEL$UML$HTML" == falsefalsefalsefalse ]]; then
+          if [[ "$SHACL$EXCEL$UML$HTML$REFERENCE_SHACL" == falsefalsefalsefalsefalse ]]; then
             echo "Select at least one pipeline"; exit 1
           fi
       - name: Install rendering prerequisites
@@ -83,6 +88,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
           selections=()
           [[ "$SHACL" != true ]] || selections+=(shacl)
+          [[ "$REFERENCE_SHACL" != true ]] || selections+=(reference-shacl)
           [[ "$EXCEL" != true ]] || selections+=(excel)
           [[ "$UML" != true ]] || selections+=(uml)
           [[ "$HTML" != true ]] || selections+=(html)

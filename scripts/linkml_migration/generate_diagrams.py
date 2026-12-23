@@ -359,7 +359,7 @@ def assert_svg(path: Path, model: Model, view: View, renderer: str) -> None:
 def build(root: Path, output: Path, *, jar: Path, mmdc: Path, puppeteer: Path,
           source_dir: Path | None = None) -> dict:
     """Validate existing SSOT synchronization before any diagram generation."""
-    sync_model(root, write=False)
+    sync_model(root, write=False, include_reference=False)
     model = extract(root)
     all_views = views(model)
     tools = installed_toolchain(jar, mmdc, puppeteer)

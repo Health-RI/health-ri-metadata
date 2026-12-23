@@ -1,0 +1,16 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.health-ri.nl/core/reference/ProvenanceStatementShape> a sh:NodeShape ;
+    rdfs:label "ProvenanceStatement"@en ;
+    sh:property <http://data.health-ri.nl/core/reference/ProvenanceStatementShape#rdfs:label> ;
+    sh:targetClass dct:ProvenanceStatement .
+
+<http://data.health-ri.nl/core/reference/ProvenanceStatementShape#rdfs:label> sh:description "In this context, the definition should be considered as: A textual statement describing the provenance of the Dataset, including information about its origin, history, or activities involved in its creation or modification."@en ;
+    sh:minCount 1 ;
+    sh:name "label"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path rdfs:label .
+

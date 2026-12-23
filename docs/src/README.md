@@ -35,9 +35,9 @@ Open the output's `index.html`. The output is outside the working tree and
 contains historical releases and all referenced current images. The builder runs
 Bikeshed dry-run and full build, checking local links/anchors. For a changed
 model, regenerate all affected model and documentation outputs together via
-[the four-pipeline workflow](../../.github/workflows/README.md), or invoke
+[the five-pipeline workflow](../../.github/workflows/README.md), or invoke
 [regenerate.py](../../scripts/linkml_migration/regenerate.py) with
-`--select shacl excel uml html --write` and the qualified renderer options.
+`--select shacl reference-shacl excel uml html --write` and the qualified renderer options.
 Review the diff, not the generated site tree. Narrative-only edits need a
 successful site build, with no unrelated output changes.
 

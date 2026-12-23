@@ -1,0 +1,8 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+<http://data.health-ri.nl/core/reference/ResourceShape> a sh:NodeShape ;
+    rdfs:label "Resource"@en ;
+    sh:targetClass dcat:Resource .
+

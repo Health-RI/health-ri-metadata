@@ -1,6 +1,6 @@
 # Distribution artifacts
 
-[linkml/](linkml/) contains the published, generated LinkML exports and the release manifest. They are committed for downstream consumers and reproducible releases.
+[linkml/](linkml/) contains the generated LinkML exports, existing release manifest and independent Reference SHACL manifest. They are committed for downstream consumers and reproducible releases.
 
 [diagrams/](diagrams/) contains the generated Reference-model SVGs (PlantUML and Mermaid) and their separate manifest.
 

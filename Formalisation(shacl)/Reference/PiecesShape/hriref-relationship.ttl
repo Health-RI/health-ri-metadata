@@ -1,0 +1,24 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.health-ri.nl/core/reference/RelationshipShape> a sh:NodeShape ;
+    rdfs:label "Relationship"@en ;
+    sh:property <http://data.health-ri.nl/core/reference/RelationshipShape#dcat:hadRole>,
+        <http://data.health-ri.nl/core/reference/RelationshipShape#dct:relation> ;
+    sh:targetClass dcat:Relationship .
+
+<http://data.health-ri.nl/core/reference/RelationshipShape#dcat:hadRole> sh:description "The function of an entity or agent with respect to another entity or resource."@en ;
+    sh:minCount 1 ;
+    sh:name "had role"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcat:hadRole .
+
+<http://data.health-ri.nl/core/reference/RelationshipShape#dct:relation> sh:description "A related resource."@en ;
+    sh:minCount 1 ;
+    sh:name "relation"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:relation .
+

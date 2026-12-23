@@ -1,0 +1,406 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcatap: <http://data.europa.eu/r5r/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix edam: <http://edamontology.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix healthdcatap: <http://healthdataportal.eu/ns/health#> .
+@prefix hri: <https://w3id.org/health-ri/metadata-vocabulary#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.health-ri.nl/core/reference/DatasetShape> a sh:NodeShape ;
+    rdfs:label "Dataset"@en ;
+    sh:property <http://data.health-ri.nl/core/reference/DatasetShape#adms:identifier>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#adms:sample>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#adms:status>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#adms:versionNotes>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dcat:contactPoint>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dcat:distribution>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dcat:hasVersion>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dcat:inSeries>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dcat:keyword>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dcat:landingPage>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dcat:qualifiedRelation>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dcat:temporalResolution>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dcat:theme>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dcat:version>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dcatap:applicableLegislation>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:accessRights>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:accrualPeriodicity>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:alternative>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:conformsTo>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:creator>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:description>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:identifier>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:isReferencedBy>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:issued>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:language>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:modified>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:provenance>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:publisher>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:source>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:spatial>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:temporal>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:title>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dct:type>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dpv:hasLegalBasis>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dpv:hasPersonalData>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dpv:hasPurpose>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#dqv:hasQualityAnnotation>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#edam:has_topic>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#foaf:page>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:analytics>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:hasCodeValues>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:hasCodingSystem>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:hasVariables>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:healthTheme>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:maxTypicalAge>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:minTypicalAge>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:numberOfRecords>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:numberOfUniqueIndividuals>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:populationCoverage>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:retentionPeriod>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#hri:anatomicalLocationCovered>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#hri:healthConditionOfInterest>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#prov:qualifiedAttribution>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#prov:wasGeneratedBy>,
+        <http://data.health-ri.nl/core/reference/DatasetShape#schema:measurementTechnique> ;
+    sh:targetClass dcat:Dataset .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#adms:identifier> sh:class adms:Identifier ;
+    sh:description "Links a resource to an adms:Identifier class."@en ;
+    sh:name "other identifier"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path adms:identifier .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#adms:sample> sh:class dcat:Distribution ;
+    sh:description "Links to a sample of an Asset (which is itself an Asset)."@en ;
+    sh:name "sample"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path adms:sample .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#adms:status> sh:description "The status of the Asset in the context of a particular workflow process."@en ;
+    sh:maxCount 1 ;
+    sh:name "status"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path adms:status .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#adms:versionNotes> sh:description "A description of changes between this version and the previous version of the Asset."@en ;
+    sh:name "version notes"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path adms:versionNotes .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dcat:contactPoint> sh:class vcard:Kind ;
+    sh:description "Relevant contact information for the catalogued resource."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "contact point"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dcat:contactPoint .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dcat:distribution> sh:class dcat:Distribution ;
+    sh:description "An available Distribution for the Dataset."@en ;
+    sh:name "distribution"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dcat:distribution .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dcat:hasVersion> sh:class dcat:Dataset ;
+    sh:description "This resource has a more specific, versioned resource."@en ;
+    sh:name "has version"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dcat:hasVersion .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dcat:inSeries> sh:class dcat:DatasetSeries ;
+    sh:description "A dataset series of which the dataset is part."@en ;
+    sh:name "in series"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dcat:inSeries .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dcat:keyword> sh:description "A keyword or tag describing the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "keyword"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcat:keyword .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dcat:landingPage> sh:description "A web page that provides access to the Dataset, its Distributions and/or additional information."@en ;
+    sh:name "landing page"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcat:landingPage .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dcat:qualifiedRelation> sh:class dcat:Relationship ;
+    sh:description "Link to a description of a relationship with another resource."@en ;
+    sh:name "qualified relation"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dcat:qualifiedRelation .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dcat:temporalResolution> sh:datatype xsd:duration ;
+    sh:description "Minimum time period resolvable in the dataset."@en ;
+    sh:maxCount 1 ;
+    sh:name "temporal resolution"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcat:temporalResolution .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dcat:theme> sh:description "A main category of the resource. A resource can have multiple themes."@en ;
+    sh:minCount 1 ;
+    sh:name "theme"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcat:theme .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dcat:version> sh:description "The version indicator (name or identifier) of a resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "version"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcat:version .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dcatap:applicableLegislation> sh:description "The legislation that is applicable to this resource."@en ;
+    sh:minCount 1 ;
+    sh:name "applicable legislation"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcatap:applicableLegislation .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:accessRights> sh:description "Information about who can access the resource or an indication of its security status."@en ;
+    sh:in ( <http://publications.europa.eu/resource/authority/access-right/PUBLIC> <http://publications.europa.eu/resource/authority/access-right/RESTRICTED> <http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC> ) ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "access rights"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:accessRights .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:accrualPeriodicity> sh:description "The frequency with which items are added to a collection."@en ;
+    sh:maxCount 1 ;
+    sh:name "frequency"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:accrualPeriodicity .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:alternative> sh:description "An alternative name for the dataset."@en ;
+    sh:name "alternative"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:alternative .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:conformsTo> sh:description "An established standard to which the described resource conforms."@en ;
+    sh:name "conforms to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:conformsTo .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:creator> sh:class foaf:Agent ;
+    sh:description "An entity responsible for making the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "creator"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dct:creator .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:description> sh:description "An account of the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "description"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:description .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:identifier> sh:description "An unambiguous reference to the resource within a given context."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "identifier"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:identifier .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:isReferencedBy> sh:description "A related resource that references, cites, or otherwise points to the described resource."@en ;
+    sh:name "is referenced by"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:isReferencedBy .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:issued> sh:datatype xsd:dateTime ;
+    sh:description "Date of formal issuance of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "release date"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:issued .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:language> sh:description "A language of the resource."@en ;
+    sh:name "language"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:language .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:modified> sh:datatype xsd:dateTime ;
+    sh:description "Date on which the resource was changed."@en ;
+    sh:maxCount 1 ;
+    sh:name "modification date"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:modified .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:provenance> sh:class dct:ProvenanceStatement ;
+    sh:description "A statement about the lineage of a Dataset."@en ;
+    sh:name "provenance"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dct:provenance .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:publisher> sh:class foaf:Agent ;
+    sh:description "An entity responsible for making the resource available."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "publisher"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dct:publisher .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:source> sh:class dcat:Dataset ;
+    sh:description "A related resource from which the described resource is derived."@en ;
+    sh:name "source"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dct:source .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:spatial> sh:description "Spatial characteristics of the resource."@en ;
+    sh:name "geographical coverage"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:spatial .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:temporal> sh:class dct:PeriodOfTime ;
+    sh:description "Temporal characteristics of the resource."@en ;
+    sh:name "temporal coverage"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dct:temporal .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:title> sh:description "A name given to the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "title"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dct:title .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dct:type> sh:description "The nature or genre of the resource."@en ;
+    sh:name "type"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dct:type .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dpv:hasLegalBasis> sh:description "Indicates use or applicability of a Legal Basis."@en ;
+    sh:name "legal basis"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dpv:hasLegalBasis .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dpv:hasPersonalData> sh:description "Indicates association with Personal Data."@en ;
+    sh:name "personal data"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dpv:hasPersonalData .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dpv:hasPurpose> sh:description "Indicates association with Purpose."@en ;
+    sh:name "purpose"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dpv:hasPurpose .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#dqv:hasQualityAnnotation> sh:class dqv:QualityCertificate ;
+    sh:description "Refers to a quality annotation."@en ;
+    sh:name "quality annotation"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path dqv:hasQualityAnnotation .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#edam:has_topic> sh:description "In this context, the definition should be considered as: The data domain(s) present in the Dataset."@en ;
+    sh:name "domain of the data"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path edam:has_topic .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#foaf:page> sh:description "A page or document about this thing."@en ;
+    sh:name "documentation"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path foaf:page .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:analytics> sh:class dcat:Distribution ;
+    sh:description "An analytics distribution of the dataset."@en ;
+    sh:name "analytics"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path healthdcatap:analytics .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:hasCodeValues> sh:description "Health classifications and their codes associated with the dataset"@en ;
+    sh:name "code values"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path healthdcatap:hasCodeValues .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:hasCodingSystem> sh:description "Coding systems in use (e.g. ICD-10-CM, DGRs, SNOMED CT, ...)"@en ;
+    sh:name "coding system"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path healthdcatap:hasCodingSystem .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:hasVariables> sh:class csvw:TableGroup ;
+    sh:description "Links the Dataset to a CSVW TableGroup that provides a machine-readable description of the data variables."@en ;
+    sh:name "variables"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path healthdcatap:hasVariables .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:healthTheme> sh:description "A category of the Dataset or tag describing the Dataset."@en ;
+    sh:name "health theme"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path healthdcatap:healthTheme .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:maxTypicalAge> sh:datatype xsd:nonNegativeInteger ;
+    sh:description "Maximum typical age of the population within the dataset"@en ;
+    sh:maxCount 1 ;
+    sh:name "maximum typical age"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path healthdcatap:maxTypicalAge .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:minTypicalAge> sh:datatype xsd:nonNegativeInteger ;
+    sh:description "Minimum typical age of the population within the dataset"@en ;
+    sh:maxCount 1 ;
+    sh:name "minimum typical age"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path healthdcatap:minTypicalAge .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:numberOfRecords> sh:datatype xsd:nonNegativeInteger ;
+    sh:description "Size of the dataset in terms of the number of records"@en ;
+    sh:maxCount 1 ;
+    sh:name "number of records"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path healthdcatap:numberOfRecords .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:numberOfUniqueIndividuals> sh:datatype xsd:nonNegativeInteger ;
+    sh:description "Number of records for unique individuals."@en ;
+    sh:maxCount 1 ;
+    sh:name "number of unique individuals"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path healthdcatap:numberOfUniqueIndividuals .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:populationCoverage> sh:description "A definition of the population within the dataset"@en ;
+    sh:name "population coverage"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path healthdcatap:populationCoverage .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#healthdcatap:retentionPeriod> sh:class dct:PeriodOfTime ;
+    sh:description "A temporal period during which the dataset is available for secondary use."@en ;
+    sh:maxCount 1 ;
+    sh:name "retention period"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path healthdcatap:retentionPeriod .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#hri:anatomicalLocationCovered> sh:description "Relates a dataset to an anatomical class that is Anatomical structure (SNOMED CT 91723000) or one of its subclasses, describing anatomical coverage of the dataset as a whole at metadata or catalogue level."@en ;
+    sh:name "anatomical location covered"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path hri:anatomicalLocationCovered ;
+    sh:pattern "^http://snomed\\.info/id/[0-9]{6,18}$" .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#hri:healthConditionOfInterest> sh:description "Relates a dataset to a SNOMED CT, ICD-10, ICD-11, or ORPHAcode concept representing a disease, disorder, or other clinical condition that the dataset concerns as a whole."@en ;
+    sh:name "health condition of interest"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path hri:healthConditionOfInterest ;
+    sh:pattern "^(http://snomed[.]info/id/[0-9]+|http://id[.]who[.]int/icd/entity/[0-9]+|http://id[.]who[.]int/icd/release/10/([0-9]{4}/)?[A-Za-z0-9][A-Za-z0-9.-]*|http://id[.]who[.]int/icd/release/11/.+|http://www[.]orpha[.]net/ORDO/Orphanet_[0-9]+)$" .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#prov:qualifiedAttribution> sh:class prov:Attribution ;
+    sh:description "Attribution is the ascribing of an entity to an agent."@en ;
+    sh:name "qualified attribution"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path prov:qualifiedAttribution .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#prov:wasGeneratedBy> sh:class prov:Activity ;
+    sh:description "Generation is the completion of production of a new entity by an activity. This entity did not exist before generation and becomes available for usage after this generation."@en ;
+    sh:name "was generated by"@en ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path prov:wasGeneratedBy .
+
+<http://data.health-ri.nl/core/reference/DatasetShape#schema:measurementTechnique> sh:description "A technique, method or technology used in a Dataset."@en ;
+    sh:name "measurement technique"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path schema:measurementTechnique .
+

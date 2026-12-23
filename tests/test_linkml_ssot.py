@@ -403,7 +403,9 @@ def test_sync_explicit_contracts_and_byte_drift(isolated, tmp_path):
     # Explicit absolute override must regenerate all files, including the manifest.
     result = run([*command, "--write", "--schema-dir", root / "contracts"], cwd=tmp_path)
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "32/32 artifacts byte-for-byte" in result.stdout
+    assert "53/53 artifacts byte-for-byte" in result.stdout
     assert target.read_bytes() == original
     assert excel.read_bytes() == excel_original
     assert (ROOT / relative_target).read_bytes() == original
+    reference = Path("Formalisation(shacl)/Reference/ValidationShape/HRI-Reference-Datamodel-shapes.ttl")
+    assert (root / reference).read_bytes() == (ROOT / reference).read_bytes()

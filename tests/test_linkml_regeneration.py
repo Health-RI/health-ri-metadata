@@ -5,18 +5,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pytest
 
-from scripts.linkml_migration.regenerate import choose_changes, copy_publications, regenerate
+from scripts.linkml_migration.regenerate import PIPELINES, choose_changes, copy_publications, regenerate
 
 
 PUBLICATIONS = {
     Path("Core/piece.ttl"): ("shacl", b"shacl"),
+    Path("Reference/piece.ttl"): ("reference-shacl", b"reference-shacl"),
     Path("dist/excel/ref.xlsx"): ("excel", b"excel"),
     Path("dist/diagrams/full.svg"): ("uml", b"uml"),
     Path("docs/src/property/example.html"): ("html", b"html"),
     Path("dist/linkml/reference.yaml"): ("shared", b"reference"),
 }
-SELECTIONS = [set(c) for n in range(1, 5)
-              for c in combinations(("shacl", "excel", "uml", "html"), n)]
+SELECTIONS = [set(c) for n in range(1, len(PIPELINES) + 1)
+              for c in combinations(PIPELINES, n)]
 
 
 @pytest.mark.parametrize("selected", SELECTIONS)
@@ -29,8 +30,8 @@ def test_all_local_preview_subsets(tmp_path, selected):
 
 @pytest.mark.parametrize("selected", SELECTIONS)
 def test_partial_write_rejects_stale_unselected(tmp_path, selected):
-    if selected == {"shacl", "excel", "uml", "html"}:
-        assert len(choose_changes(tmp_path, PUBLICATIONS, selected, preview=False)) == 5
+    if selected == set(PIPELINES):
+        assert len(choose_changes(tmp_path, PUBLICATIONS, selected, preview=False)) == len(PUBLICATIONS)
     else:
         with pytest.raises(ValueError, match="Unselected publications would drift"):
             choose_changes(tmp_path, PUBLICATIONS, selected, preview=False)
@@ -64,3 +65,23 @@ def test_symlink_rejected_before_publication(tmp_path):
         copy_publications(root, {Path("okay"): b"ok", Path("dist/file"): b"bad"})
     assert not (root / "okay").exists()
     assert not list(outside.iterdir())
+
+
+def test_reference_manifest_is_pipeline_scoped(tmp_path):
+    import json
+    manifest = Path("dist/linkml/reference-shacl-manifest.json")
+    original = {"manifest_schema_version": "1.0.0", "model_version": "2.1.0",
+                "baseline_anchor_commit": "a" * 40, "authoritative_sources": [],
+                "generated_artifacts": {}, "toolchain": {"python": "3.12.16"}}
+    actual = tmp_path / manifest
+    actual.parent.mkdir(parents=True)
+    actual.write_text(json.dumps(original))
+    updated = {**original, "toolchain": {"python": "3.12.17"}}
+    publications = {manifest: ("reference-shacl", json.dumps(updated).encode())}
+    assert not choose_changes(tmp_path, publications, {"shacl"}, preview=False)
+    updated["authoritative_sources"] = [{"path": "schema/common.yaml", "sha256": "changed"}]
+    publications[manifest] = ("reference-shacl", json.dumps(updated).encode())
+    with pytest.raises(ValueError, match="additionally select: reference-shacl"):
+        choose_changes(tmp_path, publications, {"shacl"}, preview=False)
+    assert choose_changes(tmp_path, publications, {"reference-shacl"}, preview=False) == {
+        manifest: publications[manifest][1]}

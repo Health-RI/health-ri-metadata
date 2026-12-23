@@ -1,4 +1,4 @@
-"""Synchronize committed Core and distribution artifacts from the LinkML SSOT."""
+"""Synchronize the existing package and independent Reference SHACL publications."""
 from __future__ import annotations
 
 import argparse
@@ -10,8 +10,10 @@ import tempfile
 
 if __package__:
     from .package_artifacts import EXCEL_FILENAME, SCHEMA_DIR, package
+    from . import generate_reference_shacl as reference
 else:
     from package_artifacts import EXCEL_FILENAME, SCHEMA_DIR, package
+    import generate_reference_shacl as reference
 
 CORE = Path("Formalisation(shacl)/Core")
 DIST = Path("dist/linkml")
@@ -47,6 +49,26 @@ def artifact_paths(build: Path) -> dict[Path, Path]:
     return paths
 
 
+def reference_artifact_paths(build: Path) -> dict[Path, Path]:
+    """Map all and only the independent Reference package outputs."""
+    pieces = sorted((build / "Reference" / reference.PIECES_DIR).glob("*.ttl"))
+    if len(pieces) != 19:
+        raise ValueError(f"Expected 19 Reference pieces, got {len(pieces)}")
+    paths = {p.relative_to(build): reference.DESTINATION / reference.PIECES_DIR / p.name for p in pieces}
+    paths.update({Path("Reference") / reference.COMBINED: reference.DESTINATION / reference.COMBINED,
+                  reference.MANIFEST: DIST / reference.MANIFEST})
+    actual = {p.relative_to(build) for p in build.rglob("*") if p.is_file()}
+    if set(paths) != actual or len(paths) != 21:
+        raise ValueError(f"Unexpected Reference package contents: missing={sorted(set(paths) - actual)}, "
+                         f"extra={sorted(actual - set(paths))}")
+    return paths
+
+
+def stale_reference_turtle(root: Path, targets: set[Path]) -> list[Path]:
+    actual = {p.relative_to(root) for p in (root / reference.DESTINATION).rglob("*.ttl")}
+    return sorted(actual - targets)
+
+
 def stale_turtle(root: Path, targets: set[Path]) -> list[Path]:
     """Do not silently remove unexpected Turtle files; report them before writing."""
     actual = {p.relative_to(root) for directory in ("PiecesShape", "FairDataPointShape")
@@ -75,48 +97,67 @@ def manifest_drift(expected: bytes, committed: bytes, *, strict: bool = False) -
 
 
 def sync(root: Path, *, write: bool = False, strict_manifest_bytes: bool = False,
-         schema_dir: Path = SCHEMA_DIR) -> None:
-    """Finish packaging and preflight before writing; report all check-mode drift."""
+         schema_dir: Path = SCHEMA_DIR, include_legacy: bool = True,
+         include_reference: bool = True) -> None:
+    """Finish selected packages and preflight before writing; report all check-mode drift."""
     if write and strict_manifest_bytes:
         raise ValueError("--strict-manifest-bytes is only valid with --check")
+    if not (include_legacy or include_reference):
+        raise ValueError("Select at least one package")
     root = Path(root).resolve()
     with tempfile.TemporaryDirectory(prefix="healthri-linkml-sync-") as directory:
-        build = Path(directory) / "build"
-        package(root, build, schema_dir)
-        paths = artifact_paths(build)
-        stale = stale_turtle(root, set(paths.values()))
-        problems = [f"unexpected Turtle file: {rel}" for rel in stale]
+        builds = []
+        problems = []
+        if include_legacy:
+            build = Path(directory) / "build"
+            package(root, build, schema_dir)
+            paths = artifact_paths(build)
+            builds.append((build, paths))
+            problems.extend(f"unexpected Turtle file: {rel}" for rel in stale_turtle(root, set(paths.values())))
+        if include_reference:
+            build = Path(directory) / "reference"
+            reference.package_reference(root, build, schema_dir)
+            paths = reference_artifact_paths(build)
+            builds.append((build, paths))
+            problems.extend(f"unexpected Turtle file: {rel}" for rel in
+                            stale_reference_turtle(root, set(paths.values())))
         if write:
             if problems:
                 raise ValueError("Artifact sync blocked:\n" + "\n".join(problems))
-            # The entire output set has been generated and validated before the first copy.
-            for source, target in paths.items():
-                dest = root / target
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(build / source, dest)
+            # Every selected package is validated before the first copy.
+            for build, paths in builds:
+                for source, target in paths.items():
+                    dest = root / target
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(build / source, dest)
             strict_manifest_bytes = True
 
-        for source, target in paths.items():
-            dest = root / target
-            if not dest.is_file():
-                problems.append(f"missing: {target}")
-                continue
-            regenerated, committed = (build / source).read_bytes(), dest.read_bytes()
-            if source == MANIFEST:
-                problems.extend(f"{target}: {message}" for message in manifest_drift(
-                    regenerated, committed, strict=strict_manifest_bytes))
-            elif regenerated != committed:
-                problems.append(f"byte drift: {target}")
-        if write:
-            problems.extend(f"unexpected Turtle file: {rel}"
-                            for rel in stale_turtle(root, set(paths.values())))
+        for build, paths in builds:
+            for source, target in paths.items():
+                dest = root / target
+                if not dest.is_file():
+                    problems.append(f"missing: {target}")
+                    continue
+                regenerated, committed = (build / source).read_bytes(), dest.read_bytes()
+                if source in (MANIFEST, reference.MANIFEST):
+                    problems.extend(f"{target}: {message}" for message in manifest_drift(
+                        regenerated, committed, strict=strict_manifest_bytes))
+                elif regenerated != committed:
+                    problems.append(f"byte drift: {target}")
+            if write:
+                stale = (stale_turtle(root, set(paths.values())) if MANIFEST in paths
+                         else stale_reference_turtle(root, set(paths.values())))
+                problems.extend(f"unexpected Turtle file: {rel}" for rel in stale)
         if problems:
             raise ValueError("Artifact drift detected:\n" + "\n".join(problems))
         action = "Wrote and verified" if write else "Verified"
+        count = sum(len(paths) for _, paths in builds)
+        manifests = len(builds)
         if strict_manifest_bytes:
-            print(f"{action} 32/32 artifacts byte-for-byte; no stale Turtle files.")
+            print(f"{action} {count}/{count} artifacts byte-for-byte; no stale Turtle files.")
         else:
-            print(f"{action} 31/31 artifact bytes + manifest structure; no stale Turtle files.")
+            print(f"{action} {count-manifests}/{count-manifests} artifact bytes + "
+                  f"{manifests} manifest(s); no stale Turtle files.")
 
 
 def main() -> int:
@@ -127,12 +168,16 @@ def main() -> int:
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--schema-dir", type=Path, default=SCHEMA_DIR)
     parser.add_argument("--strict-manifest-bytes", action="store_true")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--legacy-only", action="store_true", help="Existing FDP/LinkML/Excel package only")
+    selection.add_argument("--reference-only", action="store_true", help="Independent Reference SHACL package only")
     args = parser.parse_args()
     if args.write and args.strict_manifest_bytes:
         parser.error("--strict-manifest-bytes requires --check")
     try:
         sync(args.root, write=args.write, strict_manifest_bytes=args.strict_manifest_bytes,
-             schema_dir=args.schema_dir)
+             schema_dir=args.schema_dir, include_legacy=not args.reference_only,
+             include_reference=not args.legacy_only)
     except (ValueError, OSError) as exc:
         print(f"Artifact synchronization failed: {exc}", file=sys.stderr)
         return 1
